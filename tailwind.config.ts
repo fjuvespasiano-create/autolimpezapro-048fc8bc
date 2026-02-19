@@ -89,8 +89,8 @@ export default {
           to: { opacity: "1", transform: "scale(1)" },
         },
         "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(152 100% 33% / 0.3)" },
-          "50%": { boxShadow: "0 0 40px hsl(152 100% 33% / 0.5)" },
+          "0%, 100%": { boxShadow: "0 0 20px hsl(195 100% 50% / 0.3)" },
+          "50%": { boxShadow: "0 0 40px hsl(195 100% 50% / 0.5)" },
         },
       },
       animation: {
