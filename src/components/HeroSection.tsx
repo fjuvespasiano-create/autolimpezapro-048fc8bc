@@ -1,5 +1,6 @@
 import { Sparkles } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
+import logo from "@/assets/logo.jpeg";
 
 interface HeroSectionProps {
   onStart: () => void;
@@ -16,14 +17,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-2xl mx-auto animate-fade-in">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-6">
-          <Sparkles className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium text-primary">Higienização Profissional</span>
-        </div>
-
-        <h1 className="text-4xl md:text-6xl font-black mb-4 text-gradient leading-tight">
-          Auto Limpeza Pro
-        </h1>
+        <img src={logo} alt="Auto Limpeza Pro" className="w-48 md:w-64 mx-auto mb-6 rounded-xl" />
 
         <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
           Agendamento online rápido e fácil para higienização de estofados e veículos
