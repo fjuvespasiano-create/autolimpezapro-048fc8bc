@@ -1,0 +1,199 @@
+import { useState } from "react";
+import { AVAILABLE_TIMES, type ClientData } from "@/data/services";
+import { Calendar, Clock, MapPin, User, Phone, MessageSquare } from "lucide-react";
+
+interface ClientFormProps {
+  data: ClientData;
+  onUpdate: (data: ClientData) => void;
+  onNext: () => void;
+  onBack: () => void;
+}
+
+const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const set = (field: keyof ClientData, value: string) => {
+    onUpdate({ ...data, [field]: value });
+    if (errors[field]) setErrors((e) => ({ ...e, [field]: "" }));
+  };
+
+  const formatPhone = (val: string) => {
+    const digits = val.replace(/\D/g, "").slice(0, 11);
+    if (digits.length <= 2) return `(${digits}`;
+    if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  };
+
+  const validate = () => {
+    const e: Record<string, string> = {};
+    if (!data.name.trim()) e.name = "Nome obrigatório";
+    if (data.phone.replace(/\D/g, "").length < 10) e.phone = "Telefone inválido";
+    if (!data.address.trim()) e.address = "Endereço obrigatório";
+    if (!data.city.trim()) e.city = "Cidade obrigatória";
+    if (!data.date) e.date = "Selecione uma data";
+    if (!data.time) e.time = "Selecione um horário";
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const handleSubmit = () => {
+    if (validate()) onNext();
+  };
+
+  // Get min date (tomorrow)
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const minDate = tomorrow.toISOString().split("T")[0];
+
+  const inputClass = (field: string) =>
+    `w-full px-4 py-3 rounded-xl bg-muted border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all ${
+      errors[field] ? "border-destructive" : "border-border"
+    }`;
+
+  return (
+    <section className="min-h-screen px-4 py-8 max-w-lg mx-auto animate-fade-in">
+      <h2 className="text-2xl font-bold mb-1 text-foreground">Seus Dados</h2>
+      <p className="text-muted-foreground text-sm mb-6">Preencha para confirmar o agendamento</p>
+
+      <div className="space-y-4 mb-24">
+        {/* Name */}
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <User className="w-4 h-4 text-primary" /> Nome Completo
+          </label>
+          <input
+            className={inputClass("name")}
+            placeholder="Seu nome"
+            value={data.name}
+            onChange={(e) => set("name", e.target.value)}
+            maxLength={100}
+          />
+          {errors.name && <p className="text-destructive text-xs mt-1">{errors.name}</p>}
+        </div>
+
+        {/* Phone */}
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <Phone className="w-4 h-4 text-primary" /> WhatsApp
+          </label>
+          <input
+            className={inputClass("phone")}
+            placeholder="(00) 00000-0000"
+            value={data.phone}
+            onChange={(e) => set("phone", formatPhone(e.target.value))}
+          />
+          {errors.phone && <p className="text-destructive text-xs mt-1">{errors.phone}</p>}
+        </div>
+
+        {/* Address */}
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <MapPin className="w-4 h-4 text-primary" /> Endereço
+          </label>
+          <input
+            className={inputClass("address")}
+            placeholder="Rua, número"
+            value={data.address}
+            onChange={(e) => set("address", e.target.value)}
+            maxLength={200}
+          />
+          {errors.address && <p className="text-destructive text-xs mt-1">{errors.address}</p>}
+        </div>
+
+        {/* Neighborhood + City */}
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="text-sm font-medium text-foreground mb-1 block">Bairro</label>
+            <input
+              className={inputClass("neighborhood")}
+              placeholder="Bairro"
+              value={data.neighborhood}
+              onChange={(e) => set("neighborhood", e.target.value)}
+              maxLength={100}
+            />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-foreground mb-1 block">Cidade</label>
+            <input
+              className={inputClass("city")}
+              placeholder="Cidade"
+              value={data.city}
+              onChange={(e) => set("city", e.target.value)}
+              maxLength={100}
+            />
+            {errors.city && <p className="text-destructive text-xs mt-1">{errors.city}</p>}
+          </div>
+        </div>
+
+        {/* Date */}
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <Calendar className="w-4 h-4 text-primary" /> Data
+          </label>
+          <input
+            type="date"
+            className={inputClass("date")}
+            value={data.date}
+            min={minDate}
+            onChange={(e) => set("date", e.target.value)}
+          />
+          {errors.date && <p className="text-destructive text-xs mt-1">{errors.date}</p>}
+        </div>
+
+        {/* Time */}
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <Clock className="w-4 h-4 text-primary" /> Horário
+          </label>
+          <div className="grid grid-cols-3 gap-2">
+            {AVAILABLE_TIMES.map((t) => (
+              <button
+                key={t}
+                onClick={() => set("time", t)}
+                className={`py-3 rounded-xl text-sm font-semibold transition-all ${
+                  data.time === t
+                    ? "gradient-primary text-primary-foreground glow-green-sm"
+                    : "bg-muted text-muted-foreground border border-border hover:border-primary/40"
+                }`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          {errors.time && <p className="text-destructive text-xs mt-1">{errors.time}</p>}
+        </div>
+
+        {/* Notes */}
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <MessageSquare className="w-4 h-4 text-primary" /> Observações
+          </label>
+          <textarea
+            className={inputClass("notes") + " resize-none h-24"}
+            placeholder="Algo que devemos saber? (manchas, pets, etc.)"
+            value={data.notes}
+            onChange={(e) => set("notes", e.target.value)}
+            maxLength={500}
+          />
+        </div>
+      </div>
+
+      {/* Bottom */}
+      <div className="fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-md border-t border-border p-4 z-50">
+        <div className="max-w-lg mx-auto flex gap-3">
+          <button onClick={onBack} className="flex-1 px-5 py-3 rounded-xl bg-secondary text-secondary-foreground font-semibold">
+            Voltar
+          </button>
+          <button
+            onClick={handleSubmit}
+            className="flex-1 px-6 py-3 rounded-xl gradient-primary text-primary-foreground font-bold transition-transform hover:scale-105 active:scale-95"
+          >
+            Revisar Pedido
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ClientForm;

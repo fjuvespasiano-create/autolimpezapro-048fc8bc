@@ -1,12 +1,62 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import HeroSection from "@/components/HeroSection";
+import ServiceSelector from "@/components/ServiceSelector";
+import ClientForm from "@/components/ClientForm";
+import Confirmation from "@/components/Confirmation";
+import { type SelectedService, type ClientData } from "@/data/services";
+
+type Step = "hero" | "services" | "client" | "confirm";
 
 const Index = () => {
+  const [step, setStep] = useState<Step>("hero");
+  const [selectedServices, setSelectedServices] = useState<SelectedService[]>([]);
+  const [clientData, setClientData] = useState<ClientData>({
+    name: "",
+    phone: "",
+    address: "",
+    neighborhood: "",
+    city: "",
+    date: "",
+    time: "",
+    notes: "",
+  });
+
+  const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  const goTo = (s: Step) => {
+    setStep(s);
+    scrollTop();
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      {step === "hero" && <HeroSection onStart={() => goTo("services")} />}
+      {step === "services" && (
+        <ServiceSelector
+          selected={selectedServices}
+          onUpdate={setSelectedServices}
+          onNext={() => goTo("client")}
+          onBack={() => goTo("hero")}
+        />
+      )}
+      {step === "client" && (
+        <ClientForm
+          data={clientData}
+          onUpdate={setClientData}
+          onNext={() => goTo("confirm")}
+          onBack={() => goTo("services")}
+        />
+      )}
+      {step === "confirm" && (
+        <Confirmation
+          services={selectedServices}
+          client={clientData}
+          onBack={() => goTo("client")}
+          onConfirm={() => {
+            // Reset after confirmation
+          }}
+        />
+      )}
     </div>
   );
 };
