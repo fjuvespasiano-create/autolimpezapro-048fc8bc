@@ -1,0 +1,103 @@
+import { type SelectedService, type ClientData, WHATSAPP_NUMBER } from "@/data/services";
+import { CheckCircle2, Send, ArrowLeft } from "lucide-react";
+
+interface ConfirmationProps {
+  services: SelectedService[];
+  client: ClientData;
+  onBack: () => void;
+  onConfirm: () => void;
+}
+
+const Confirmation = ({ services, client, onBack, onConfirm }: ConfirmationProps) => {
+  const total = services.reduce((sum, s) => sum + s.price * s.quantity, 0);
+
+  const formatDate = (d: string) => {
+    const [y, m, day] = d.split("-");
+    return `${day}/${m}/${y}`;
+  };
+
+  const buildWhatsAppLink = () => {
+    const servicesList = services
+      .map((s) => `• ${s.name} x${s.quantity} — R$ ${(s.price * s.quantity).toFixed(2).replace(".", ",")}`)
+      .join("\n");
+
+    const msg = `🧹 *AGENDAMENTO AUTO LIMPEZA PRO*\n\n👤 *Cliente:* ${client.name}\n📞 *WhatsApp:* ${client.phone}\n📍 *Endereço:* ${client.address}, ${client.neighborhood} - ${client.city}\n📅 *Data:* ${formatDate(client.date)}\n🕐 *Horário:* ${client.time}\n\n🛋️ *Serviços:*\n${servicesList}\n\n💰 *Total: R$ ${total.toFixed(2).replace(".", ",")}*\n\n📝 *Obs:* ${client.notes || "Nenhuma"}`;
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  };
+
+  return (
+    <section className="min-h-screen px-4 py-8 max-w-lg mx-auto animate-fade-in">
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full gradient-primary glow-green mb-4">
+          <CheckCircle2 className="w-8 h-8 text-primary-foreground" />
+        </div>
+        <h2 className="text-2xl font-bold text-foreground">Resumo do Agendamento</h2>
+        <p className="text-muted-foreground text-sm">Confira os dados antes de enviar</p>
+      </div>
+
+      {/* Client info */}
+      <div className="rounded-xl bg-card border border-border p-4 mb-4">
+        <h3 className="text-sm font-bold text-primary mb-3">👤 Dados do Cliente</h3>
+        <div className="space-y-1 text-sm">
+          <p className="text-foreground"><span className="text-muted-foreground">Nome:</span> {client.name}</p>
+          <p className="text-foreground"><span className="text-muted-foreground">WhatsApp:</span> {client.phone}</p>
+          <p className="text-foreground"><span className="text-muted-foreground">Endereço:</span> {client.address}, {client.neighborhood} - {client.city}</p>
+          <p className="text-foreground"><span className="text-muted-foreground">Data:</span> {formatDate(client.date)} às {client.time}</p>
+          {client.notes && <p className="text-foreground"><span className="text-muted-foreground">Obs:</span> {client.notes}</p>}
+        </div>
+      </div>
+
+      {/* Services */}
+      <div className="rounded-xl bg-card border border-border p-4 mb-4">
+        <h3 className="text-sm font-bold text-primary mb-3">🛋️ Serviços Selecionados</h3>
+        <div className="space-y-3">
+          {services.map((s) => (
+            <div key={s.id} className="flex items-center justify-between text-sm">
+              <div>
+                <span className="text-foreground">{s.icon} {s.name}</span>
+                <span className="text-muted-foreground ml-2">x{s.quantity}</span>
+              </div>
+              <span className="font-semibold text-foreground">
+                R$ {(s.price * s.quantity).toFixed(2).replace(".", ",")}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="border-t border-border mt-4 pt-3 flex justify-between">
+          <span className="font-bold text-foreground">Total</span>
+          <span className="text-xl font-black text-primary">
+            R$ {total.toFixed(2).replace(".", ",")}
+          </span>
+        </div>
+      </div>
+
+      {/* Payment info */}
+      <div className="rounded-xl bg-card border border-border p-4 mb-24">
+        <h3 className="text-sm font-bold text-primary mb-2">💳 Formas de Pagamento</h3>
+        <p className="text-sm text-muted-foreground">PIX • Cartão • Dinheiro</p>
+      </div>
+
+      {/* Bottom */}
+      <div className="fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-md border-t border-border p-4 z-50">
+        <div className="max-w-lg mx-auto flex gap-3">
+          <button onClick={onBack} className="px-5 py-3 rounded-xl bg-secondary text-secondary-foreground font-semibold">
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <a
+            href={buildWhatsAppLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onConfirm}
+            className="flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl gradient-primary text-primary-foreground font-bold transition-transform hover:scale-105 active:scale-95 glow-green"
+          >
+            <Send className="w-5 h-5" />
+            Confirmar via WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Confirmation;
