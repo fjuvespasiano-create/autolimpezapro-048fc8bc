@@ -74,4 +74,4 @@ export const AVAILABLE_TIMES = [
   "13:00", "14:00", "15:00", "16:00", "17:00",
 ];
 
-export const WHATSAPP_NUMBER = "5500000000000"; // Configure your number
+export const WHATSAPP_NUMBER = "5531980252882";
