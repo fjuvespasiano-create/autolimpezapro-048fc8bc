@@ -41,11 +41,9 @@ export const SERVICES: Service[] = [
   { id: "puff", name: "Puff / Banco", category: "poltronas", price: 100, icon: "💺" },
 
   // Cadeiras
-  { id: "cadeira-comum", name: "Cadeira Comum", category: "cadeiras", price: 90, icon: "🪑" },
-  { id: "cadeira-braco", name: "Cadeira com Braço", category: "cadeiras", price: 100, icon: "🪑" },
-  { id: "cadeira-estofada", name: "Cadeira Estofada", category: "cadeiras", price: 120, icon: "🪑" },
-  { id: "cadeira-escritorio", name: "Cadeira de Escritório", category: "cadeiras", price: 140, icon: "🪑" },
-  { id: "cadeira-gamer", name: "Cadeira Gamer / Reclinável", category: "cadeiras", price: 170, icon: "🪑" },
+  { id: "cadeira-individual", name: "Cadeira Individual", category: "cadeiras", price: 40, icon: "🪑" },
+  { id: "cadeira-combo-4", name: "Combo 4 Cadeiras (15% OFF)", category: "cadeiras", price: 136, description: "4 cadeiras com 15% de desconto", icon: "🪑" },
+  { id: "cadeira-combo-6", name: "Combo 6 Cadeiras (15% OFF)", category: "cadeiras", price: 204, description: "6 cadeiras com 15% de desconto", icon: "🪑" },
 
   // Automotivo
   { id: "carro-compacto", name: "Carro Compacto", category: "automotivo", price: 250, icon: "🚗" },
