@@ -17,7 +17,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-2xl mx-auto animate-fade-in">
-        <img src={logo} alt="Auto Limpeza Pro" className="w-48 md:w-64 mx-auto mb-6 rounded-xl" />
+        <img src={logo} alt="Auto Limpeza Pro" className="w-48 md:w-64 mx-auto mb-6 mix-blend-lighten" />
 
         <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
           Agendamento online rápido e fácil para higienização de estofados e veículos
