@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AVAILABLE_TIMES, type ClientData } from "@/data/services";
+import { SCHEDULE_SLOTS, type ClientData } from "@/data/services";
 import { Calendar, Clock, MapPin, User, Phone, MessageSquare } from "lucide-react";
 
 interface ClientFormProps {
@@ -31,7 +31,7 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
     if (!data.address.trim()) e.address = "Endereço obrigatório";
     if (!data.city.trim()) e.city = "Cidade obrigatória";
     if (!data.date) e.date = "Selecione uma data";
-    if (!data.time) e.time = "Selecione um horário";
+    if (!data.time) e.time = "Selecione um período";
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -143,20 +143,21 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
         {/* Time */}
         <div>
           <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
-            <Clock className="w-4 h-4 text-primary" /> Horário
+            <Clock className="w-4 h-4 text-primary" /> Período de atendimento
           </label>
-          <div className="grid grid-cols-2 min-[420px]:grid-cols-3 gap-2">
-            {AVAILABLE_TIMES.map((t) => (
+          <p className="text-xs text-muted-foreground mb-2">Horários divididos pelo expediente, com intervalo médio de 3 horas entre agendamentos.</p>
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2">
+            {SCHEDULE_SLOTS.map((slot) => (
               <button
-                key={t}
-                onClick={() => set("time", t)}
-                className={`py-3 rounded-xl text-sm font-semibold transition-all ${
-                  data.time === t
+                key={slot.start}
+                onClick={() => set("time", slot.label)}
+                className={`min-h-14 px-3 py-3 rounded-xl text-sm font-semibold transition-all ${
+                  data.time === slot.label
                     ? "gradient-primary text-primary-foreground glow-green-sm"
                     : "bg-muted text-muted-foreground border border-border hover:border-primary/40"
                 }`}
               >
-                {t}
+                {slot.label}
               </button>
             ))}
           </div>
