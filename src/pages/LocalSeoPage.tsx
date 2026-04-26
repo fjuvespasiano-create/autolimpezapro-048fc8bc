@@ -20,6 +20,18 @@ const setMetaTag = (selector: string, attr: "content" | "href", value: string) =
 const LocalSeoPage = () => {
   const { slug } = useParams();
   const page = findSeoPageBySlug(slug);
+  const canonical = page ? `${SITE_URL}/${page.slug}` : SITE_URL;
+
+  useEffect(() => {
+    if (!page) return;
+    document.title = page.metaTitle;
+    setMetaTag('meta[name="description"]', "content", page.metaDescription);
+    setMetaTag('link[rel="canonical"]', "href", canonical);
+    setMetaTag('meta[property="og:title"]', "content", page.metaTitle);
+    setMetaTag('meta[property="og:description"]', "content", page.metaDescription);
+    setMetaTag('meta[name="twitter:title"]', "content", page.metaTitle);
+    setMetaTag('meta[name="twitter:description"]', "content", page.metaDescription);
+  }, [canonical, page]);
 
   if (!page) {
     return (
@@ -37,18 +49,7 @@ const LocalSeoPage = () => {
   const locationName = page.neighborhood ? `${page.neighborhood}, ${page.city}` : page.city;
   const keyword = page.neighborhood ? `higienização de sofá em ${page.neighborhood}` : `limpeza de estofados em ${page.city}`;
   const whatsappText = `Olá, gostaria de agendar um orçamento de higienização de estofados em ${locationName}.`;
-  const canonical = `${SITE_URL}/${page.slug}`;
   const relatedPages = SEO_LOCATION_PAGES.filter((item) => item.city === page.city && item.slug !== page.slug).slice(0, 6);
-
-  useEffect(() => {
-    document.title = page.metaTitle;
-    setMetaTag('meta[name="description"]', "content", page.metaDescription);
-    setMetaTag('link[rel="canonical"]', "href", canonical);
-    setMetaTag('meta[property="og:title"]', "content", page.metaTitle);
-    setMetaTag('meta[property="og:description"]', "content", page.metaDescription);
-    setMetaTag('meta[name="twitter:title"]', "content", page.metaTitle);
-    setMetaTag('meta[name="twitter:description"]', "content", page.metaDescription);
-  }, [canonical, page.metaDescription, page.metaTitle]);
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
