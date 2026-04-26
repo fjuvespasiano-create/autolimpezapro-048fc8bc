@@ -32,8 +32,8 @@ const Confirmation = ({ services, client, onBack, onConfirm }: ConfirmationProps
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full gradient-primary glow-green mb-4">
           <CheckCircle2 className="w-8 h-8 text-primary-foreground" />
         </div>
-        <h2 className="text-2xl font-bold text-foreground">Resumo do Agendamento</h2>
-        <p className="text-muted-foreground text-sm">Confira os dados antes de enviar</p>
+        <h2 className="text-2xl font-bold text-foreground">Resumo do Orçamento</h2>
+        <p className="text-muted-foreground text-sm">Revise e envie seu pedido em um clique</p>
       </div>
 
       {/* Client info */}
@@ -92,7 +92,7 @@ const Confirmation = ({ services, client, onBack, onConfirm }: ConfirmationProps
             className="flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-xl gradient-primary text-primary-foreground font-bold text-sm sm:text-base transition-transform hover:scale-105 active:scale-95 glow-green"
           >
             <Send className="w-5 h-5" />
-            Confirmar via WhatsApp
+            Enviar para WhatsApp
           </a>
         </div>
       </div>
