@@ -1,6 +1,8 @@
 import heroBg from "@/assets/hero-car-sofa.jpg";
 import logo from "@/assets/logo.jpeg";
+import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, Car, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { CITY_SEO_PAGES, NEIGHBORHOOD_SEO_PAGES } from "@/data/seoLocations";
 
 interface HeroSectionProps {
   onStart: () => void;
@@ -135,6 +137,28 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
                 <strong className="mt-4 block text-sm text-foreground">{item}</strong>
                 <span className="mt-1 block text-xs text-muted-foreground">Orçamento em 1 clique</span>
               </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      <section className="px-4 py-10">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-5 text-2xl font-black text-foreground">Atendimento local para SEO</h2>
+          <div className="grid gap-3 md:grid-cols-2">
+            {CITY_SEO_PAGES.map((page) => (
+              <Link key={page.slug} to={`/${page.slug}`} className="rounded-xl border border-border bg-card p-5 transition-colors hover:bg-secondary">
+                <strong className="block text-base text-foreground">{page.title}</strong>
+                <span className="mt-2 block text-sm text-muted-foreground">Limpeza de estofados, sofá e impermeabilização com orçamento via WhatsApp.</span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
+            {NEIGHBORHOOD_SEO_PAGES.map((page) => (
+              <Link key={page.slug} to={`/${page.slug}`} className="rounded-xl border border-border bg-card p-4 text-sm font-bold text-foreground transition-colors hover:bg-secondary">
+                {page.neighborhood} - {page.city}
+              </Link>
             ))}
           </div>
         </div>
