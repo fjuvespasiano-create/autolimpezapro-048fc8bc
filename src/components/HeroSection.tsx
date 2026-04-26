@@ -130,9 +130,9 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
       <section className="px-4 py-10">
         <div className="mx-auto max-w-5xl">
           <h2 className="mb-5 text-2xl font-black text-foreground">Mais agendados</h2>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {["Sofá", "Colchão", "Automóvel", "Impermeabilização"].map((item, index) => (
-              <button key={item} onClick={onStart} className="rounded-xl border border-border bg-card p-5 text-left transition-all hover:border-primary/50 hover:bg-secondary/50">
+              <button key={item} onClick={onStart} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-all hover:border-primary/50 hover:bg-secondary/50">
                 <span className="text-4xl">{["🛋️", "🛏️", "🚗", "🛡️"][index]}</span>
                 <strong className="mt-4 block text-sm text-foreground">{item}</strong>
                 <span className="mt-1 block text-xs text-muted-foreground">Orçamento em 1 clique</span>
@@ -146,7 +146,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
       <section className="px-4 py-10">
         <div className="mx-auto max-w-5xl">
           <h2 className="mb-5 text-2xl font-black text-foreground">Atendimento local para SEO</h2>
-          <div className="grid gap-3 md:grid-cols-2">
+           <div className="grid gap-3 md:grid-cols-2">
             {CITY_SEO_PAGES.map((page) => (
               <Link key={page.slug} to={`/${page.slug}`} className="rounded-xl border border-border bg-card p-5 transition-colors hover:bg-secondary">
                 <strong className="block text-base text-foreground">{page.title}</strong>
@@ -154,7 +154,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               </Link>
             ))}
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
+           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {NEIGHBORHOOD_SEO_PAGES.map((page) => (
               <Link key={page.slug} to={`/${page.slug}`} className="rounded-xl border border-border bg-card p-4 text-sm font-bold text-foreground transition-colors hover:bg-secondary">
                 {page.neighborhood} - {page.city}
