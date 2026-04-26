@@ -1,7 +1,7 @@
 export interface Service {
   id: string;
   name: string;
-  category: "sofas" | "poltronas" | "automotivo" | "cadeiras" | "extras";
+  category: "sofas" | "poltronas" | "colchoes" | "automotivo" | "cadeiras" | "extras";
   price: number;
   description?: string;
   icon: string;
@@ -40,6 +40,18 @@ export const SERVICES: Service[] = [
   { id: "poltrona-reclinavel", name: "Poltrona Reclinável", category: "poltronas", price: 180, icon: "💺" },
   { id: "puff", name: "Puff / Banco", category: "poltronas", price: 100, icon: "💺" },
 
+  // Colchões
+  { id: "colchao-solteiro", name: "Colchão Solteiro", category: "colchoes", price: 160, icon: "🛏️" },
+  { id: "colchao-solteiro-box", name: "Colchão Solteiro Box", category: "colchoes", price: 190, icon: "🛏️" },
+  { id: "colchao-casal", name: "Colchão Casal", category: "colchoes", price: 220, icon: "🛏️" },
+  { id: "colchao-casal-box", name: "Colchão Casal Box", category: "colchoes", price: 260, icon: "🛏️" },
+  { id: "colchao-queen", name: "Colchão Queen", category: "colchoes", price: 290, icon: "🛏️" },
+  { id: "colchao-queen-box", name: "Colchão Queen Box", category: "colchoes", price: 330, icon: "🛏️" },
+  { id: "colchao-king", name: "Colchão King", category: "colchoes", price: 350, icon: "🛏️" },
+  { id: "colchao-king-box", name: "Colchão King Box", category: "colchoes", price: 390, icon: "🛏️" },
+  { id: "colchao-infantil", name: "Colchão Infantil", category: "colchoes", price: 120, icon: "🛏️" },
+  { id: "colchao-berco", name: "Colchão de Berço", category: "colchoes", price: 90, icon: "🛏️" },
+
   // Cadeiras
   { id: "cadeira-individual", name: "Cadeira Individual", category: "cadeiras", price: 40, icon: "🪑" },
   { id: "cadeira-combo-4", name: "Combo 4 Cadeiras (15% OFF)", category: "cadeiras", price: 136, description: "4 cadeiras com 15% de desconto", icon: "🪑" },
@@ -62,6 +74,7 @@ export const SERVICES: Service[] = [
 export const CATEGORY_LABELS: Record<string, string> = {
   sofas: "🛋️ Sofás",
   poltronas: "💺 Poltronas",
+  colchoes: "🛏️ Colchões",
   cadeiras: "🪑 Cadeiras",
   automotivo: "🚗 Automotivo",
   extras: "✨ Extras",
