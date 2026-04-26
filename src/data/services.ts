@@ -1,10 +1,14 @@
+export type ServiceCategory = "mais-agendados" | "casa" | "empresa" | "outros";
+
 export interface Service {
   id: string;
   name: string;
-  category: "sofas" | "poltronas" | "colchoes" | "automotivo" | "cadeiras" | "extras";
+  category: ServiceCategory;
   price: number;
   description?: string;
   icon: string;
+  popular?: boolean;
+  related?: string[];
 }
 
 export interface SelectedService extends Service {
@@ -22,62 +26,58 @@ export interface ClientData {
   notes: string;
 }
 
+const relatedHome = ["impermeabilizacao", "desodorizacao", "remocao-manchas"];
+const relatedAuto = ["desodorizacao", "impermeabilizacao", "anti-mancha"];
+
 export const SERVICES: Service[] = [
-  // Sofás
-  { id: "sofa-2-comum", name: "Sofá 2 Lugares Comum", category: "sofas", price: 220, icon: "🛋️" },
-  { id: "sofa-2-retratil", name: "Sofá 2 Lugares Retrátil", category: "sofas", price: 250, icon: "🛋️" },
-  { id: "sofa-3-comum", name: "Sofá 3 Lugares Comum", category: "sofas", price: 290, icon: "🛋️" },
-  { id: "sofa-3-retratil", name: "Sofá 3 Lugares Retrátil", category: "sofas", price: 320, icon: "🛋️" },
-  { id: "sofa-4-comum", name: "Sofá 4 Lugares Comum", category: "sofas", price: 350, icon: "🛋️" },
-  { id: "sofa-4-reclinavel", name: "Sofá 4 Lugares Reclinável", category: "sofas", price: 390, icon: "🛋️" },
-  { id: "sofa-5-comum", name: "Sofá 5 Lugares Comum", category: "sofas", price: 420, icon: "🛋️" },
-  { id: "sofa-canto-p", name: "Sofá de Canto (L Pequeno)", category: "sofas", price: 450, icon: "🛋️" },
-  { id: "sofa-canto-m", name: "Sofá de Canto (L Médio)", category: "sofas", price: 510, icon: "🛋️" },
-  { id: "sofa-canto-g", name: "Sofá de Canto (L Grande)", category: "sofas", price: 580, icon: "🛋️" },
-
-  // Poltronas
-  { id: "poltrona-comum", name: "Poltrona Comum", category: "poltronas", price: 140, icon: "💺" },
-  { id: "poltrona-reclinavel", name: "Poltrona Reclinável", category: "poltronas", price: 180, icon: "💺" },
-  { id: "puff", name: "Puff / Banco", category: "poltronas", price: 100, icon: "💺" },
-
-  // Colchões
-  { id: "colchao-solteiro", name: "Colchão Solteiro", category: "colchoes", price: 160, icon: "🛏️" },
-  { id: "colchao-solteiro-box", name: "Colchão Solteiro Box", category: "colchoes", price: 190, icon: "🛏️" },
-  { id: "colchao-casal", name: "Colchão Casal", category: "colchoes", price: 220, icon: "🛏️" },
-  { id: "colchao-casal-box", name: "Colchão Casal Box", category: "colchoes", price: 260, icon: "🛏️" },
-  { id: "colchao-queen", name: "Colchão Queen", category: "colchoes", price: 290, icon: "🛏️" },
-  { id: "colchao-queen-box", name: "Colchão Queen Box", category: "colchoes", price: 330, icon: "🛏️" },
-  { id: "colchao-king", name: "Colchão King", category: "colchoes", price: 350, icon: "🛏️" },
-  { id: "colchao-king-box", name: "Colchão King Box", category: "colchoes", price: 390, icon: "🛏️" },
-  { id: "colchao-infantil", name: "Colchão Infantil", category: "colchoes", price: 120, icon: "🛏️" },
-  { id: "colchao-berco", name: "Colchão de Berço", category: "colchoes", price: 90, icon: "🛏️" },
-
-  // Cadeiras
-  { id: "cadeira-individual", name: "Cadeira Individual", category: "cadeiras", price: 40, icon: "🪑" },
-  { id: "cadeira-combo-4", name: "Combo 4 Cadeiras (15% OFF)", category: "cadeiras", price: 136, description: "4 cadeiras com 15% de desconto", icon: "🪑" },
-  { id: "cadeira-combo-6", name: "Combo 6 Cadeiras (15% OFF)", category: "cadeiras", price: 204, description: "6 cadeiras com 15% de desconto", icon: "🪑" },
-
-  // Automotivo
-  { id: "carro-compacto", name: "Carro Compacto", category: "automotivo", price: 250, icon: "🚗" },
-  { id: "seda-medio", name: "Sedã Médio", category: "automotivo", price: 310, icon: "🚗" },
-  { id: "suv-grande", name: "SUV Grande", category: "automotivo", price: 380, icon: "🚗" },
-  { id: "picape", name: "Picape Cabine Simples", category: "automotivo", price: 360, icon: "🚗" },
-  { id: "banco-auto", name: "Banco Automotivo (unid.)", category: "automotivo", price: 130, icon: "🚗" },
-
-  // Extras
-  { id: "impermeabilizacao", name: "Impermeabilização", category: "extras", price: 150, icon: "🛡️" },
-  { id: "desodorizacao", name: "Desodorização", category: "extras", price: 90, icon: "✨" },
-  { id: "remocao-manchas", name: "Remoção de Manchas", category: "extras", price: 100, icon: "🧹" },
-  { id: "anti-mancha", name: "Proteção Anti-Mancha", category: "extras", price: 80, icon: "💎" },
+  { id: "sofa", name: "Sofá", category: "mais-agendados", price: 220, icon: "🛋️", popular: true, description: "Higienização profunda de sofás", related: relatedHome },
+  { id: "colchao", name: "Colchão", category: "mais-agendados", price: 160, icon: "🛏️", popular: true, description: "Remove ácaros, odores e sujeiras", related: relatedHome },
+  { id: "automovel", name: "Automóvel", category: "mais-agendados", price: 250, icon: "🚗", popular: true, description: "Bancos, carpetes e teto interno", related: relatedAuto },
+  { id: "cadeira", name: "Cadeira", category: "mais-agendados", price: 40, icon: "🪑", popular: true, description: "Unidade ou conjunto com desconto", related: ["impermeabilizacao", "remocao-manchas"] },
+  { id: "tapete", name: "Tapete", category: "casa", price: 90, icon: "▦", popular: true, description: "Lavagem e higienização por tamanho", related: ["desodorizacao", "remocao-manchas"] },
+  { id: "poltrona", name: "Poltrona", category: "casa", price: 140, icon: "💺", description: "Comum ou reclinável", related: relatedHome },
+  { id: "puff", name: "Puff", category: "casa", price: 100, icon: "🟦", description: "Puff, banco ou apoio estofado", related: relatedHome },
+  { id: "almofada", name: "Almofada", category: "casa", price: 35, icon: "◻️", description: "Higienização por unidade", related: ["desodorizacao"] },
+  { id: "bebê-conforto", name: "Bebê conforto", category: "casa", price: 90, icon: "👶", popular: true, description: "Cuidado especial para itens infantis", related: ["desodorizacao", "remocao-manchas"] },
+  { id: "carrinho-bebe", name: "Carrinho de bebê", category: "casa", price: 120, icon: "🍼", description: "Higienização completa do carrinho", related: ["desodorizacao", "remocao-manchas"] },
+  { id: "ar-condicionado", name: "Ar condicionado", category: "casa", price: 150, icon: "❄️", description: "Limpeza técnica sob orçamento", related: ["desodorizacao"] },
+  { id: "carpete", name: "Carpete", category: "empresa", price: 0, icon: "▥", description: "Orçamento por área", related: ["desodorizacao", "remocao-manchas"] },
+  { id: "longarina", name: "Longarina", category: "empresa", price: 0, icon: "🪑", description: "Ideal para recepções e igrejas", related: ["impermeabilizacao"] },
+  { id: "banco-igreja", name: "Banco de igreja", category: "empresa", price: 0, icon: "⛪", description: "Atendimento para templos e auditórios", related: ["desodorizacao"] },
+  { id: "parede-teto-acarpetado", name: "Parede ou teto acarpetado", category: "empresa", price: 0, icon: "🏢", description: "Orçamento por metragem", related: ["remocao-manchas"] },
+  { id: "onibus", name: "Ônibus", category: "empresa", price: 0, icon: "🚌", description: "Frotas e veículos comerciais", related: relatedAuto },
+  { id: "van", name: "Van", category: "empresa", price: 0, icon: "🚐", description: "Higienização interna completa", related: relatedAuto },
+  { id: "caminhao", name: "Caminhão", category: "empresa", price: 0, icon: "🚚", description: "Cabine e bancos", related: relatedAuto },
+  { id: "impermeabilizacao", name: "Impermeabilização", category: "outros", price: 150, icon: "🛡️", popular: true, description: "Proteção contra líquidos e manchas" },
+  { id: "desodorizacao", name: "Desodorização", category: "outros", price: 90, icon: "✨", description: "Neutralização de odores" },
+  { id: "remocao-manchas", name: "Remoção de manchas", category: "outros", price: 100, icon: "🧽", description: "Avaliação conforme tipo de mancha" },
+  { id: "anti-mancha", name: "Proteção anti-mancha", category: "outros", price: 80, icon: "💎", description: "Camada extra de proteção" },
+  { id: "aeronave", name: "Aeronave", category: "outros", price: 0, icon: "✈️", description: "Atendimento sob consulta" },
+  { id: "banqueta", name: "Banqueta", category: "outros", price: 0, icon: "🪑" },
+  { id: "bichinho-pelucia", name: "Bichinho de pelúcia", category: "outros", price: 0, icon: "🧸" },
+  { id: "box", name: "Box", category: "outros", price: 0, icon: "🚿" },
+  { id: "cabeceira", name: "Cabeceira", category: "outros", price: 0, icon: "🛌" },
+  { id: "cama-pet", name: "Cama para pet", category: "outros", price: 0, icon: "🐾" },
+  { id: "canto-alemao", name: "Canto alemão", category: "outros", price: 0, icon: "🛋️" },
+  { id: "chaise", name: "Chaise", category: "outros", price: 0, icon: "🛋️" },
+  { id: "diva", name: "Divã", category: "outros", price: 0, icon: "🛋️" },
+  { id: "embarcacao", name: "Embarcação", category: "outros", price: 0, icon: "⛵" },
+  { id: "espuma-acustica", name: "Espuma acústica", category: "outros", price: 0, icon: "🔇" },
+  { id: "fantasia-estofada", name: "Fantasia estofada", category: "outros", price: 0, icon: "🎭" },
+  { id: "futton", name: "Futton", category: "outros", price: 0, icon: "🛏️" },
+  { id: "moises", name: "Moisés", category: "outros", price: 0, icon: "👶" },
+  { id: "namoradeira", name: "Namoradeira", category: "outros", price: 0, icon: "🛋️" },
+  { id: "pillow-top", name: "Pillow Top", category: "outros", price: 0, icon: "🛏️" },
+  { id: "protetor-acolchoado", name: "Protetor acolchoado", category: "outros", price: 0, icon: "🛡️" },
+  { id: "recamier", name: "Récamier", category: "outros", price: 0, icon: "🛋️" },
+  { id: "travesseiro", name: "Travesseiro", category: "outros", price: 0, icon: "🛏️" },
 ];
 
-export const CATEGORY_LABELS: Record<string, string> = {
-  sofas: "🛋️ Sofás",
-  poltronas: "💺 Poltronas",
-  colchoes: "🛏️ Colchões",
-  cadeiras: "🪑 Cadeiras",
-  automotivo: "🚗 Automotivo",
-  extras: "✨ Extras",
+export const CATEGORY_LABELS: Record<ServiceCategory, string> = {
+  "mais-agendados": "⭐ Mais agendados",
+  casa: "🏠 Para casa",
+  empresa: "🏢 Para empresa",
+  outros: "✨ Outros serviços",
 };
 
 export const AVAILABLE_TIMES = [

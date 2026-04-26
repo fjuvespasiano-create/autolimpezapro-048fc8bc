@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { SERVICES, CATEGORY_LABELS, type SelectedService, type Service } from "@/data/services";
-import { Check, Minus, Plus } from "lucide-react";
+import { SERVICES, CATEGORY_LABELS, type SelectedService, type Service, type ServiceCategory } from "@/data/services";
+import { Check, Minus, Plus, Sparkles } from "lucide-react";
 
 interface ServiceSelectorProps {
   selected: SelectedService[];
@@ -9,9 +9,12 @@ interface ServiceSelectorProps {
   onBack: () => void;
 }
 
+const categoryOrder = Object.keys(CATEGORY_LABELS) as ServiceCategory[];
+
+const formatCurrency = (value: number) => `R$ ${value.toFixed(2).replace(".", ",")}`;
+
 const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelectorProps) => {
-  const [activeCategory, setActiveCategory] = useState<string>("sofas");
-  const categories = useMemo(() => Object.keys(CATEGORY_LABELS), []);
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory>("mais-agendados");
 
   const selectedById = useMemo(
     () => new Map(selected.map((service) => [service.id, service])),
@@ -24,9 +27,14 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
   );
 
   const filteredServices = useMemo(
-    () => SERVICES.filter((service) => service.category === activeCategory),
+    () => SERVICES.filter((service) => activeCategory === "mais-agendados" ? service.popular : service.category === activeCategory),
     [activeCategory]
   );
+
+  const suggestedServices = useMemo(() => {
+    const relatedIds = new Set(selected.flatMap((service) => service.related || []));
+    return SERVICES.filter((service) => relatedIds.has(service.id) && !selectedById.has(service.id)).slice(0, 4);
+  }, [selected, selectedById]);
 
   const toggleService = (service: Service) => {
     if (selectedById.has(service.id)) {
@@ -44,20 +52,81 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
     );
   };
 
-  const formatCurrency = (value: number) => `R$ ${value.toFixed(2).replace(".", ",")}`;
+  const renderServiceCard = (service: Service, compact = false) => {
+    const selectedService = selectedById.get(service.id);
+    const active = Boolean(selectedService);
+    const quantity = selectedService?.quantity || 0;
+
+    return (
+      <button
+        key={service.id}
+        type="button"
+        onClick={() => toggleService(service)}
+        className={`relative min-h-36 rounded-xl border p-4 text-left transition-all active:scale-[0.98] ${
+          active
+            ? "border-primary bg-primary/10 glow-green-sm"
+            : "border-border bg-card hover:border-primary/50 hover:bg-secondary/50"
+        } ${compact ? "min-h-28" : ""}`}
+      >
+        {service.popular && (
+          <span className="absolute left-3 top-3 rounded-full bg-primary/15 px-2 py-1 text-[10px] font-bold uppercase text-primary">
+            Top
+          </span>
+        )}
+        {active && <Check className="absolute right-3 top-3 h-5 w-5 text-primary" />}
+        <div className="mt-6 text-4xl leading-none" aria-hidden="true">{service.icon}</div>
+        <h3 className="mt-3 text-sm font-extrabold text-foreground">{service.name}</h3>
+        {service.description && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{service.description}</p>}
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <span className="text-xs font-bold text-primary">{service.price > 0 ? `a partir de ${formatCurrency(service.price)}` : "sob orçamento"}</span>
+          {active && (
+            <span className="flex items-center gap-2 rounded-lg bg-secondary p-1" onClick={(e) => e.stopPropagation()}>
+              <span
+                role="button"
+                tabIndex={0}
+                onClick={() => updateQty(service.id, -1)}
+                className="flex h-7 w-7 items-center justify-center rounded-md bg-muted text-foreground"
+              >
+                <Minus className="h-4 w-4" />
+              </span>
+              <span className="w-5 text-center text-sm font-black text-foreground">{quantity}</span>
+              <span
+                role="button"
+                tabIndex={0}
+                onClick={() => updateQty(service.id, 1)}
+                className="flex h-7 w-7 items-center justify-center rounded-md gradient-primary text-primary-foreground"
+              >
+                <Plus className="h-4 w-4" />
+              </span>
+            </span>
+          )}
+        </div>
+      </button>
+    );
+  };
 
   return (
-    <section className="min-h-screen px-3 sm:px-4 py-6 sm:py-8 max-w-2xl mx-auto animate-fade-in">
-      <h2 className="text-2xl font-bold mb-1 text-foreground">Escolha os Serviços</h2>
-      <p className="text-muted-foreground text-sm mb-6">Selecione os itens que deseja higienizar</p>
+    <section className="min-h-screen px-3 py-6 pb-36 sm:px-4 sm:py-8 sm:pb-32 max-w-5xl mx-auto animate-fade-in">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+            <Sparkles className="h-3.5 w-3.5" /> Orçamento rápido pelo WhatsApp
+          </p>
+          <h2 className="text-2xl font-black text-foreground sm:text-3xl">Escolha os itens</h2>
+          <p className="text-sm text-muted-foreground">Selecione um ou mais serviços e ajuste as quantidades.</p>
+        </div>
+        <div className="rounded-xl border border-border bg-card px-4 py-3">
+          <p className="text-xs text-muted-foreground">Selecionados</p>
+          <p className="text-xl font-black text-primary">{selected.reduce((sum, service) => sum + service.quantity, 0)} item(ns)</p>
+        </div>
+      </div>
 
-      {/* Category tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-3 mb-6 scrollbar-hide">
-        {categories.map((cat) => (
+      <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
+        {categoryOrder.map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
-            className={`whitespace-nowrap px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+            className={`whitespace-nowrap rounded-xl px-4 py-3 text-sm font-bold transition-all ${
               activeCategory === cat
                 ? "gradient-primary text-primary-foreground glow-green-sm"
                 : "bg-card text-muted-foreground hover:bg-secondary"
@@ -68,78 +137,33 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
         ))}
       </div>
 
-      {/* Service Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-32 sm:mb-24">
-        {filteredServices.map((service) => {
-          const selectedService = selectedById.get(service.id);
-          const active = Boolean(selectedService);
-          const quantity = selectedService?.quantity || 0;
-          return (
-            <div
-              key={service.id}
-              className={`relative rounded-xl p-4 border transition-all cursor-pointer ${
-                active
-                  ? "border-primary bg-primary/10 glow-green-sm"
-                  : "border-border bg-card hover:border-primary/40"
-              }`}
-              onClick={() => !active && toggleService(service)}
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <span className="text-2xl">{service.icon}</span>
-                  <h3 className="font-semibold text-foreground text-sm mt-1">{service.name}</h3>
-                  <p className="text-primary font-bold mt-1">
-                    {formatCurrency(service.price)}
-                  </p>
-                  {service.description && (
-                    <p className="text-xs text-muted-foreground mt-1">{service.description}</p>
-                  )}
-                </div>
-                {active && (
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={(e) => { e.stopPropagation(); updateQty(service.id, -1); }}
-                      className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-foreground"
-                    >
-                      <Minus className="w-4 h-4" />
-                    </button>
-                    <span className="font-bold text-foreground w-6 text-center">{quantity}</span>
-                    <button
-                      onClick={(e) => { e.stopPropagation(); updateQty(service.id, 1); }}
-                      className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center text-primary-foreground"
-                    >
-                      <Plus className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
-              </div>
-              {active && (
-                <div className="absolute top-2 right-2">
-                  <Check className="w-5 h-5 text-primary" />
-                </div>
-              )}
-            </div>
-          );
-        })}
+      {suggestedServices.length > 0 && (
+        <div className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-4">
+          <h3 className="mb-3 text-sm font-black text-foreground">Também recomendado</h3>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {suggestedServices.map((service) => renderServiceCard(service, true))}
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+        {filteredServices.map((service) => renderServiceCard(service))}
       </div>
 
-      {/* Bottom bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-md border-t border-border p-4 z-50">
-        <div className="max-w-2xl mx-auto flex flex-col min-[420px]:flex-row gap-3 min-[420px]:items-center min-[420px]:justify-between">
+      <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 p-4 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl flex-col gap-3 min-[460px]:flex-row min-[460px]:items-center min-[460px]:justify-between">
           <div>
-            <p className="text-xs text-muted-foreground">{selected.length} serviço(s)</p>
-            <p className="text-xl font-bold text-primary">
-              {formatCurrency(total)}
-            </p>
+            <p className="text-xs text-muted-foreground">{selected.length} serviço(s) no carrinho</p>
+            <p className="text-xl font-black text-primary">{total > 0 ? `${formatCurrency(total)} estimado` : "Orçamento por WhatsApp"}</p>
           </div>
-          <div className="grid grid-cols-2 gap-3 min-[420px]:flex">
-            <button onClick={onBack} className="px-5 py-3 rounded-xl bg-secondary text-secondary-foreground font-semibold">
+          <div className="grid grid-cols-2 gap-3 min-[460px]:flex">
+            <button onClick={onBack} className="rounded-xl bg-secondary px-5 py-3 font-bold text-secondary-foreground">
               Voltar
             </button>
             <button
               onClick={onNext}
               disabled={selected.length === 0}
-              className="px-6 py-3 rounded-xl gradient-primary text-primary-foreground font-bold disabled:opacity-40 transition-transform hover:scale-105 active:scale-95"
+              className="rounded-xl gradient-primary px-6 py-3 font-black text-primary-foreground transition-transform hover:scale-105 active:scale-95 disabled:opacity-40"
             >
               Continuar
             </button>
