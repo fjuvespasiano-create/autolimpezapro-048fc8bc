@@ -51,7 +51,7 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
     }`;
 
   return (
-    <section className="min-h-screen px-3 sm:px-4 py-6 sm:py-8 max-w-lg mx-auto animate-fade-in">
+    <section className="mx-auto min-h-screen w-full max-w-full px-4 py-6 sm:max-w-lg sm:py-8 animate-fade-in">
       <h2 className="text-2xl font-bold mb-1 text-foreground">Seus Dados</h2>
       <p className="text-muted-foreground text-sm mb-6">Informe seus dados para receber o orçamento pelo WhatsApp</p>
 
@@ -180,14 +180,14 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
       </div>
 
       {/* Bottom */}
-      <div className="fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-md border-t border-border p-4 z-50">
-        <div className="max-w-lg mx-auto grid grid-cols-2 gap-3">
-          <button onClick={onBack} className="flex-1 px-5 py-3 rounded-xl bg-secondary text-secondary-foreground font-semibold">
+      <div className="fixed bottom-0 left-0 right-0 z-50 max-w-full border-t border-border bg-card/95 p-4 backdrop-blur-md">
+        <div className="mx-auto grid w-full max-w-lg grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+          <button onClick={onBack} className="min-h-12 w-full rounded-xl bg-secondary px-5 py-3 font-semibold text-secondary-foreground">
             Voltar
           </button>
           <button
             onClick={handleSubmit}
-            className="flex-1 px-6 py-3 rounded-xl gradient-primary text-primary-foreground font-bold transition-transform hover:scale-105 active:scale-95"
+            className="min-h-12 w-full rounded-xl gradient-primary px-6 py-3 font-bold text-primary-foreground transition-transform hover:scale-105 active:scale-95"
           >
             Revisar orçamento
           </button>

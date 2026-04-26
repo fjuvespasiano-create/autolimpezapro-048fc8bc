@@ -20,11 +20,23 @@ const setMetaTag = (selector: string, attr: "content" | "href", value: string) =
 const LocalSeoPage = () => {
   const { slug } = useParams();
   const page = findSeoPageBySlug(slug);
+  const canonical = page ? `${SITE_URL}/${page.slug}` : SITE_URL;
+
+  useEffect(() => {
+    if (!page) return;
+    document.title = page.metaTitle;
+    setMetaTag('meta[name="description"]', "content", page.metaDescription);
+    setMetaTag('link[rel="canonical"]', "href", canonical);
+    setMetaTag('meta[property="og:title"]', "content", page.metaTitle);
+    setMetaTag('meta[property="og:description"]', "content", page.metaDescription);
+    setMetaTag('meta[name="twitter:title"]', "content", page.metaTitle);
+    setMetaTag('meta[name="twitter:description"]', "content", page.metaDescription);
+  }, [canonical, page]);
 
   if (!page) {
     return (
-      <main className="min-h-screen bg-background px-4 py-12 text-foreground">
-        <div className="mx-auto max-w-3xl text-center">
+      <main className="min-h-screen w-full max-w-full overflow-hidden bg-background px-4 py-12 text-foreground">
+        <div className="mx-auto w-full max-w-3xl text-center">
           <h1 className="text-3xl font-black">Página não encontrada</h1>
           <Link to="/" className="mt-6 inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3 font-black text-primary-foreground">
             Voltar para o início
@@ -37,18 +49,7 @@ const LocalSeoPage = () => {
   const locationName = page.neighborhood ? `${page.neighborhood}, ${page.city}` : page.city;
   const keyword = page.neighborhood ? `higienização de sofá em ${page.neighborhood}` : `limpeza de estofados em ${page.city}`;
   const whatsappText = `Olá, gostaria de agendar um orçamento de higienização de estofados em ${locationName}.`;
-  const canonical = `${SITE_URL}/${page.slug}`;
   const relatedPages = SEO_LOCATION_PAGES.filter((item) => item.city === page.city && item.slug !== page.slug).slice(0, 6);
-
-  useEffect(() => {
-    document.title = page.metaTitle;
-    setMetaTag('meta[name="description"]', "content", page.metaDescription);
-    setMetaTag('link[rel="canonical"]', "href", canonical);
-    setMetaTag('meta[property="og:title"]', "content", page.metaTitle);
-    setMetaTag('meta[property="og:description"]', "content", page.metaDescription);
-    setMetaTag('meta[name="twitter:title"]', "content", page.metaTitle);
-    setMetaTag('meta[name="twitter:description"]', "content", page.metaDescription);
-  }, [canonical, page.metaDescription, page.metaTitle]);
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
@@ -89,14 +90,14 @@ const LocalSeoPage = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="px-4 pb-10 pt-6 sm:pt-8">
-        <div className="mx-auto max-w-5xl">
-          <nav className="mb-8 flex items-center justify-between gap-4" aria-label="Navegação principal">
+      <section className="w-full max-w-full px-4 pb-10 pt-6 sm:pt-8">
+        <div className="mx-auto w-full max-w-5xl">
+          <nav className="mb-8 flex w-full items-center justify-between gap-3" aria-label="Navegação principal">
             <Link to="/" className="flex items-center gap-3">
-              <img src={logo} alt="Auto Limpeza Pro" className="h-12 w-12 rounded-xl object-cover" loading="eager" />
+              <img src={logo} alt="Auto Limpeza Pro" className="h-12 w-12 max-w-full rounded-xl object-cover" loading="eager" />
               <span className="text-sm font-black leading-tight text-primary">Auto Limpeza<br />Pro</span>
             </Link>
-            <a href={buildWhatsApp(whatsappText)} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-black text-primary-foreground">
+            <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-black text-primary-foreground sm:px-4">
               <MessageCircle className="h-4 w-4" /> WhatsApp
             </a>
           </nav>
@@ -111,17 +112,17 @@ const LocalSeoPage = () => {
                 A {BUSINESS_NAME} realiza {keyword} com foco em limpeza profunda, secagem eficiente e atendimento rápido via WhatsApp. Se você procura uma empresa confiável para deixar sofá, colchão, tapete ou estofado automotivo mais limpo, cheiroso e pronto para o uso, fale agora com nossa equipe.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <a href={buildWhatsApp(whatsappText)} className="inline-flex items-center justify-center gap-2 rounded-xl gradient-primary px-7 py-4 font-black text-primary-foreground glow-green">
+                <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-7 py-4 font-black text-primary-foreground glow-green sm:w-auto">
                   Agendar agora <ArrowRight className="h-5 w-5" />
                 </a>
-                <a href={`tel:+5531980252882`} className="inline-flex items-center justify-center rounded-xl border border-border bg-card px-7 py-4 font-bold text-foreground">
+                <a href={`tel:+5531980252882`} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-card px-7 py-4 font-bold text-foreground sm:w-auto">
                   Ligar {PHONE_DISPLAY}
                 </a>
               </div>
             </div>
             <div className="rounded-xl border border-border bg-card p-5">
               <h2 className="text-xl font-black">Serviços mais buscados</h2>
-              <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {SERVICES.map((service) => (
                   <div key={service} className="rounded-xl bg-secondary p-4">
                     <CheckCircle2 className="mb-3 h-5 w-5 text-primary" />
@@ -135,8 +136,8 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <article className="mx-auto max-w-4xl space-y-5 text-sm leading-7 text-muted-foreground sm:text-base">
+      <section className="w-full max-w-full px-4 py-10">
+        <article className="mx-auto w-full max-w-4xl space-y-5 text-sm leading-7 text-muted-foreground sm:text-base">
           <h2 className="text-2xl font-black text-foreground">Limpeza profissional para estofados na sua região</h2>
           <p>
             A higienização de estofados é um serviço essencial para residências, apartamentos, escritórios, clínicas, lojas e veículos que precisam manter um ambiente mais saudável e agradável. Com o uso diário, o tecido do sofá acumula poeira, suor, pelos, resíduos de alimentos, odores, manchas leves e microrganismos que não saem completamente com aspiração comum. Por isso, quem busca {keyword} precisa de um atendimento técnico, cuidadoso e adaptado ao tipo de tecido.
@@ -161,8 +162,8 @@ const LocalSeoPage = () => {
         </article>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+      <section className="w-full max-w-full px-4 py-10">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { icon: ShieldCheck, title: "Técnica segura", text: "Produtos adequados para sofá, colchão, tapete e estofados automotivos." },
             { icon: Star, title: "Prova social", text: "Clientes atendidos em São José da Lapa, Vespasiano e bairros próximos." },
@@ -177,8 +178,8 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-[1fr_1.1fr]">
+      <section className="w-full max-w-full px-4 py-10">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-5 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="text-2xl font-black">Região atendida</h2>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">
@@ -200,8 +201,8 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto max-w-4xl">
+      <section className="w-full max-w-full px-4 py-10">
+        <div className="mx-auto w-full max-w-4xl">
           <h2 className="mb-5 text-2xl font-black">Perguntas frequentes</h2>
           <div className="space-y-3">
             {faqSchema.mainEntity.map((faq) => (
@@ -214,8 +215,8 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-10 pb-28">
-        <div className="mx-auto max-w-5xl">
+      <section className="w-full max-w-full px-4 py-10 pb-28">
+        <div className="mx-auto w-full max-w-5xl">
           <h2 className="mb-5 text-2xl font-black">Páginas locais relacionadas</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {relatedPages.map((item) => (
