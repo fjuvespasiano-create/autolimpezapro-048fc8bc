@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { SERVICES, CATEGORY_LABELS, type SelectedService, type Service } from "@/data/services";
 import { Check, Minus, Plus } from "lucide-react";
 
@@ -11,13 +11,25 @@ interface ServiceSelectorProps {
 
 const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelectorProps) => {
   const [activeCategory, setActiveCategory] = useState<string>("sofas");
-  const categories = Object.keys(CATEGORY_LABELS);
+  const categories = useMemo(() => Object.keys(CATEGORY_LABELS), []);
 
-  const isSelected = (id: string) => selected.some((s) => s.id === id);
-  const getQty = (id: string) => selected.find((s) => s.id === id)?.quantity || 0;
+  const selectedById = useMemo(
+    () => new Map(selected.map((service) => [service.id, service])),
+    [selected]
+  );
+
+  const total = useMemo(
+    () => selected.reduce((sum, service) => sum + service.price * service.quantity, 0),
+    [selected]
+  );
+
+  const filteredServices = useMemo(
+    () => SERVICES.filter((service) => service.category === activeCategory),
+    [activeCategory]
+  );
 
   const toggleService = (service: Service) => {
-    if (isSelected(service.id)) {
+    if (selectedById.has(service.id)) {
       onUpdate(selected.filter((s) => s.id !== service.id));
     } else {
       onUpdate([...selected, { ...service, quantity: 1 }]);
@@ -32,8 +44,7 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
     );
   };
 
-  const total = selected.reduce((sum, s) => sum + s.price * s.quantity, 0);
-  const filtered = SERVICES.filter((s) => s.category === activeCategory);
+  const formatCurrency = (value: number) => `R$ ${value.toFixed(2).replace(".", ",")}`;
 
   return (
     <section className="min-h-screen px-4 py-8 max-w-2xl mx-auto animate-fade-in">
@@ -59,9 +70,10 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
 
       {/* Service Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-24">
-        {filtered.map((service) => {
-          const active = isSelected(service.id);
-          const qty = getQty(service.id);
+        {filteredServices.map((service) => {
+          const selectedService = selectedById.get(service.id);
+          const active = Boolean(selectedService);
+          const quantity = selectedService?.quantity || 0;
           return (
             <div
               key={service.id}
@@ -77,8 +89,11 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
                   <span className="text-2xl">{service.icon}</span>
                   <h3 className="font-semibold text-foreground text-sm mt-1">{service.name}</h3>
                   <p className="text-primary font-bold mt-1">
-                    R$ {service.price.toFixed(2).replace(".", ",")}
+                    {formatCurrency(service.price)}
                   </p>
+                  {service.description && (
+                    <p className="text-xs text-muted-foreground mt-1">{service.description}</p>
+                  )}
                 </div>
                 {active && (
                   <div className="flex items-center gap-2">
@@ -88,7 +103,7 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
                     >
                       <Minus className="w-4 h-4" />
                     </button>
-                    <span className="font-bold text-foreground w-6 text-center">{qty}</span>
+                    <span className="font-bold text-foreground w-6 text-center">{quantity}</span>
                     <button
                       onClick={(e) => { e.stopPropagation(); updateQty(service.id, 1); }}
                       className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center text-primary-foreground"
@@ -114,7 +129,7 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
           <div>
             <p className="text-xs text-muted-foreground">{selected.length} serviço(s)</p>
             <p className="text-xl font-bold text-primary">
-              R$ {total.toFixed(2).replace(".", ",")}
+              {formatCurrency(total)}
             </p>
           </div>
           <div className="flex gap-3">
