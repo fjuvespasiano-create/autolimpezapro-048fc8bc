@@ -27,7 +27,7 @@ const Confirmation = ({ services, client, onBack, onConfirm }: ConfirmationProps
   };
 
   return (
-    <section className="min-h-screen px-3 sm:px-4 py-6 sm:py-8 max-w-lg mx-auto animate-fade-in">
+    <section className="mx-auto min-h-screen w-full max-w-full px-4 py-6 sm:max-w-lg sm:py-8 animate-fade-in">
       <div className="text-center mb-8">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full gradient-primary glow-green mb-4">
           <CheckCircle2 className="w-8 h-8 text-primary-foreground" />
@@ -79,9 +79,9 @@ const Confirmation = ({ services, client, onBack, onConfirm }: ConfirmationProps
       </div>
 
       {/* Bottom */}
-      <div className="fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-md border-t border-border p-4 z-50">
-        <div className="max-w-lg mx-auto grid grid-cols-[auto_1fr] gap-3">
-          <button onClick={onBack} className="px-5 py-3 rounded-xl bg-secondary text-secondary-foreground font-semibold">
+      <div className="fixed bottom-0 left-0 right-0 z-50 max-w-full border-t border-border bg-card/95 p-4 backdrop-blur-md">
+        <div className="mx-auto grid w-full max-w-lg grid-cols-[auto_1fr] gap-3">
+          <button onClick={onBack} className="min-h-12 rounded-xl bg-secondary px-5 py-3 font-semibold text-secondary-foreground">
             <ArrowLeft className="w-5 h-5" />
           </button>
           <a
@@ -89,7 +89,7 @@ const Confirmation = ({ services, client, onBack, onConfirm }: ConfirmationProps
             target="_blank"
             rel="noopener noreferrer"
             onClick={onConfirm}
-            className="flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-xl gradient-primary text-primary-foreground font-bold text-sm sm:text-base transition-transform hover:scale-105 active:scale-95 glow-green"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-transform hover:scale-105 active:scale-95 sm:px-6 sm:text-base glow-green"
           >
             <Send className="w-5 h-5" />
             Enviar para WhatsApp
