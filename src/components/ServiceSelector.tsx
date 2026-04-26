@@ -47,7 +47,7 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
   const formatCurrency = (value: number) => `R$ ${value.toFixed(2).replace(".", ",")}`;
 
   return (
-    <section className="min-h-screen px-4 py-8 max-w-2xl mx-auto animate-fade-in">
+    <section className="min-h-screen px-3 sm:px-4 py-6 sm:py-8 max-w-2xl mx-auto animate-fade-in">
       <h2 className="text-2xl font-bold mb-1 text-foreground">Escolha os Serviços</h2>
       <p className="text-muted-foreground text-sm mb-6">Selecione os itens que deseja higienizar</p>
 
@@ -69,7 +69,7 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
       </div>
 
       {/* Service Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-24">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-32 sm:mb-24">
         {filteredServices.map((service) => {
           const selectedService = selectedById.get(service.id);
           const active = Boolean(selectedService);
@@ -125,14 +125,14 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
 
       {/* Bottom bar */}
       <div className="fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-md border-t border-border p-4 z-50">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
+        <div className="max-w-2xl mx-auto flex flex-col min-[420px]:flex-row gap-3 min-[420px]:items-center min-[420px]:justify-between">
           <div>
             <p className="text-xs text-muted-foreground">{selected.length} serviço(s)</p>
             <p className="text-xl font-bold text-primary">
               {formatCurrency(total)}
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="grid grid-cols-2 gap-3 min-[420px]:flex">
             <button onClick={onBack} className="px-5 py-3 rounded-xl bg-secondary text-secondary-foreground font-semibold">
               Voltar
             </button>
