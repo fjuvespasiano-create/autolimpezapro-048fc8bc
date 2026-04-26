@@ -23,8 +23,8 @@ const LocalSeoPage = () => {
 
   if (!page) {
     return (
-      <main className="min-h-screen bg-background px-4 py-12 text-foreground">
-        <div className="mx-auto max-w-3xl text-center">
+      <main className="min-h-screen w-full max-w-full overflow-hidden bg-background px-4 py-12 text-foreground">
+        <div className="mx-auto w-full max-w-3xl text-center">
           <h1 className="text-3xl font-black">Página não encontrada</h1>
           <Link to="/" className="mt-6 inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3 font-black text-primary-foreground">
             Voltar para o início
@@ -89,14 +89,14 @@ const LocalSeoPage = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="px-4 pb-10 pt-6 sm:pt-8">
-        <div className="mx-auto max-w-5xl">
-          <nav className="mb-8 flex items-center justify-between gap-4" aria-label="Navegação principal">
+      <section className="w-full max-w-full px-4 pb-10 pt-6 sm:pt-8">
+        <div className="mx-auto w-full max-w-5xl">
+          <nav className="mb-8 flex w-full items-center justify-between gap-3" aria-label="Navegação principal">
             <Link to="/" className="flex items-center gap-3">
-              <img src={logo} alt="Auto Limpeza Pro" className="h-12 w-12 rounded-xl object-cover" loading="eager" />
+              <img src={logo} alt="Auto Limpeza Pro" className="h-12 w-12 max-w-full rounded-xl object-cover" loading="eager" />
               <span className="text-sm font-black leading-tight text-primary">Auto Limpeza<br />Pro</span>
             </Link>
-            <a href={buildWhatsApp(whatsappText)} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-black text-primary-foreground">
+            <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-black text-primary-foreground sm:px-4">
               <MessageCircle className="h-4 w-4" /> WhatsApp
             </a>
           </nav>
@@ -111,17 +111,17 @@ const LocalSeoPage = () => {
                 A {BUSINESS_NAME} realiza {keyword} com foco em limpeza profunda, secagem eficiente e atendimento rápido via WhatsApp. Se você procura uma empresa confiável para deixar sofá, colchão, tapete ou estofado automotivo mais limpo, cheiroso e pronto para o uso, fale agora com nossa equipe.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <a href={buildWhatsApp(whatsappText)} className="inline-flex items-center justify-center gap-2 rounded-xl gradient-primary px-7 py-4 font-black text-primary-foreground glow-green">
+                <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-7 py-4 font-black text-primary-foreground glow-green sm:w-auto">
                   Agendar agora <ArrowRight className="h-5 w-5" />
                 </a>
-                <a href={`tel:+5531980252882`} className="inline-flex items-center justify-center rounded-xl border border-border bg-card px-7 py-4 font-bold text-foreground">
+                <a href={`tel:+5531980252882`} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-card px-7 py-4 font-bold text-foreground sm:w-auto">
                   Ligar {PHONE_DISPLAY}
                 </a>
               </div>
             </div>
             <div className="rounded-xl border border-border bg-card p-5">
               <h2 className="text-xl font-black">Serviços mais buscados</h2>
-              <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {SERVICES.map((service) => (
                   <div key={service} className="rounded-xl bg-secondary p-4">
                     <CheckCircle2 className="mb-3 h-5 w-5 text-primary" />
