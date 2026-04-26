@@ -1,6 +1,6 @@
 import heroBg from "@/assets/hero-car-sofa.jpg";
 import logo from "@/assets/logo.jpeg";
-import { ArrowRight, MapPin, MessageCircle, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, Calendar, Car, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
 
 interface HeroSectionProps {
   onStart: () => void;
@@ -45,7 +45,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="relative min-h-[92svh] overflow-hidden px-4 py-8 sm:py-10">
+      <section className="relative min-h-[92svh] overflow-hidden px-4 py-7 sm:py-10 md:pl-72">
         <div className="absolute inset-0">
           <img
             src={heroBg}
@@ -55,37 +55,64 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
             height={1000}
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/55 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-background/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/25" />
         </div>
 
-        <div className="relative z-10 mx-auto flex min-h-[82svh] max-w-5xl flex-col justify-center text-center animate-fade-in">
-          <img src={logo} alt="Auto Limpeza Pro" className="mx-auto mb-5 w-36 mix-blend-lighten sm:w-44 md:w-56" />
-          <p className="mx-auto mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-2 text-xs font-bold text-primary">
-            <MapPin className="h-4 w-4" /> São José da Lapa • Vespasiano
-          </p>
-          <h1 className="mx-auto max-w-3xl text-4xl font-black leading-tight text-foreground sm:text-5xl md:text-6xl">
-            Higienização de Sofás em São José da Lapa e Vespasiano
+        <aside className="relative z-20 hidden md:fixed md:left-0 md:top-0 md:flex md:h-svh md:w-64 md:flex-col md:border-r md:border-border md:bg-card/95 md:p-6 md:backdrop-blur-xl">
+          <div className="flex items-center gap-3">
+            <Car className="h-6 w-6 text-primary" />
+            <strong className="text-xl font-black leading-tight text-primary">Auto Limpeza<br />Pro</strong>
+          </div>
+          <p className="mt-4 text-sm font-medium leading-relaxed text-muted-foreground">Higienização • Estética • Marido de Aluguel</p>
+          <nav className="mt-9 space-y-3 text-sm font-semibold text-foreground">
+            {[
+              ["Início", Sparkles],
+              ["Serviços", ShieldCheck],
+              ["Agendar", Calendar],
+              ["WhatsApp", MessageCircle],
+            ].map(([label, Icon]) => (
+              <button key={label as string} onClick={onStart} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary first:bg-primary first:text-primary-foreground">
+                <Icon className="h-4 w-4" /> {label as string}
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        <div className="relative z-10 mx-auto flex min-h-[82svh] max-w-5xl flex-col justify-center text-center animate-fade-in md:items-start md:text-left">
+          <img src={logo} alt="Auto Limpeza Pro" className="mx-auto mb-5 w-32 mix-blend-lighten sm:w-40 md:hidden" />
+          <div className="mb-4 flex flex-wrap justify-center gap-2 md:justify-start">
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-bold text-foreground backdrop-blur">
+              <MapPin className="h-4 w-4 text-primary" /> São José da Lapa - MG e Região
+            </p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-bold text-foreground backdrop-blur">
+              <Sparkles className="h-4 w-4 text-primary" /> Higienização • Impermeabilização
+            </p>
+          </div>
+          <h1 className="max-w-3xl text-4xl font-black leading-tight text-foreground sm:text-5xl md:text-6xl">
+            <span className="text-primary">Higienização Profissional</span> de Sofás em São José da Lapa
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Limpeza profunda, impermeabilização e higienização automotiva com orçamento rápido, atendimento local e envio direto pelo WhatsApp.
+          <p className="mt-5 max-w-2xl text-base font-medium leading-relaxed text-muted-foreground sm:text-lg">
+            Especialistas em limpeza profunda de sofás, colchões, tapetes e estofados automotivos. Atendemos São José da Lapa, Vespasiano e região com orçamento rápido pelo WhatsApp.
           </p>
-          <div className="mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+          <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row md:justify-start">
             <button
               onClick={onStart}
               className="inline-flex items-center justify-center gap-2 rounded-xl gradient-primary px-8 py-4 text-base font-black text-primary-foreground glow-green transition-transform hover:scale-105 active:scale-95"
             >
-              Solicitar orçamento agora <ArrowRight className="h-5 w-5" />
+              Ver serviços <ArrowRight className="h-5 w-5" />
             </button>
             <a
               href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20higienização."
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card/80 px-8 py-4 text-base font-bold text-foreground backdrop-blur transition-colors hover:bg-secondary"
             >
-              <MessageCircle className="h-5 w-5 text-primary" /> WhatsApp direto
+              <Calendar className="h-5 w-5 text-primary" /> Agendar agora
             </a>
           </div>
-          <div className="mx-auto mt-8 grid w-full max-w-2xl grid-cols-3 gap-2 sm:gap-4">
+          <div className="mt-8 grid w-full max-w-3xl grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4">
             {[
-              { value: "500+", label: "Clientes" },
+              { value: "2.500+", label: "Clientes" },
+              { value: "8+", label: "Anos" },
               { value: "4.9", label: "Avaliação" },
               { value: "24h", label: "Agendamento" },
             ].map((stat) => (
