@@ -29,7 +29,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen w-full max-w-full overflow-hidden bg-background">
       {step === "hero" && <HeroSection onStart={() => goTo("services")} />}
       {step === "services" && (
         <ServiceSelector
