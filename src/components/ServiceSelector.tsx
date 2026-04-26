@@ -62,7 +62,7 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
         key={service.id}
         type="button"
         onClick={() => toggleService(service)}
-        className={`relative min-h-36 rounded-xl border p-4 text-left transition-all active:scale-[0.98] ${
+        className={`relative min-h-36 w-full rounded-xl border p-4 text-left transition-all active:scale-[0.98] ${
           active
             ? "border-primary bg-primary/10 glow-green-sm"
             : "border-border bg-card hover:border-primary/50 hover:bg-secondary/50"
@@ -106,7 +106,7 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
   };
 
   return (
-    <section className="min-h-screen px-3 py-6 pb-36 sm:px-4 sm:py-8 sm:pb-32 max-w-5xl mx-auto animate-fade-in">
+    <section className="mx-auto min-h-screen w-full max-w-full px-4 py-6 pb-40 sm:max-w-5xl sm:py-8 sm:pb-32 animate-fade-in">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
@@ -121,7 +121,7 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
         </div>
       </div>
 
-      <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
+       <div className="mb-6 flex max-w-full gap-2 overflow-x-auto pb-2 [-webkit-overflow-scrolling:touch]">
         {categoryOrder.map((cat) => (
           <button
             key={cat}
@@ -140,30 +140,30 @@ const ServiceSelector = ({ selected, onUpdate, onNext, onBack }: ServiceSelector
       {suggestedServices.length > 0 && (
         <div className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-4">
           <h3 className="mb-3 text-sm font-black text-foreground">Também recomendado</h3>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {suggestedServices.map((service) => renderServiceCard(service, true))}
           </div>
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {filteredServices.map((service) => renderServiceCard(service))}
       </div>
 
       <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 p-4 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 min-[460px]:flex-row min-[460px]:items-center min-[460px]:justify-between">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 min-[460px]:flex-row min-[460px]:items-center min-[460px]:justify-between">
           <div>
             <p className="text-xs text-muted-foreground">{selected.length} serviço(s) no carrinho</p>
             <p className="text-xl font-black text-primary">{total > 0 ? `${formatCurrency(total)} estimado` : "Orçamento por WhatsApp"}</p>
           </div>
-          <div className="grid grid-cols-2 gap-3 min-[460px]:flex">
-            <button onClick={onBack} className="rounded-xl bg-secondary px-5 py-3 font-bold text-secondary-foreground">
+          <div className="grid w-full grid-cols-2 gap-3 min-[460px]:flex min-[460px]:w-auto">
+            <button onClick={onBack} className="min-h-12 w-full rounded-xl bg-secondary px-5 py-3 font-bold text-secondary-foreground min-[460px]:w-auto">
               Voltar
             </button>
             <button
               onClick={onNext}
               disabled={selected.length === 0}
-              className="rounded-xl gradient-primary px-6 py-3 font-black text-primary-foreground transition-transform hover:scale-105 active:scale-95 disabled:opacity-40"
+              className="min-h-12 w-full rounded-xl gradient-primary px-6 py-3 font-black text-primary-foreground transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 min-[460px]:w-auto"
             >
               Continuar
             </button>
