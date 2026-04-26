@@ -80,9 +80,22 @@ export const CATEGORY_LABELS: Record<ServiceCategory, string> = {
   outros: "✨ Outros serviços",
 };
 
-export const AVAILABLE_TIMES = [
-  "08:00", "09:00", "10:00", "11:00",
-  "13:00", "14:00", "15:00", "16:00", "17:00",
-];
+export const WORKING_HOURS = {
+  start: "08:00",
+  end: "17:00",
+  intervalHours: 3,
+};
+
+export const AVAILABLE_TIMES = ["08:00", "11:00", "14:00"];
+
+export const SCHEDULE_SLOTS = AVAILABLE_TIMES.map((start, index) => {
+  const end = AVAILABLE_TIMES[index + 1] ?? WORKING_HOURS.end;
+
+  return {
+    start,
+    end,
+    label: `${start} às ${end}`,
+  };
+});
 
 export const WHATSAPP_NUMBER = "5531980252882";
