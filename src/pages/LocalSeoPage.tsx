@@ -136,8 +136,8 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <article className="mx-auto max-w-4xl space-y-5 text-sm leading-7 text-muted-foreground sm:text-base">
+      <section className="w-full max-w-full px-4 py-10">
+        <article className="mx-auto w-full max-w-4xl space-y-5 text-sm leading-7 text-muted-foreground sm:text-base">
           <h2 className="text-2xl font-black text-foreground">Limpeza profissional para estofados na sua região</h2>
           <p>
             A higienização de estofados é um serviço essencial para residências, apartamentos, escritórios, clínicas, lojas e veículos que precisam manter um ambiente mais saudável e agradável. Com o uso diário, o tecido do sofá acumula poeira, suor, pelos, resíduos de alimentos, odores, manchas leves e microrganismos que não saem completamente com aspiração comum. Por isso, quem busca {keyword} precisa de um atendimento técnico, cuidadoso e adaptado ao tipo de tecido.
@@ -162,8 +162,8 @@ const LocalSeoPage = () => {
         </article>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+      <section className="w-full max-w-full px-4 py-10">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { icon: ShieldCheck, title: "Técnica segura", text: "Produtos adequados para sofá, colchão, tapete e estofados automotivos." },
             { icon: Star, title: "Prova social", text: "Clientes atendidos em São José da Lapa, Vespasiano e bairros próximos." },
@@ -178,8 +178,8 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-[1fr_1.1fr]">
+      <section className="w-full max-w-full px-4 py-10">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-5 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="text-2xl font-black">Região atendida</h2>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">
@@ -201,8 +201,8 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto max-w-4xl">
+      <section className="w-full max-w-full px-4 py-10">
+        <div className="mx-auto w-full max-w-4xl">
           <h2 className="mb-5 text-2xl font-black">Perguntas frequentes</h2>
           <div className="space-y-3">
             {faqSchema.mainEntity.map((faq) => (
@@ -215,8 +215,8 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-10 pb-28">
-        <div className="mx-auto max-w-5xl">
+      <section className="w-full max-w-full px-4 py-10 pb-28">
+        <div className="mx-auto w-full max-w-5xl">
           <h2 className="mb-5 text-2xl font-black">Páginas locais relacionadas</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {relatedPages.map((item) => (
