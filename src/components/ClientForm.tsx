@@ -53,7 +53,7 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
   return (
     <section className="min-h-screen px-3 sm:px-4 py-6 sm:py-8 max-w-lg mx-auto animate-fade-in">
       <h2 className="text-2xl font-bold mb-1 text-foreground">Seus Dados</h2>
-      <p className="text-muted-foreground text-sm mb-6">Preencha para confirmar o agendamento</p>
+      <p className="text-muted-foreground text-sm mb-6">Informe seus dados para receber o orçamento pelo WhatsApp</p>
 
       <div className="space-y-4 mb-32 sm:mb-24">
         {/* Name */}
@@ -116,7 +116,7 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
             <label className="text-sm font-medium text-foreground mb-1 block">Cidade</label>
             <input
               className={inputClass("city")}
-              placeholder="Cidade"
+              placeholder="São José da Lapa ou Vespasiano"
               value={data.city}
               onChange={(e) => set("city", e.target.value)}
               maxLength={100}
@@ -188,7 +188,7 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
             onClick={handleSubmit}
             className="flex-1 px-6 py-3 rounded-xl gradient-primary text-primary-foreground font-bold transition-transform hover:scale-105 active:scale-95"
           >
-            Revisar Pedido
+            Revisar orçamento
           </button>
         </div>
       </div>
