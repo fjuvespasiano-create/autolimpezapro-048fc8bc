@@ -29,6 +29,11 @@ const faqs = [
 ];
 
 const HeroSection = ({ onStart }: HeroSectionProps) => {
+  const bookingFallback = (preset?: BookingCalculatorPreset) => {
+    const service = preset?.service ? ` para ${preset.service}` : "";
+    return `https://wa.me/5531980252882?text=${encodeURIComponent(`Olá, gostaria de agendar um orçamento${service}.`)}`;
+  };
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -82,9 +87,9 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               ["Agendar", Calendar],
               ["WhatsApp", MessageCircle],
             ].map(([label, Icon]) => (
-              <button key={label as string} onClick={() => onStart()} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary first:bg-primary first:text-primary-foreground">
+              <a key={label as string} href={bookingFallback()} onClick={(event) => { event.preventDefault(); onStart(); }} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary first:bg-primary first:text-primary-foreground">
                 <Icon className="h-4 w-4" /> {label as string}
-              </button>
+              </a>
             ))}
             <Link to="/mapa-do-site" className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary">
               <MapPin className="h-4 w-4" /> Mapa do site
@@ -110,7 +115,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           </p>
           <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row lg:justify-start">
             <a
-              href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20agendar%20uma%20higienização."
+              href={bookingFallback()}
               onClick={(event) => {
                 event.preventDefault();
                 onStart();
@@ -120,7 +125,11 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               Agende agora pelo WhatsApp <ArrowRight className="h-5 w-5" />
             </a>
             <a
-              href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20higienização."
+              href={bookingFallback()}
+              onClick={(event) => {
+                event.preventDefault();
+                onStart();
+              }}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card/80 px-6 py-3 text-sm font-bold text-foreground backdrop-blur transition-colors hover:bg-secondary sm:w-auto sm:text-base"
             >
               <Calendar className="h-5 w-5 text-primary" /> Agendar agora
@@ -150,7 +159,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:flex">
             <Link to="/limpeza-pos-obra" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-secondary px-5 py-3 text-sm font-black text-foreground transition-colors hover:bg-muted">Ver serviço</Link>
-            <button onClick={() => openBookingCalculator({ service: "Pós-obra" })} className="inline-flex min-h-12 items-center justify-center rounded-xl gradient-primary px-5 py-3 text-sm font-black text-primary-foreground">Fazer orçamento</button>
+            <a href={bookingFallback({ service: "Pós-obra" })} onClick={(event) => { event.preventDefault(); openBookingCalculator({ service: "Pós-obra" }); }} className="inline-flex min-h-12 items-center justify-center rounded-xl gradient-primary px-5 py-3 text-sm font-black text-primary-foreground">Fazer orçamento</a>
           </div>
         </div>
       </section>
@@ -160,11 +169,11 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           <h2 className="mb-5 text-2xl font-black text-foreground">Mais agendados</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {featuredServices.map((service) => (
-              <button key={service.item} onClick={() => openBookingCalculator(service.preset)} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-all hover:border-primary/50 hover:bg-secondary/50">
+              <a key={service.item} href={bookingFallback(service.preset)} onClick={(event) => { event.preventDefault(); openBookingCalculator(service.preset); }} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-all hover:border-primary/50 hover:bg-secondary/50">
                 <span className="text-4xl">{service.icon}</span>
                 <strong className="mt-4 block text-sm text-foreground">{service.item}</strong>
                 <span className="mt-1 block text-xs text-muted-foreground">Orçamento em 1 clique</span>
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -195,9 +204,9 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               <h2 className="text-2xl font-black text-foreground">Catálogo de colchões</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Higienização profunda para colchões residenciais, pillow top e itens de cama.</p>
             </div>
-            <button onClick={() => onStart()} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl gradient-primary px-5 py-3 text-sm font-black text-primary-foreground sm:w-auto">
+            <a href={bookingFallback({ service: "Colchão" })} onClick={(event) => { event.preventDefault(); onStart({ service: "Colchão" }); }} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl gradient-primary px-5 py-3 text-sm font-black text-primary-foreground sm:w-auto">
               Fazer orçamento
-            </button>
+            </a>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
@@ -208,11 +217,11 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               { item: "Cabeceira estofada", icon: "🧼", text: "Limpeza combinada com colchão e cama.", preset: { service: "Outro" as const } },
               { item: "Impermeabilização", icon: "🛡️", text: "Proteção para reduzir absorção de líquidos.", preset: { service: "Impermeabilização" as const } },
             ].map((service) => (
-              <button key={service.item} onClick={() => openBookingCalculator(service.preset)} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-colors hover:bg-secondary">
+              <a key={service.item} href={bookingFallback(service.preset)} onClick={(event) => { event.preventDefault(); openBookingCalculator(service.preset); }} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-colors hover:bg-secondary">
                 <span className="text-4xl" aria-hidden="true">{service.icon}</span>
                 <strong className="mt-4 block text-sm text-foreground">{service.item}</strong>
                 <span className="mt-2 block text-xs leading-relaxed text-muted-foreground">{service.text}</span>
-              </button>
+              </a>
             ))}
           </div>
         </div>
