@@ -82,7 +82,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               ["Agendar", Calendar],
               ["WhatsApp", MessageCircle],
             ].map(([label, Icon]) => (
-              <button key={label as string} onClick={onStart} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary first:bg-primary first:text-primary-foreground">
+              <button key={label as string} onClick={() => onStart()} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary first:bg-primary first:text-primary-foreground">
                 <Icon className="h-4 w-4" /> {label as string}
               </button>
             ))}
@@ -110,7 +110,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           </p>
           <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row lg:justify-start">
             <button
-              onClick={onStart}
+              onClick={() => onStart()}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-6 py-3 text-sm font-black text-primary-foreground glow-green transition-transform hover:scale-105 active:scale-95 sm:w-auto sm:text-base"
             >
               Fazer orçamento <ArrowRight className="h-5 w-5" />
@@ -178,7 +178,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               <h2 className="text-2xl font-black text-foreground">Catálogo de colchões</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Higienização profunda para colchões residenciais, pillow top e itens de cama.</p>
             </div>
-            <button onClick={onStart} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl gradient-primary px-5 py-3 text-sm font-black text-primary-foreground sm:w-auto">
+            <button onClick={() => onStart()} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl gradient-primary px-5 py-3 text-sm font-black text-primary-foreground sm:w-auto">
               Fazer orçamento
             </button>
           </div>
