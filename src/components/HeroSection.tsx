@@ -127,8 +127,8 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto max-w-5xl">
+      <section className="px-4 py-8 sm:py-10">
+        <div className="mx-auto w-full max-w-5xl">
           <h2 className="mb-5 text-2xl font-black text-foreground">Mais agendados</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {["Sofá", "Colchão", "Automóvel", "Impermeabilização"].map((item, index) => (
@@ -143,8 +143,8 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
       </section>
 
 
-      <section className="px-4 py-10">
-        <div className="mx-auto max-w-5xl">
+      <section className="px-4 py-8 sm:py-10">
+        <div className="mx-auto w-full max-w-5xl">
           <h2 className="mb-5 text-2xl font-black text-foreground">Atendimento local para SEO</h2>
            <div className="grid gap-3 md:grid-cols-2">
             {CITY_SEO_PAGES.map((page) => (
@@ -164,8 +164,8 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+      <section className="px-4 py-8 sm:py-10">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { icon: ShieldCheck, title: "Limpeza segura", text: "Produtos profissionais para estofados, colchões e veículos." },
             { icon: MessageCircle, title: "Sem cadastro", text: "Escolha os itens e envie o pedido direto para o WhatsApp." },
@@ -180,10 +180,10 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto max-w-5xl">
+      <section className="px-4 py-8 sm:py-10">
+        <div className="mx-auto w-full max-w-5xl">
           <h2 className="mb-5 text-2xl font-black text-foreground">Avaliações de clientes</h2>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {reviews.map((review) => (
               <article key={review.name} className="rounded-xl border border-border bg-card p-5">
                 <p className="mb-3 text-primary">★★★★★</p>
@@ -195,8 +195,8 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
         </div>
       </section>
 
-      <section className="px-4 py-10">
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-[1fr_1.1fr]">
+      <section className="px-4 py-8 sm:py-10">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="text-2xl font-black text-foreground">Região atendida</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -218,8 +218,8 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
         </div>
       </section>
 
-      <section className="px-4 py-10 pb-28">
-        <div className="mx-auto max-w-3xl">
+      <section className="px-4 py-8 pb-28 sm:py-10">
+        <div className="mx-auto w-full max-w-3xl">
           <h2 className="mb-5 text-2xl font-black text-foreground">Perguntas frequentes</h2>
           <div className="space-y-3">
             {faqs.map((faq) => (
