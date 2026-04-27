@@ -166,7 +166,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
 
       <section className="px-4 py-8 sm:py-10">
         <div className="mx-auto w-full max-w-5xl">
-          <h2 className="mb-5 text-2xl font-black text-foreground">Atendimento local para SEO</h2>
+          <h2 className="mb-5 text-2xl font-black text-foreground">Atendimento local</h2>
            <div className="grid gap-3 md:grid-cols-2">
             {CITY_SEO_PAGES.map((page) => (
               <Link key={page.slug} to={`/${page.slug}`} className="rounded-xl border border-border bg-card p-5 transition-colors hover:bg-secondary">
