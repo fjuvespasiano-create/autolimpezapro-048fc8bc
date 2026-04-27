@@ -56,7 +56,7 @@ const pages = [
   { slug: '', title: 'Higienização de Estofados em São José da Lapa', desc: 'Higienização de sofá, colchão, tapete, carro e impermeabilização em São José da Lapa e Vespasiano. Agende agora pelo WhatsApp.', h1: 'Higienização de Estofados em São José da Lapa e Vespasiano', priority: '1.0', changefreq: 'daily', category: 'home' },
   ...cities.map(([slug, city]) => ({ slug, title: `Higienização de Estofados em ${city}`, desc: `Limpeza de sofá, colchão, tapete e impermeabilização em ${city}. Atendimento local com orçamento rápido pelo WhatsApp.`, h1: `Higienização de Estofados em ${city}`, priority: '0.9', changefreq: 'weekly', category: 'cidade' })),
   ...neighborhoods.map(([slug, city, neighborhood]) => ({ slug, title: `Higienização de Sofá ${neighborhood} | ${city}`, desc: `Higienização de sofá em ${neighborhood}, ${city}, com limpeza profunda, impermeabilização e orçamento pelo WhatsApp.`, h1: `Higienização de Sofá em ${neighborhood}, ${city}`, priority: '0.8', changefreq: 'weekly', category: 'bairro' })),
-  ...services.map(([slug, title, desc]) => ({ slug, title: `${title} | Auto Limpeza Pro`, desc, h1: title, priority: '0.7', changefreq: 'monthly', category: 'serviço' })),
+  ...services.map(([slug, title, desc]) => ({ slug, title: slug === 'limpeza-pos-obra' ? 'Limpeza Pós-Obra em São José da Lapa e Vespasiano | Orçamento Rápido' : `${title} | Auto Limpeza Pro`, desc, h1: title, priority: slug === 'limpeza-pos-obra' ? '0.9' : '0.7', changefreq: slug === 'limpeza-pos-obra' ? 'weekly' : 'monthly', category: 'serviço' })),
   ...postConstructionNeighborhoods.map(([slug, title, desc]) => ({ slug, title: `${title} | Orçamento Rápido`, desc, h1: title, priority: '0.8', changefreq: 'weekly', category: 'limpeza pós-obra' })),
   ...intents.map(([slug, title, desc]) => ({ slug, title: `${title} | Auto Limpeza Pro`, desc, h1: title, priority: '0.6', changefreq: 'weekly', category: 'seo' })),
   ...institutional.map(([slug, title, desc]) => ({ slug, title, desc, h1: title, priority: slug === 'mapa-do-site' ? '0.6' : '0.5', changefreq: 'monthly', category: 'institucional' })),
@@ -85,7 +85,7 @@ const schemaFor = (page) => JSON.stringify({
   telephone: '+55 31 98025-2882',
   address: { '@type': 'PostalAddress', addressRegion: 'MG', addressCountry: 'BR' },
   areaServed: ['São José da Lapa', 'Vespasiano'],
-  serviceType: ['Higienização de estofados', 'Higienização de sofá', 'Limpeza de colchão', 'Impermeabilização de estofados'],
+  serviceType: ['Higienização de estofados', 'Higienização de sofá', 'Limpeza de colchão', 'Impermeabilização de estofados', 'Limpeza pós-obra'],
 });
 
 for (const page of unique.values()) {
