@@ -63,7 +63,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
             className="h-full w-full object-cover object-[44%_center] sm:object-center"
             width={1600}
             height={1000}
-            fetchPriority="high"
+            loading="eager"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-background/25" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/25" />
