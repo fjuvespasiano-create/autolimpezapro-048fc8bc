@@ -63,6 +63,11 @@ export const NEIGHBORHOOD_SEO_PAGES: SeoLocationPage[] = [
     ["higienizacao-sofa-nova-granja", "Nova Granja"],
     ["higienizacao-sofa-cachoeira", "Cachoeira"],
     ["higienizacao-sofa-jardim-encantado", "Parque Jardim Encantado"],
+    ["higienizacao-sofa-angicos-sao-jose-da-lapa", "Angicos"],
+    ["higienizacao-sofa-caieiras-sao-jose-da-lapa", "Caieiras"],
+    ["higienizacao-sofa-inacia-de-carvalho", "Inácia de Carvalho"],
+    ["higienizacao-sofa-bela-vista-sao-jose-da-lapa", "Bela Vista"],
+    ["higienizacao-sofa-granjas-reunidas-sao-jose-da-lapa", "Granjas Reunidas"],
   ].map(([slug, neighborhood]) => ({
     slug,
     kind: "neighborhood" as const,
@@ -81,6 +86,11 @@ export const NEIGHBORHOOD_SEO_PAGES: SeoLocationPage[] = [
     ["higienizacao-sofa-caieiras", "Caieiras"],
     ["higienizacao-sofa-santa-clara", "Santa Clara"],
     ["higienizacao-sofa-nova-pampulha", "Nova Pampulha"],
+    ["higienizacao-sofa-celvia-vespasiano", "Célvia"],
+    ["higienizacao-sofa-serra-dourada-vespasiano", "Serra Dourada"],
+    ["higienizacao-sofa-jardim-encantado-vespasiano", "Jardim Encantado"],
+    ["higienizacao-sofa-gavea-vespasiano", "Gávea"],
+    ["higienizacao-sofa-nova-york-vespasiano", "Nova York"],
   ].map(([slug, neighborhood]) => ({
     slug,
     kind: "neighborhood" as const,
