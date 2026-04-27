@@ -26,7 +26,6 @@ type WizardData = {
   date?: Date;
   name: string;
   phone: string;
-  email: string;
 };
 
 const steps = ["Serviço", "Variação", "Quantidade", "Sujeira", "Endereço", "Data", "Dados", "WhatsApp"];
@@ -46,7 +45,6 @@ const bookingSchema = z.object({
   date: z.date().optional(),
   name: z.string().trim().min(2, "Informe seu nome").max(100, "Nome muito longo"),
   phone: z.string().trim().regex(/^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/, "Informe um WhatsApp válido"),
-  email: z.string().trim().email("Informe um email válido").optional().or(z.literal("")),
 });
 
 const initialData: WizardData = {
@@ -62,7 +60,6 @@ const initialData: WizardData = {
   state: "MG",
   name: "",
   phone: "",
-  email: "",
 };
 
 const sanitize = (value: string) => value.replace(/[<>]/g, "").slice(0, 140);
@@ -91,7 +88,7 @@ const GlobalBookingWizard = () => {
   const openWizard = (preset: BookingCalculatorPreset = {}) => {
     const saved = getSavedCustomerData();
     setData({ ...initialData, ...saved, service: preset.service || "", variation: preset.variation || "" });
-    setAutofilled({ name: Boolean(saved.name), phone: Boolean(saved.phone), email: Boolean(saved.email), zipCode: Boolean(saved.zipCode), address: Boolean(saved.address), neighborhood: Boolean(saved.neighborhood), city: Boolean(saved.city), state: Boolean(saved.state) });
+    setAutofilled({ name: Boolean(saved.name), phone: Boolean(saved.phone), zipCode: Boolean(saved.zipCode), address: Boolean(saved.address), neighborhood: Boolean(saved.neighborhood), city: Boolean(saved.city), state: Boolean(saved.state) });
     setStep(preset.service ? 1 : 0);
     setError("");
     setOpen(true);
@@ -110,7 +107,7 @@ const GlobalBookingWizard = () => {
   const update = (field: keyof WizardData, value: string | Date | undefined) => {
     setData((current) => {
       const next = { ...current, [field]: typeof value === "string" ? sanitize(value) : value };
-      if (["name", "phone", "email", "zipCode", "address", "neighborhood", "city", "state"].includes(field)) saveCustomerData(next);
+      if (["name", "phone", "zipCode", "address", "neighborhood", "city", "state"].includes(field)) saveCustomerData(next);
       return next;
     });
     setAutofilled((current) => ({ ...current, [field]: false }));
@@ -185,7 +182,7 @@ const GlobalBookingWizard = () => {
     const payload = result.data;
     const variation = CALCULATOR_VARIATIONS[payload.service].find((item) => item.label === payload.variation);
     const priceText = variation?.basePrice ? `\nPreço base: R$ ${variation.basePrice.toFixed(2).replace(".", ",")}` : "\nPreço base: sob orçamento";
-    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nEndereço: ${payload.address}, ${payload.neighborhood} - ${payload.city}/${payload.state}\nCEP: ${payload.zipCode || "Não informado"}\nRegião sugerida: ${/vespasiano/i.test(payload.city) ? "Vespasiano" : /são josé da lapa|sao jose da lapa/i.test(payload.city) ? "São José da Lapa" : payload.city}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}\nEmail: ${payload.email || "Não informado"}`;
+    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nEndereço: ${payload.address}, ${payload.neighborhood} - ${payload.city}/${payload.state}\nCEP: ${payload.zipCode || "Não informado"}\nRegião sugerida: ${/vespasiano/i.test(payload.city) ? "Vespasiano" : /são josé da lapa|sao jose da lapa/i.test(payload.city) ? "São José da Lapa" : payload.city}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}`;
     window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     setOpen(false);
   };
