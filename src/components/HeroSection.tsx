@@ -95,17 +95,17 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
             </p>
           </div>
           <h1 className="w-full max-w-3xl text-2xl font-black leading-tight text-foreground min-[360px]:text-3xl sm:text-4xl lg:text-5xl">
-            <span className="text-primary">Higienização Profissional</span> de Sofás em São José da Lapa
+            <span className="text-primary">Referência em Higienização</span> de Estofados na sua região
           </h1>
           <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-muted-foreground sm:text-base">
-            Especialistas em limpeza profunda de sofás, colchões, tapetes e estofados automotivos. Atendemos São José da Lapa, Vespasiano e região com orçamento rápido pelo WhatsApp.
+            Especialistas em limpeza profunda de sofás, colchões, tapetes e estofados automotivos em São José da Lapa e Vespasiano. Solicite orçamento rápido pelo WhatsApp e fale com uma equipe local.
           </p>
           <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row lg:justify-start">
             <button
               onClick={onStart}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-6 py-3 text-sm font-black text-primary-foreground glow-green transition-transform hover:scale-105 active:scale-95 sm:w-auto sm:text-base"
             >
-              Ver serviços <ArrowRight className="h-5 w-5" />
+              Fazer orçamento <ArrowRight className="h-5 w-5" />
             </button>
             <a
               href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20higienização."
@@ -140,6 +140,24 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
                 <strong className="mt-4 block text-sm text-foreground">{item}</strong>
                 <span className="mt-1 block text-xs text-muted-foreground">Orçamento em 1 clique</span>
               </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-8 sm:py-10">
+        <div className="mx-auto w-full max-w-5xl">
+          <h2 className="mb-5 text-2xl font-black text-foreground">Por que escolher a Auto Limpeza Pro?</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { title: "Especialistas locais", text: "Atendimento focado em São José da Lapa, Vespasiano e bairros próximos." },
+              { title: "Orçamento rápido", text: "Fluxo direto pelo WhatsApp, sem cadastro e com poucos cliques." },
+              { title: "Serviço completo", text: "Higienização, impermeabilização, remoção de odores e limpeza automotiva." },
+            ].map((item) => (
+              <article key={item.title} className="rounded-xl border border-border bg-card p-5">
+                <h3 className="font-black text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              </article>
             ))}
           </div>
         </div>
