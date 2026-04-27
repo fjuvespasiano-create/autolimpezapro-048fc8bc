@@ -80,8 +80,8 @@ const Confirmation = ({ services, client, onBack, onConfirm }: ConfirmationProps
 
       {/* Bottom */}
       <div className="fixed bottom-0 left-0 right-0 z-50 max-w-full border-t border-border bg-card/95 p-4 backdrop-blur-md">
-        <div className="mx-auto grid w-full max-w-lg grid-cols-[auto_1fr] gap-3">
-          <button onClick={onBack} className="min-h-12 rounded-xl bg-secondary px-5 py-3 font-semibold text-secondary-foreground">
+        <div className="mx-auto grid w-full max-w-lg grid-cols-[3.5rem_1fr] gap-3">
+          <button onClick={onBack} className="flex min-h-12 w-full items-center justify-center rounded-xl bg-secondary px-4 py-3 font-semibold text-secondary-foreground">
             <ArrowLeft className="w-5 h-5" />
           </button>
           <a
