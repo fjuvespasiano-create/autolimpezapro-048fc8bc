@@ -23,7 +23,9 @@ export const CALCULATOR_VARIATIONS: Record<CalculatorCategory, CalculatorVariati
     { label: "Solteiro", basePrice: 140 },
     { label: "Casal", basePrice: 180 },
     { label: "Queen", basePrice: 220 },
+    { label: "Queen size", basePrice: 240 },
     { label: "King", basePrice: 260 },
+    { label: "King size", basePrice: 280 },
   ],
   "Banco de carro": [
     { label: "Bancos dianteiros", basePrice: 160 },

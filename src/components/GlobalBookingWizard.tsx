@@ -163,6 +163,10 @@ const GlobalBookingWizard = () => {
 
   const next = () => {
     if (!validateStep()) return;
+    if (step === 0 && variations.length > 0) {
+      setStep(1);
+      return;
+    }
     setStep((current) => Math.min(current + 1, steps.length - 1));
   };
 
@@ -224,7 +228,7 @@ const GlobalBookingWizard = () => {
           <div className="min-h-56 animate-fade-in space-y-3 py-2 sm:min-h-64">
             {step === 0 && CALCULATOR_CATEGORIES.map((item) => optionButton(item, data.service === item, () => {
               setData((current) => ({ ...current, service: item, variation: "" }));
-              setStep(1);
+              setStep(CALCULATOR_VARIATIONS[item].length > 0 ? 1 : 2);
             }))}
 
             {step === 1 && (
