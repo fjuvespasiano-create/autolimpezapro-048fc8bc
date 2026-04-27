@@ -16,13 +16,13 @@ const SiteMapPage = () => {
   }, []);
 
   return (
-    <main className="min-h-screen w-full max-w-full overflow-hidden bg-background px-4 py-6 text-foreground sm:py-8">
+    <main className="min-h-screen w-full max-w-full overflow-hidden bg-background px-3 py-5 text-foreground sm:px-4 sm:py-8">
       <div className="mx-auto w-full max-w-5xl">
-        <nav className="mb-8 flex w-full items-center justify-between gap-3" aria-label="Navegação principal">
-          <Link to="/" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-black text-foreground transition-colors hover:bg-secondary">
+        <nav className="mb-8 grid w-full grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-between sm:gap-3" aria-label="Navegação principal">
+          <Link to="/" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-black text-foreground transition-colors hover:bg-secondary sm:w-auto">
             <ArrowLeft className="h-4 w-4 text-primary" /> Home
           </Link>
-          <a href={whatsappLink} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-black text-primary-foreground">
+          <a href={whatsappLink} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-black text-primary-foreground sm:w-auto">
             <MessageCircle className="h-4 w-4" /> WhatsApp
           </a>
         </nav>

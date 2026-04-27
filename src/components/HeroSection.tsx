@@ -1,7 +1,7 @@
 import heroBg from "@/assets/hero-car-sofa.jpg";
 import logo from "@/assets/logo.jpeg";
 import { Link } from "react-router-dom";
-import { ArrowRight, Calendar, Car, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Calendar, Car, MapPin, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { CITY_SEO_PAGES, NEIGHBORHOOD_SEO_PAGES } from "@/data/seoLocations";
 
 interface HeroSectionProps {
@@ -43,11 +43,11 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
   };
 
   return (
-    <main className="bg-background">
+    <main className="w-full max-w-full overflow-hidden bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="relative w-full max-w-full overflow-hidden px-4 py-5 sm:py-8 lg:pl-64 xl:pl-72">
+      <section className="relative w-full max-w-full overflow-hidden px-3 py-5 sm:px-4 sm:py-8 xl:pl-72">
         <div className="absolute inset-0">
           <img
             src={heroBg}
@@ -61,7 +61,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/25" />
         </div>
 
-        <aside className="relative z-20 hidden lg:fixed lg:left-0 lg:top-0 lg:flex lg:h-svh lg:w-60 lg:flex-col lg:border-r lg:border-border lg:bg-card/95 lg:p-5 lg:backdrop-blur-xl">
+        <aside className="relative z-20 hidden xl:fixed xl:left-0 xl:top-0 xl:flex xl:h-svh xl:w-60 xl:flex-col xl:border-r xl:border-border xl:bg-card/95 xl:p-5 xl:backdrop-blur-xl">
           <div className="flex items-center gap-3">
             <Car className="h-6 w-6 text-primary" />
             <strong className="text-xl font-black leading-tight text-primary">Auto Limpeza<br />Pro</strong>
@@ -84,9 +84,9 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           </nav>
         </aside>
 
-        <div className="relative z-10 mx-auto flex min-h-[76svh] w-full max-w-[min(100%,64rem)] flex-col justify-center text-center animate-fade-in lg:items-start lg:text-left">
-          <img src={logo} alt="Auto Limpeza Pro" className="mx-auto mb-4 h-auto w-28 max-w-full mix-blend-lighten sm:w-32 lg:hidden" />
-          <div className="mb-3 flex flex-wrap justify-center gap-2 lg:justify-start">
+        <div className="relative z-10 mx-auto flex min-h-[72svh] w-full max-w-5xl flex-col justify-center text-center animate-fade-in xl:items-start xl:text-left">
+          <img src={logo} alt="Auto Limpeza Pro" className="mx-auto mb-4 h-auto w-24 max-w-full mix-blend-lighten sm:w-28 xl:hidden" />
+          <div className="mb-3 flex flex-wrap justify-center gap-2 xl:justify-start">
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-bold text-foreground backdrop-blur">
               <MapPin className="h-4 w-4 text-primary" /> São José da Lapa - MG e Região
             </p>
@@ -94,7 +94,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               <Sparkles className="h-4 w-4 text-primary" /> Higienização • Impermeabilização
             </p>
           </div>
-          <h1 className="w-full max-w-3xl text-3xl font-black leading-tight text-foreground sm:text-4xl lg:text-5xl xl:text-6xl">
+          <h1 className="w-full max-w-3xl text-2xl font-black leading-tight text-foreground min-[360px]:text-3xl sm:text-4xl lg:text-5xl">
             <span className="text-primary">Higienização Profissional</span> de Sofás em São José da Lapa
           </h1>
           <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-muted-foreground sm:text-base">
