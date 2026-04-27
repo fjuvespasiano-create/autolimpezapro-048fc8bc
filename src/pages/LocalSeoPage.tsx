@@ -145,7 +145,7 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="w-full max-w-full px-4 py-10">
+      <section className="w-full max-w-full px-3 py-8 sm:px-4 sm:py-10">
         <article className="mx-auto w-full max-w-4xl space-y-5 text-sm leading-7 text-muted-foreground sm:text-base">
           <h2 className="text-2xl font-black text-foreground">Limpeza profissional para estofados na sua região</h2>
           <p>
@@ -180,7 +180,7 @@ const LocalSeoPage = () => {
         </article>
       </section>
 
-      <section className="w-full max-w-full px-4 py-10">
+      <section className="w-full max-w-full px-3 py-8 sm:px-4 sm:py-10">
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { icon: ShieldCheck, title: "Técnica segura", text: "Produtos adequados para sofá, colchão, tapete e estofados automotivos." },
@@ -196,7 +196,7 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="w-full max-w-full px-4 py-10">
+      <section className="w-full max-w-full px-3 py-8 sm:px-4 sm:py-10">
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-5 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="text-2xl font-black">Região atendida</h2>
@@ -219,7 +219,7 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="w-full max-w-full px-4 py-10">
+      <section className="w-full max-w-full px-3 py-8 sm:px-4 sm:py-10">
         <div className="mx-auto w-full max-w-4xl">
           <h2 className="mb-5 text-2xl font-black">Perguntas frequentes</h2>
           <div className="space-y-3">
@@ -233,7 +233,7 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <section className="w-full max-w-full px-4 py-10 pb-28">
+      <section className="w-full max-w-full px-3 py-8 pb-28 sm:px-4 sm:py-10">
         <div className="mx-auto w-full max-w-5xl">
           <h2 className="mb-5 text-2xl font-black">Páginas locais relacionadas</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
