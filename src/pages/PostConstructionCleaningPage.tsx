@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Home, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { openBookingCalculator } from "@/data/bookingCalculator";
 import { WHATSAPP_NUMBER } from "@/data/services";
@@ -61,8 +61,8 @@ const setMetaTag = (selector: string, attr: "content" | "href", value: string) =
 };
 
 const PostConstructionCleaningPage = () => {
-  const { slug } = useParams();
-  const page = normalizeLocation(slug);
+  const { pathname } = useLocation();
+  const page = normalizeLocation(pathname.replace(/^\//, ""));
   const canonical = `${SITE_URL}/${page.canonicalSlug}`;
   const metaTitle = page.canonicalSlug === "limpeza-pos-obra" ? "Limpeza Pós-Obra em São José da Lapa e Vespasiano | Orçamento Rápido" : `${page.title} | Orçamento Rápido`;
   const metaDescription = page.canonicalSlug === "limpeza-pos-obra" ? MAIN_DESCRIPTION : `Limpeza pós-obra profissional em ${page.location}. Remoção de poeira fina, cimento, gesso e resíduos. Solicite orçamento pelo WhatsApp.`;
