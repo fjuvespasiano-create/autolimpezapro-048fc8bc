@@ -229,7 +229,10 @@ const GlobalBookingWizard = () => {
     <>
       <a
         href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá, gostaria de fazer um orçamento.")}`}
-        onClick={() => openWizard()}
+        onClick={(event) => {
+          event.preventDefault();
+          openWizard();
+        }}
         className="fixed bottom-4 right-4 z-50 inline-flex min-h-14 max-w-[calc(100vw-2rem)] items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-black text-accent-foreground shadow-lg transition-transform hover:scale-105 active:scale-95 sm:px-5"
       >
         <MessageCircle className="h-5 w-5" /> Fazer orçamento
