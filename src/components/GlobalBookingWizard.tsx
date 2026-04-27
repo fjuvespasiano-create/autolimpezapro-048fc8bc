@@ -249,6 +249,10 @@ const GlobalBookingWizard = () => {
               <div className="space-y-3">
                 <label className="block space-y-2">
                   <span className="text-sm font-bold text-foreground">CEP {autoBadge("zipCode")}</span>
+                  <button type="button" onClick={useCurrentLocation} disabled={loadingLocation} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-secondary px-4 py-3 text-sm font-black text-secondary-foreground transition-colors hover:bg-muted disabled:opacity-60">
+                    <LocateFixed className="h-4 w-4 text-primary" /> {loadingLocation ? "Detectando localização..." : "Usar minha localização atual"}
+                  </button>
+                  {locationMessage && <span className="rounded-xl bg-primary/10 px-3 py-2 text-xs font-bold text-primary">{locationMessage}</span>}
                   <input value={data.zipCode} onChange={(event) => handleZipCode(event.target.value)} placeholder="00000-000" autoComplete="postal-code" inputMode="numeric" maxLength={9} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
                   {loadingCep && <span className="text-xs font-bold text-primary">Buscando endereço...</span>}
                 </label>
