@@ -9,6 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Progress } from "@/components/ui/progress";
 import { CALCULATOR_CATEGORIES, CALCULATOR_VARIATIONS, type BookingCalculatorPreset, type CalculatorCategory } from "@/data/bookingCalculator";
 import { WHATSAPP_NUMBER } from "@/data/services";
+import { fetchCepAddress, formatZipCode, getSavedCustomerData, saveCustomerData } from "@/lib/autofill";
 import { cn } from "@/lib/utils";
 
 type WizardData = {
@@ -17,12 +18,18 @@ type WizardData = {
   quantity: string;
   dirtLevel: string;
   location: string;
+  zipCode: string;
+  address: string;
+  neighborhood: string;
+  city: string;
+  state: string;
   date?: Date;
   name: string;
   phone: string;
+  email: string;
 };
 
-const steps = ["Serviço", "Variação", "Quantidade", "Sujeira", "Local", "Data", "Nome", "WhatsApp"];
+const steps = ["Serviço", "Variação", "Quantidade", "Sujeira", "Endereço", "Data", "Dados", "WhatsApp"];
 const dirtOptions = ["Leve", "Médio", "Muito sujo"];
 
 const bookingSchema = z.object({
@@ -30,10 +37,16 @@ const bookingSchema = z.object({
   variation: z.string().trim().min(1, "Escolha uma variação").max(80, "Variação muito longa"),
   quantity: z.string().trim().min(1, "Informe a quantidade").max(60, "Quantidade muito longa"),
   dirtLevel: z.enum(["Leve", "Médio", "Muito sujo"], { required_error: "Escolha o nível de sujeira" }),
-  location: z.string().trim().min(2, "Informe bairro/cidade").max(120, "Local muito longo"),
+  location: z.string().trim().max(160, "Local muito longo").optional(),
+  zipCode: z.string().trim().max(9).optional(),
+  address: z.string().trim().min(2, "Informe o endereço").max(160, "Endereço muito longo"),
+  neighborhood: z.string().trim().min(2, "Informe o bairro").max(100, "Bairro muito longo"),
+  city: z.string().trim().min(2, "Informe a cidade").max(100, "Cidade muito longa"),
+  state: z.string().trim().min(2, "Informe o estado").max(2, "Use a sigla do estado"),
   date: z.date().optional(),
   name: z.string().trim().min(2, "Informe seu nome").max(100, "Nome muito longo"),
   phone: z.string().trim().regex(/^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/, "Informe um WhatsApp válido"),
+  email: z.string().trim().email("Informe um email válido").optional().or(z.literal("")),
 });
 
 const initialData: WizardData = {
@@ -42,8 +55,14 @@ const initialData: WizardData = {
   quantity: "",
   dirtLevel: "",
   location: "",
+  zipCode: "",
+  address: "",
+  neighborhood: "",
+  city: "",
+  state: "MG",
   name: "",
   phone: "",
+  email: "",
 };
 
 const sanitize = (value: string) => value.replace(/[<>]/g, "").slice(0, 140);
@@ -60,6 +79,8 @@ const GlobalBookingWizard = () => {
   const [step, setStep] = useState(0);
   const [data, setData] = useState<WizardData>(initialData);
   const [error, setError] = useState("");
+  const [autofilled, setAutofilled] = useState<Partial<Record<keyof WizardData, boolean>>>({});
+  const [loadingCep, setLoadingCep] = useState(false);
 
   const progress = useMemo(() => ((step + 1) / steps.length) * 100, [step]);
   const selectedCategory = data.service as CalculatorCategory;
@@ -68,7 +89,9 @@ const GlobalBookingWizard = () => {
   useEffect(() => {
     const handleOpen = (event: Event) => {
       const preset = (event as CustomEvent<BookingCalculatorPreset>).detail || {};
-      setData({ ...initialData, service: preset.service || "", variation: preset.variation || "" });
+      const saved = getSavedCustomerData();
+      setData({ ...initialData, ...saved, service: preset.service || "", variation: preset.variation || "" });
+      setAutofilled({ name: Boolean(saved.name), phone: Boolean(saved.phone), email: Boolean(saved.email), zipCode: Boolean(saved.zipCode), address: Boolean(saved.address), neighborhood: Boolean(saved.neighborhood), city: Boolean(saved.city), state: Boolean(saved.state) });
       setStep(preset.service ? 1 : 0);
       setError("");
       setOpen(true);
@@ -79,15 +102,38 @@ const GlobalBookingWizard = () => {
   }, []);
 
   const update = (field: keyof WizardData, value: string | Date | undefined) => {
-    setData((current) => ({ ...current, [field]: typeof value === "string" ? sanitize(value) : value }));
+    setData((current) => {
+      const next = { ...current, [field]: typeof value === "string" ? sanitize(value) : value };
+      if (["name", "phone", "email", "zipCode", "address", "neighborhood", "city", "state"].includes(field)) saveCustomerData(next);
+      return next;
+    });
+    setAutofilled((current) => ({ ...current, [field]: false }));
     setError("");
   };
 
+  const handleZipCode = async (value: string) => {
+    const zipCode = formatZipCode(value);
+    update("zipCode", zipCode);
+    if (zipCode.replace(/\D/g, "").length !== 8) return;
+    setLoadingCep(true);
+    const address = await fetchCepAddress(zipCode).catch(() => null);
+    setLoadingCep(false);
+    if (!address) return;
+    setData((current) => {
+      const next = { ...current, zipCode, ...address };
+      saveCustomerData(next);
+      return next;
+    });
+    setAutofilled((current) => ({ ...current, address: true, neighborhood: true, city: true, state: true }));
+  };
+
   const validateStep = () => {
-    const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "dirtLevel", "location", "date", "name", "phone"];
+    const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "dirtLevel", "address", "date", "name", "phone"];
     const field = fields[step];
     if (field === "date") return true;
-    const result = bookingSchema.pick({ [field]: true } as Record<typeof field, true>).safeParse({ [field]: data[field] });
+    const values = field === "address" ? { address: data.address, neighborhood: data.neighborhood, city: data.city, state: data.state } : { [field]: data[field] };
+    const shape = field === "address" ? { address: true, neighborhood: true, city: true, state: true } : { [field]: true };
+    const result = bookingSchema.pick(shape as Record<keyof WizardData, true>).safeParse(values);
     if (!result.success) setError(result.error.issues[0]?.message || "Preencha este campo");
     return result.success;
   };
@@ -112,7 +158,7 @@ const GlobalBookingWizard = () => {
     const payload = result.data;
     const variation = CALCULATOR_VARIATIONS[payload.service].find((item) => item.label === payload.variation);
     const priceText = variation?.basePrice ? `\nPreço base: R$ ${variation.basePrice.toFixed(2).replace(".", ",")}` : "\nPreço base: sob orçamento";
-    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nLocal: ${payload.location}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}`;
+    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nEndereço: ${payload.address}, ${payload.neighborhood} - ${payload.city}/${payload.state}\nCEP: ${payload.zipCode || "Não informado"}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}\nEmail: ${payload.email || "Não informado"}`;
     window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     setOpen(false);
   };
@@ -130,6 +176,8 @@ const GlobalBookingWizard = () => {
       {value}
     </button>
   );
+
+  const autoBadge = (field: keyof WizardData) => autofilled[field] ? <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">autopreenchido</span> : null;
 
   return (
     <>
@@ -179,16 +227,19 @@ const GlobalBookingWizard = () => {
             {step === 3 && dirtOptions.map((item) => optionButton(item, data.dirtLevel === item, () => update("dirtLevel", item)))}
 
             {step === 4 && (
-              <label className="block space-y-2">
-                <span className="text-sm font-bold text-foreground">Bairro / cidade</span>
-                <input
-                  value={data.location}
-                  onChange={(event) => update("location", event.target.value)}
-                  placeholder="Ex: Centro, São José da Lapa"
-                  maxLength={120}
-                  className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary"
-                />
-              </label>
+              <div className="space-y-3">
+                <label className="block space-y-2">
+                  <span className="text-sm font-bold text-foreground">CEP {autoBadge("zipCode")}</span>
+                  <input value={data.zipCode} onChange={(event) => handleZipCode(event.target.value)} placeholder="00000-000" autoComplete="postal-code" inputMode="numeric" maxLength={9} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                  {loadingCep && <span className="text-xs font-bold text-primary">Buscando endereço...</span>}
+                </label>
+                <input value={data.address} onChange={(event) => update("address", event.target.value)} placeholder="Rua, número" autoComplete="street-address" maxLength={160} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_4rem]">
+                  <input value={data.neighborhood} onChange={(event) => update("neighborhood", event.target.value)} placeholder="Bairro" autoComplete="address-level3" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                  <input value={data.state} onChange={(event) => update("state", event.target.value.toUpperCase().slice(0, 2))} placeholder="UF" autoComplete="address-level1" maxLength={2} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                </div>
+                <input value={data.city} onChange={(event) => update("city", event.target.value)} placeholder="Cidade" autoComplete="address-level2" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+              </div>
             )}
 
             {step === 5 && (
@@ -211,16 +262,22 @@ const GlobalBookingWizard = () => {
             )}
 
             {step === 6 && (
-              <label className="block space-y-2">
-                <span className="text-sm font-bold text-foreground">Nome</span>
-                <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
-              </label>
+              <div className="space-y-3">
+                <label className="block space-y-2">
+                  <span className="text-sm font-bold text-foreground">Nome {autoBadge("name")}</span>
+                  <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" autoComplete="name" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                </label>
+                <label className="block space-y-2">
+                  <span className="text-sm font-bold text-foreground">Email {autoBadge("email")}</span>
+                  <input value={data.email} onChange={(event) => update("email", event.target.value)} placeholder="seu@email.com" autoComplete="email" inputMode="email" maxLength={120} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                </label>
+              </div>
             )}
 
             {step === 7 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">WhatsApp</span>
-                <input value={data.phone} onChange={(event) => update("phone", formatPhone(event.target.value))} placeholder="(31) 99999-9999" inputMode="tel" maxLength={16} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                <input value={data.phone} onChange={(event) => update("phone", formatPhone(event.target.value))} placeholder="(31) 99999-9999" autoComplete="tel" inputMode="tel" maxLength={16} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
               </label>
             )}
 

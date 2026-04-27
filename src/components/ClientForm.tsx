@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SCHEDULE_SLOTS, type ClientData } from "@/data/services";
-import { Calendar, Clock, MapPin, User, Phone, MessageSquare } from "lucide-react";
+import { Calendar, Clock, Mail, MapPin, User, Phone, MessageSquare } from "lucide-react";
+import { fetchCepAddress, formatZipCode, getSavedCustomerData, saveCustomerData } from "@/lib/autofill";
 
 interface ClientFormProps {
   data: ClientData;
@@ -11,10 +12,47 @@ interface ClientFormProps {
 
 const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [autofilled, setAutofilled] = useState<Partial<Record<keyof ClientData, boolean>>>({});
+  const [loadingCep, setLoadingCep] = useState(false);
+
+  useEffect(() => {
+    const saved = getSavedCustomerData();
+    const nextData = { ...data };
+    const filled: Partial<Record<keyof ClientData, boolean>> = {};
+    (["name", "phone", "email", "zipCode", "address", "neighborhood", "city", "state"] as const).forEach((field) => {
+      if (!nextData[field] && saved[field]) {
+        nextData[field] = saved[field] || "";
+        filled[field] = true;
+      }
+    });
+    if (Object.keys(filled).length) {
+      onUpdate(nextData);
+      setAutofilled(filled);
+    }
+  }, []);
 
   const set = (field: keyof ClientData, value: string) => {
-    onUpdate({ ...data, [field]: value });
+    const nextData = { ...data, [field]: value };
+    onUpdate(nextData);
+    if (["name", "phone", "email", "zipCode", "address", "neighborhood", "city", "state"].includes(field)) {
+      saveCustomerData(nextData);
+    }
+    setAutofilled((current) => ({ ...current, [field]: false }));
     if (errors[field]) setErrors((e) => ({ ...e, [field]: "" }));
+  };
+
+  const handleZipCode = async (value: string) => {
+    const zipCode = formatZipCode(value);
+    set("zipCode", zipCode);
+    if (zipCode.replace(/\D/g, "").length !== 8) return;
+    setLoadingCep(true);
+    const address = await fetchCepAddress(zipCode).catch(() => null);
+    setLoadingCep(false);
+    if (!address) return;
+    const nextData = { ...data, zipCode, ...address };
+    onUpdate(nextData);
+    saveCustomerData(nextData);
+    setAutofilled((current) => ({ ...current, address: true, neighborhood: true, city: true, state: true }));
   };
 
   const formatPhone = (val: string) => {
@@ -28,6 +66,7 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
     const e: Record<string, string> = {};
     if (!data.name.trim()) e.name = "Nome obrigatório";
     if (data.phone.replace(/\D/g, "").length < 10) e.phone = "Telefone inválido";
+    if (data.email && !/^\S+@\S+\.\S+$/.test(data.email)) e.email = "Email inválido";
     if (!data.address.trim()) e.address = "Endereço obrigatório";
     if (!data.city.trim()) e.city = "Cidade obrigatória";
     if (!data.date) e.date = "Selecione uma data";
@@ -47,8 +86,10 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
 
   const inputClass = (field: string) =>
     `w-full px-4 py-3 rounded-xl bg-muted border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all ${
-      errors[field] ? "border-destructive" : "border-border"
+      errors[field] ? "border-destructive" : autofilled[field as keyof ClientData] ? "border-primary bg-primary/10" : "border-border"
     }`;
+
+  const AutoBadge = ({ field }: { field: keyof ClientData }) => autofilled[field] ? <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">autopreenchido</span> : null;
 
   return (
     <section className="mx-auto min-h-screen w-full max-w-full px-4 py-6 sm:max-w-lg sm:py-8 animate-fade-in">
@@ -59,13 +100,14 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
         {/* Name */}
         <div>
           <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
-            <User className="w-4 h-4 text-primary" /> Nome Completo
+            <User className="w-4 h-4 text-primary" /> Nome Completo <AutoBadge field="name" />
           </label>
           <input
             className={inputClass("name")}
             placeholder="Seu nome"
             value={data.name}
             onChange={(e) => set("name", e.target.value)}
+            autoComplete="name"
             maxLength={100}
           />
           {errors.name && <p className="text-destructive text-xs mt-1">{errors.name}</p>}
@@ -81,20 +123,39 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
             placeholder="(00) 00000-0000"
             value={data.phone}
             onChange={(e) => set("phone", formatPhone(e.target.value))}
+            autoComplete="tel"
+            inputMode="tel"
           />
           {errors.phone && <p className="text-destructive text-xs mt-1">{errors.phone}</p>}
+        </div>
+
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <Mail className="w-4 h-4 text-primary" /> Email <AutoBadge field="email" />
+          </label>
+          <input className={inputClass("email")} placeholder="seu@email.com" value={data.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" inputMode="email" maxLength={120} />
+          {errors.email && <p className="text-destructive text-xs mt-1">{errors.email}</p>}
+        </div>
+
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <MapPin className="w-4 h-4 text-primary" /> CEP <AutoBadge field="zipCode" />
+          </label>
+          <input className={inputClass("zipCode")} placeholder="00000-000" value={data.zipCode} onChange={(e) => handleZipCode(e.target.value)} autoComplete="postal-code" inputMode="numeric" maxLength={9} />
+          {loadingCep && <p className="text-primary text-xs mt-1">Buscando endereço...</p>}
         </div>
 
         {/* Address */}
         <div>
           <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
-            <MapPin className="w-4 h-4 text-primary" /> Endereço
+            <MapPin className="w-4 h-4 text-primary" /> Endereço <AutoBadge field="address" />
           </label>
           <input
             className={inputClass("address")}
             placeholder="Rua, número"
             value={data.address}
             onChange={(e) => set("address", e.target.value)}
+            autoComplete="street-address"
             maxLength={200}
           />
           {errors.address && <p className="text-destructive text-xs mt-1">{errors.address}</p>}
@@ -103,26 +164,33 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
         {/* Neighborhood + City */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-sm font-medium text-foreground mb-1 block">Bairro</label>
+            <label className="text-sm font-medium text-foreground mb-1 block">Bairro <AutoBadge field="neighborhood" /></label>
             <input
               className={inputClass("neighborhood")}
               placeholder="Bairro"
               value={data.neighborhood}
               onChange={(e) => set("neighborhood", e.target.value)}
+              autoComplete="address-level3"
               maxLength={100}
             />
           </div>
           <div>
-            <label className="text-sm font-medium text-foreground mb-1 block">Cidade</label>
+            <label className="text-sm font-medium text-foreground mb-1 block">Cidade <AutoBadge field="city" /></label>
             <input
               className={inputClass("city")}
               placeholder="São José da Lapa ou Vespasiano"
               value={data.city}
               onChange={(e) => set("city", e.target.value)}
+              autoComplete="address-level2"
               maxLength={100}
             />
             {errors.city && <p className="text-destructive text-xs mt-1">{errors.city}</p>}
           </div>
+        </div>
+
+        <div>
+          <label className="text-sm font-medium text-foreground mb-1 block">Estado <AutoBadge field="state" /></label>
+          <input className={inputClass("state")} placeholder="MG" value={data.state} onChange={(e) => set("state", e.target.value.toUpperCase().slice(0, 2))} autoComplete="address-level1" maxLength={2} />
         </div>
 
         {/* Date */}
