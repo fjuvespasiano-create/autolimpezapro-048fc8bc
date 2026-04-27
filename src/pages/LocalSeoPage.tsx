@@ -118,11 +118,11 @@ const LocalSeoPage = () => {
               </p>
               <h1 className="w-full max-w-3xl text-2xl font-black leading-tight text-foreground min-[360px]:text-3xl sm:text-4xl lg:text-5xl">{page.title}</h1>
               <p className="mt-5 text-sm font-medium leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
-                A {BUSINESS_NAME} realiza {keyword} com foco em limpeza profunda, secagem eficiente e atendimento rápido via WhatsApp. Se você procura uma empresa confiável para deixar sofá, colchão, tapete ou estofado automotivo mais limpo, cheiroso e pronto para o uso, fale agora com nossa equipe.
+                Referência em higienização de estofados em {page.city}, a {BUSINESS_NAME} realiza {keyword} com foco em limpeza profunda, secagem eficiente e atendimento rápido via WhatsApp. Especialistas na sua região para sofá, colchão, tapete e estofado automotivo.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-7 py-4 font-black text-primary-foreground glow-green sm:w-auto">
-                  Agendar agora <ArrowRight className="h-5 w-5" />
+                  Fazer orçamento <ArrowRight className="h-5 w-5" />
                 </a>
                 <a href={`tel:+5531980252882`} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-card px-7 py-4 font-bold text-foreground sm:w-auto">
                   Ligar {PHONE_DISPLAY}
@@ -193,6 +193,19 @@ const LocalSeoPage = () => {
               <p className="mt-2 text-sm text-muted-foreground">{text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="w-full max-w-full px-3 py-8 sm:px-4 sm:py-10">
+        <div className="mx-auto w-full max-w-5xl">
+          <h2 className="mb-5 text-2xl font-black">Por que somos especialistas na região?</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {["Atendimento local em bairros próximos", "Orçamento direto no WhatsApp", "Foco em sofá, colchão e impermeabilização"].map((item) => (
+              <div key={item} className="rounded-xl border border-border bg-card p-5 text-sm font-bold text-foreground">
+                {item}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
