@@ -216,6 +216,26 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
       </section>
 
       <section className="px-4 py-8 sm:py-10">
+        <div className="mx-auto w-full max-w-5xl">
+          <h2 className="mb-5 text-2xl font-black text-foreground">Antes e depois</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {[
+              { label: "Antes", text: "Estofado com marcas de uso, poeira acumulada e odor." },
+              { label: "Depois", text: "Sofá higienizado, mais limpo, cheiroso e pronto para uso." },
+            ].map((item) => (
+              <article key={item.label} className="rounded-xl border border-border bg-card p-5">
+                <div className="mb-4 flex h-44 items-center justify-center rounded-xl bg-secondary text-5xl" aria-hidden="true">
+                  {item.label === "Antes" ? "🛋️" : "✨"}
+                </div>
+                <h3 className="font-black text-foreground">{item.label}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-8 sm:py-10">
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="text-2xl font-black text-foreground">Região atendida</h2>
