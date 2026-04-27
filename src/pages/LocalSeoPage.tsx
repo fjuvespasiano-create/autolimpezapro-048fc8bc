@@ -86,22 +86,22 @@ const LocalSeoPage = () => {
   };
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen w-full max-w-full overflow-hidden bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="w-full max-w-full px-4 pb-10 pt-6 sm:pt-8">
+      <section className="w-full max-w-full px-3 pb-8 pt-5 sm:px-4 sm:pb-10 sm:pt-8">
         <div className="mx-auto w-full max-w-5xl">
-          <nav className="mb-8 flex w-full flex-wrap items-center justify-between gap-3" aria-label="Navegação principal">
-            <Link to="/" className="flex items-center gap-3">
+          <nav className="mb-6 grid w-full grid-cols-1 gap-3 min-[380px]:flex min-[380px]:items-center min-[380px]:justify-between sm:mb-8" aria-label="Navegação principal">
+            <Link to="/" className="flex min-w-0 items-center gap-3">
               <img src={logo} alt="Auto Limpeza Pro" className="h-12 w-12 max-w-full rounded-xl object-cover" loading="eager" />
               <span className="text-sm font-black leading-tight text-primary">Auto Limpeza<br />Pro</span>
             </Link>
-            <div className="flex shrink-0 items-center gap-2">
-              <Link to="/" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border bg-card px-3 py-3 text-sm font-black text-foreground transition-colors hover:bg-secondary sm:px-4">
-                <Home className="h-4 w-4 text-primary" /> <span className="hidden sm:inline">Home</span>
+            <div className="grid w-full grid-cols-2 gap-2 min-[380px]:flex min-[380px]:w-auto min-[380px]:shrink-0">
+              <Link to="/" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-3 py-3 text-sm font-black text-foreground transition-colors hover:bg-secondary sm:px-4">
+                <Home className="h-4 w-4 text-primary" /> <span>Home</span>
               </Link>
-              <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-black text-primary-foreground sm:px-4">
+              <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-black text-primary-foreground sm:px-4">
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </a>
             </div>
@@ -116,7 +116,7 @@ const LocalSeoPage = () => {
               <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs font-bold text-muted-foreground">
                 <MapPin className="h-4 w-4 text-primary" /> Atendimento local em {locationName}
               </p>
-              <h1 className="w-full max-w-3xl text-3xl font-black leading-tight text-foreground sm:text-4xl lg:text-5xl">{page.title}</h1>
+              <h1 className="w-full max-w-3xl text-2xl font-black leading-tight text-foreground min-[360px]:text-3xl sm:text-4xl lg:text-5xl">{page.title}</h1>
               <p className="mt-5 text-sm font-medium leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
                 A {BUSINESS_NAME} realiza {keyword} com foco em limpeza profunda, secagem eficiente e atendimento rápido via WhatsApp. Se você procura uma empresa confiável para deixar sofá, colchão, tapete ou estofado automotivo mais limpo, cheiroso e pronto para o uso, fale agora com nossa equipe.
               </p>
