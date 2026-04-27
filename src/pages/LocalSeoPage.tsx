@@ -197,6 +197,19 @@ const LocalSeoPage = () => {
       </section>
 
       <section className="w-full max-w-full px-3 py-8 sm:px-4 sm:py-10">
+        <div className="mx-auto w-full max-w-5xl">
+          <h2 className="mb-5 text-2xl font-black">Por que somos especialistas na região?</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {["Atendimento local em bairros próximos", "Orçamento direto no WhatsApp", "Foco em sofá, colchão e impermeabilização"].map((item) => (
+              <div key={item} className="rounded-xl border border-border bg-card p-5 text-sm font-bold text-foreground">
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full max-w-full px-3 py-8 sm:px-4 sm:py-10">
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-5 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="text-2xl font-black">Região atendida</h2>
