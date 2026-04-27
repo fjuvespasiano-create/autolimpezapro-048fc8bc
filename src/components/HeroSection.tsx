@@ -84,7 +84,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           </nav>
         </aside>
 
-        <div className="relative z-10 mx-auto flex min-h-[76svh] w-full max-w-5xl flex-col justify-center text-center animate-fade-in lg:items-start lg:text-left">
+        <div className="relative z-10 mx-auto flex min-h-[76svh] w-full max-w-[min(100%,64rem)] flex-col justify-center text-center animate-fade-in lg:items-start lg:text-left">
           <img src={logo} alt="Auto Limpeza Pro" className="mx-auto mb-4 h-auto w-28 max-w-full mix-blend-lighten sm:w-32 lg:hidden" />
           <div className="mb-3 flex flex-wrap justify-center gap-2 lg:justify-start">
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-bold text-foreground backdrop-blur">
