@@ -227,16 +227,19 @@ const GlobalBookingWizard = () => {
             {step === 3 && dirtOptions.map((item) => optionButton(item, data.dirtLevel === item, () => update("dirtLevel", item)))}
 
             {step === 4 && (
-              <label className="block space-y-2">
-                <span className="text-sm font-bold text-foreground">Bairro / cidade</span>
-                <input
-                  value={data.location}
-                  onChange={(event) => update("location", event.target.value)}
-                  placeholder="Ex: Centro, São José da Lapa"
-                  maxLength={120}
-                  className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary"
-                />
-              </label>
+              <div className="space-y-3">
+                <label className="block space-y-2">
+                  <span className="text-sm font-bold text-foreground">CEP {autoBadge("zipCode")}</span>
+                  <input value={data.zipCode} onChange={(event) => handleZipCode(event.target.value)} placeholder="00000-000" autoComplete="postal-code" inputMode="numeric" maxLength={9} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                  {loadingCep && <span className="text-xs font-bold text-primary">Buscando endereço...</span>}
+                </label>
+                <input value={data.address} onChange={(event) => update("address", event.target.value)} placeholder="Rua, número" autoComplete="street-address" maxLength={160} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_4rem]">
+                  <input value={data.neighborhood} onChange={(event) => update("neighborhood", event.target.value)} placeholder="Bairro" autoComplete="address-level3" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                  <input value={data.state} onChange={(event) => update("state", event.target.value.toUpperCase().slice(0, 2))} placeholder="UF" autoComplete="address-level1" maxLength={2} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                </div>
+                <input value={data.city} onChange={(event) => update("city", event.target.value)} placeholder="Cidade" autoComplete="address-level2" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+              </div>
             )}
 
             {step === 5 && (
@@ -259,16 +262,22 @@ const GlobalBookingWizard = () => {
             )}
 
             {step === 6 && (
-              <label className="block space-y-2">
-                <span className="text-sm font-bold text-foreground">Nome</span>
-                <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
-              </label>
+              <div className="space-y-3">
+                <label className="block space-y-2">
+                  <span className="text-sm font-bold text-foreground">Nome {autoBadge("name")}</span>
+                  <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" autoComplete="name" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                </label>
+                <label className="block space-y-2">
+                  <span className="text-sm font-bold text-foreground">Email {autoBadge("email")}</span>
+                  <input value={data.email} onChange={(event) => update("email", event.target.value)} placeholder="seu@email.com" autoComplete="email" inputMode="email" maxLength={120} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                </label>
+              </div>
             )}
 
             {step === 7 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">WhatsApp</span>
-                <input value={data.phone} onChange={(event) => update("phone", formatPhone(event.target.value))} placeholder="(31) 99999-9999" inputMode="tel" maxLength={16} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                <input value={data.phone} onChange={(event) => update("phone", formatPhone(event.target.value))} placeholder="(31) 99999-9999" autoComplete="tel" inputMode="tel" maxLength={16} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
               </label>
             )}
 
