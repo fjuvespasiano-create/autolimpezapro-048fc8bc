@@ -2,10 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { z } from "zod";
-import { ArrowLeft, ArrowRight, CalendarIcon, LocateFixed, MessageCircle, Send } from "lucide-react";
-import { Calendar } from "@/components/ui/calendar";
+import { ArrowLeft, ArrowRight, LocateFixed, MessageCircle, Send } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Progress } from "@/components/ui/progress";
 import { CALCULATOR_CATEGORIES, CALCULATOR_VARIATIONS, type BookingCalculatorPreset, type CalculatorCategory } from "@/data/bookingCalculator";
 import { WHATSAPP_NUMBER } from "@/data/services";
@@ -30,13 +28,12 @@ type WizardData = {
 };
 
 const steps = ["Serviço", "Variação", "Quantidade", "Endereço", "Dados", "WhatsApp"];
-const dirtOptions = ["Leve", "Médio", "Muito sujo"];
 
 const bookingSchema = z.object({
   service: z.enum(CALCULATOR_CATEGORIES, { required_error: "Escolha um serviço" }),
   variation: z.string().trim().min(1, "Escolha uma variação").max(80, "Variação muito longa"),
   quantity: z.string().trim().min(1, "Informe a quantidade").max(60, "Quantidade muito longa"),
-  dirtLevel: z.enum(["Leve", "Médio", "Muito sujo"], { required_error: "Escolha o nível de sujeira" }),
+  dirtLevel: z.string().trim().max(20).optional(),
   location: z.string().trim().max(160, "Local muito longo").optional(),
   zipCode: z.string().trim().max(9).optional(),
   address: z.string().trim().min(2, "Informe o endereço").max(160, "Endereço muito longo"),
@@ -195,7 +192,7 @@ const GlobalBookingWizard = () => {
     const payload = result.data;
     const variation = CALCULATOR_VARIATIONS[payload.service].find((item) => item.label === payload.variation);
     const priceText = variation?.basePrice ? `\nPreço base: R$ ${variation.basePrice.toFixed(2).replace(".", ",")}` : "\nPreço base: sob orçamento";
-    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nEndereço: ${payload.address}, ${payload.neighborhood} - ${payload.city}/${payload.state}\nCEP: ${payload.zipCode || "Não informado"}\nRegião sugerida: ${/vespasiano/i.test(payload.city) ? "Vespasiano" : /são josé da lapa|sao jose da lapa/i.test(payload.city) ? "São José da Lapa" : payload.city}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}`;
+    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel || "A avaliar"}\nEndereço: ${payload.address}, ${payload.neighborhood} - ${payload.city}/${payload.state}\nCEP: ${payload.zipCode || "Não informado"}\nRegião sugerida: ${/vespasiano/i.test(payload.city) ? "Vespasiano" : /são josé da lapa|sao jose da lapa/i.test(payload.city) ? "São José da Lapa" : payload.city}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}`;
     window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     setOpen(false);
   };
