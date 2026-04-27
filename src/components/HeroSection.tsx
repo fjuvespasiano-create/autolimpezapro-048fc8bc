@@ -78,6 +78,9 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
                 <Icon className="h-4 w-4" /> {label as string}
               </button>
             ))}
+            <Link to="/mapa-do-site" className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary">
+              <MapPin className="h-4 w-4" /> Mapa do site
+            </Link>
           </nav>
         </aside>
 
@@ -229,6 +232,14 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-28">
+        <div className="mx-auto w-full max-w-5xl">
+          <Link to="/mapa-do-site" className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-card px-5 py-3 text-sm font-black text-foreground transition-colors hover:bg-secondary sm:w-auto">
+            Ver mapa do site
+          </Link>
         </div>
       </section>
 
