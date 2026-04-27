@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Home, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { openBookingCalculator } from "@/data/bookingCalculator";
 import { WHATSAPP_NUMBER } from "@/data/services";
-import { CITY_SEO_PAGES, NEIGHBORHOOD_SEO_PAGES } from "@/data/seoLocations";
+import { NEIGHBORHOOD_SEO_PAGES } from "@/data/seoLocations";
 
 const SITE_URL = "https://autolimpezapro.lovable.app";
 const PHONE_DISPLAY = "(31) 98025-2882";
