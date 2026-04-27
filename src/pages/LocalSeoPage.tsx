@@ -111,13 +111,13 @@ const LocalSeoPage = () => {
             <ArrowLeft className="h-4 w-4" /> Voltar para Home
           </Link>
 
-          <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs font-bold text-muted-foreground">
                 <MapPin className="h-4 w-4 text-primary" /> Atendimento local em {locationName}
               </p>
-              <h1 className="max-w-3xl text-4xl font-black leading-tight text-foreground sm:text-5xl">{page.title}</h1>
-              <p className="mt-5 text-base font-medium leading-relaxed text-muted-foreground sm:text-lg">
+              <h1 className="w-full max-w-3xl text-3xl font-black leading-tight text-foreground sm:text-4xl lg:text-5xl">{page.title}</h1>
+              <p className="mt-5 text-sm font-medium leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
                 A {BUSINESS_NAME} realiza {keyword} com foco em limpeza profunda, secagem eficiente e atendimento rápido via WhatsApp. Se você procura uma empresa confiável para deixar sofá, colchão, tapete ou estofado automotivo mais limpo, cheiroso e pronto para o uso, fale agora com nossa equipe.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -131,7 +131,7 @@ const LocalSeoPage = () => {
             </div>
             <div className="rounded-xl border border-border bg-card p-5">
               <h2 className="text-xl font-black">Serviços mais buscados</h2>
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
                 {SERVICES.map((service) => (
                   <div key={service} className="rounded-xl bg-secondary p-4">
                     <CheckCircle2 className="mb-3 h-5 w-5 text-primary" />
