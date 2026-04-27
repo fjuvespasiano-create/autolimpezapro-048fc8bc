@@ -1,7 +1,6 @@
 export type SavedCustomerData = {
   name: string;
   phone: string;
-  email: string;
   zipCode: string;
   address: string;
   neighborhood: string;
@@ -20,7 +19,6 @@ const STORAGE_KEY = "auto-limpeza-pro-customer";
 export const emptyCustomerData: SavedCustomerData = {
   name: "",
   phone: "",
-  email: "",
   zipCode: "",
   address: "",
   neighborhood: "",
