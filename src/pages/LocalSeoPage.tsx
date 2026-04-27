@@ -92,7 +92,7 @@ const LocalSeoPage = () => {
 
       <section className="w-full max-w-full px-4 pb-10 pt-6 sm:pt-8">
         <div className="mx-auto w-full max-w-5xl">
-          <nav className="mb-8 flex w-full items-center justify-between gap-3" aria-label="Navegação principal">
+          <nav className="mb-8 flex w-full flex-wrap items-center justify-between gap-3" aria-label="Navegação principal">
             <Link to="/" className="flex items-center gap-3">
               <img src={logo} alt="Auto Limpeza Pro" className="h-12 w-12 max-w-full rounded-xl object-cover" loading="eager" />
               <span className="text-sm font-black leading-tight text-primary">Auto Limpeza<br />Pro</span>
