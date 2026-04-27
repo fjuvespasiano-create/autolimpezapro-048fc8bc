@@ -14,7 +14,6 @@ const Index = () => {
   const [clientData, setClientData] = useState<ClientData>({
     name: "",
     phone: "",
-    email: "",
     zipCode: "",
     address: "",
     neighborhood: "",
