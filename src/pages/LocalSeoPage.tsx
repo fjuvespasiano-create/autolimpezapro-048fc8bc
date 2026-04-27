@@ -109,9 +109,9 @@ const LocalSeoPage = () => {
               <Link to="/" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-3 py-3 text-sm font-black text-foreground transition-colors hover:bg-secondary sm:px-4">
                 <Home className="h-4 w-4 text-primary" /> <span>Home</span>
               </Link>
-              <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-black text-primary-foreground sm:px-4">
+              <button type="button" onClick={() => openBookingCalculator()} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-black text-primary-foreground sm:px-4">
                 <MessageCircle className="h-4 w-4" /> WhatsApp
-              </a>
+              </button>
             </div>
           </nav>
 
@@ -129,9 +129,9 @@ const LocalSeoPage = () => {
                 Referência em higienização de estofados em {page.city}, a {BUSINESS_NAME} realiza {keyword} com foco em limpeza profunda, secagem eficiente e atendimento rápido via WhatsApp. Especialistas na sua região para sofá, colchão, tapete e estofado automotivo.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-7 py-4 font-black text-primary-foreground glow-green sm:w-auto">
+                <button type="button" onClick={() => openBookingCalculator()} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-7 py-4 font-black text-primary-foreground glow-green sm:w-auto">
                   Fazer orçamento <ArrowRight className="h-5 w-5" />
-                </a>
+                </button>
                 <a href={`tel:+5531980252882`} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-card px-7 py-4 font-bold text-foreground sm:w-auto">
                   Ligar {PHONE_DISPLAY}
                 </a>
