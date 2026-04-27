@@ -31,7 +31,7 @@ const LocalSeoPage = () => {
   const staticPage = findSeoPageBySlug(slug);
   const [dynamicPage, setDynamicPage] = useState<DynamicSeoLocationPage | null>(null);
   const [checkingDynamicPage, setCheckingDynamicPage] = useState(!staticPage);
-  const page = staticPage || dynamicPage;
+  const page: DynamicSeoLocationPage | null = staticPage || dynamicPage;
   const canonical = page ? `${SITE_URL}/${page.slug}` : SITE_URL;
 
   useEffect(() => {
