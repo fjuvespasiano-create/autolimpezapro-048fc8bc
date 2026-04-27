@@ -3,6 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import ServiceSelector from "@/components/ServiceSelector";
 import ClientForm from "@/components/ClientForm";
 import Confirmation from "@/components/Confirmation";
+import { openBookingCalculator, type BookingCalculatorPreset } from "@/data/bookingCalculator";
 import { type SelectedService, type ClientData } from "@/data/services";
 
 type Step = "hero" | "services" | "client" | "confirm";
@@ -28,9 +29,13 @@ const Index = () => {
     scrollTop();
   };
 
+  const startBooking = (preset?: BookingCalculatorPreset) => {
+    openBookingCalculator(preset);
+  };
+
   return (
     <div className="min-h-screen w-full max-w-full overflow-hidden bg-background">
-      {step === "hero" && <HeroSection onStart={() => goTo("services")} />}
+      {step === "hero" && <HeroSection onStart={startBooking} />}
       {step === "services" && (
         <ServiceSelector
           selected={selectedServices}

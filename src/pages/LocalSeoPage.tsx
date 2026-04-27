@@ -2,13 +2,21 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2, Home, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
+import { openBookingCalculator, type BookingCalculatorPreset } from "@/data/bookingCalculator";
 import { findSeoPageBySlug, SEO_LOCATION_PAGES } from "@/data/seoLocations";
 import { WHATSAPP_NUMBER } from "@/data/services";
 
 const SITE_URL = "https://autolimpezapro.lovable.app";
 const PHONE_DISPLAY = "(31) 98025-2882";
 const BUSINESS_NAME = "Auto Limpeza Pro";
-const SERVICES = ["sofá", "colchão", "tapete", "cadeiras", "bancos automotivos", "impermeabilização"];
+const SERVICES: Array<{ label: string; preset: BookingCalculatorPreset }> = [
+  { label: "sofá", preset: { service: "Sofá" } },
+  { label: "colchão", preset: { service: "Colchão" } },
+  { label: "tapete", preset: { service: "Outro", variation: "Tapete" } },
+  { label: "cadeiras", preset: { service: "Cadeiras" } },
+  { label: "bancos automotivos", preset: { service: "Banco de carro" } },
+  { label: "impermeabilização", preset: { service: "Impermeabilização" } },
+];
 
 const buildWhatsApp = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
@@ -133,11 +141,11 @@ const LocalSeoPage = () => {
               <h2 className="text-xl font-black">Serviços mais buscados</h2>
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
                 {SERVICES.map((service) => (
-                  <div key={service} className="rounded-xl bg-secondary p-4">
+                  <button key={service.label} type="button" onClick={() => openBookingCalculator(service.preset)} className="rounded-xl bg-secondary p-4 text-left transition-colors hover:bg-muted">
                     <CheckCircle2 className="mb-3 h-5 w-5 text-primary" />
-                    <h3 className="text-sm font-black capitalize">{service}</h3>
+                    <h3 className="text-sm font-black capitalize">{service.label}</h3>
                     <p className="mt-1 text-xs text-muted-foreground">Orçamento pelo WhatsApp</p>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { z } from "zod";
@@ -7,11 +7,13 @@ import { Calendar } from "@/components/ui/calendar";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Progress } from "@/components/ui/progress";
+import { CALCULATOR_CATEGORIES, CALCULATOR_VARIATIONS, type BookingCalculatorPreset, type CalculatorCategory } from "@/data/bookingCalculator";
 import { WHATSAPP_NUMBER } from "@/data/services";
 import { cn } from "@/lib/utils";
 
 type WizardData = {
   service: string;
+  variation: string;
   quantity: string;
   dirtLevel: string;
   location: string;
@@ -20,12 +22,12 @@ type WizardData = {
   phone: string;
 };
 
-const steps = ["Serviço", "Quantidade", "Sujeira", "Local", "Data", "Nome", "WhatsApp"];
-const serviceOptions = ["Sofá", "Colchão", "Banco de carro", "Outro"];
+const steps = ["Serviço", "Variação", "Quantidade", "Sujeira", "Local", "Data", "Nome", "WhatsApp"];
 const dirtOptions = ["Leve", "Médio", "Muito sujo"];
 
 const bookingSchema = z.object({
-  service: z.enum(["Sofá", "Colchão", "Banco de carro", "Outro"], { required_error: "Escolha um serviço" }),
+  service: z.enum(CALCULATOR_CATEGORIES, { required_error: "Escolha um serviço" }),
+  variation: z.string().trim().min(1, "Escolha uma variação").max(80, "Variação muito longa"),
   quantity: z.string().trim().min(1, "Informe a quantidade").max(60, "Quantidade muito longa"),
   dirtLevel: z.enum(["Leve", "Médio", "Muito sujo"], { required_error: "Escolha o nível de sujeira" }),
   location: z.string().trim().min(2, "Informe bairro/cidade").max(120, "Local muito longo"),
@@ -36,6 +38,7 @@ const bookingSchema = z.object({
 
 const initialData: WizardData = {
   service: "",
+  variation: "",
   quantity: "",
   dirtLevel: "",
   location: "",
@@ -59,6 +62,21 @@ const GlobalBookingWizard = () => {
   const [error, setError] = useState("");
 
   const progress = useMemo(() => ((step + 1) / steps.length) * 100, [step]);
+  const selectedCategory = data.service as CalculatorCategory;
+  const variations = CALCULATOR_VARIATIONS[selectedCategory] || [];
+
+  useEffect(() => {
+    const handleOpen = (event: Event) => {
+      const preset = (event as CustomEvent<BookingCalculatorPreset>).detail || {};
+      setData({ ...initialData, service: preset.service || "", variation: preset.variation || "" });
+      setStep(preset.service ? 1 : 0);
+      setError("");
+      setOpen(true);
+    };
+
+    window.addEventListener("booking-calculator:open", handleOpen);
+    return () => window.removeEventListener("booking-calculator:open", handleOpen);
+  }, []);
 
   const update = (field: keyof WizardData, value: string | Date | undefined) => {
     setData((current) => ({ ...current, [field]: typeof value === "string" ? sanitize(value) : value }));
@@ -66,7 +84,7 @@ const GlobalBookingWizard = () => {
   };
 
   const validateStep = () => {
-    const fields: (keyof WizardData)[] = ["service", "quantity", "dirtLevel", "location", "date", "name", "phone"];
+    const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "dirtLevel", "location", "date", "name", "phone"];
     const field = fields[step];
     if (field === "date") return true;
     const result = bookingSchema.pick({ [field]: true } as Record<typeof field, true>).safeParse({ [field]: data[field] });
@@ -92,7 +110,9 @@ const GlobalBookingWizard = () => {
     }
 
     const payload = result.data;
-    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nLocal: ${payload.location}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}`;
+    const variation = CALCULATOR_VARIATIONS[payload.service].find((item) => item.label === payload.variation);
+    const priceText = variation?.basePrice ? `\nPreço base: R$ ${variation.basePrice.toFixed(2).replace(".", ",")}` : "\nPreço base: sob orçamento";
+    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nLocal: ${payload.location}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}`;
     window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     setOpen(false);
   };
@@ -131,9 +151,19 @@ const GlobalBookingWizard = () => {
           <Progress value={progress} className="h-2" />
 
           <div className="min-h-56 animate-fade-in space-y-3 py-2 sm:min-h-64">
-            {step === 0 && serviceOptions.map((item) => optionButton(item, data.service === item, () => update("service", item)))}
+            {step === 0 && CALCULATOR_CATEGORIES.map((item) => optionButton(item, data.service === item, () => setData((current) => ({ ...current, service: item, variation: "" }))))}
 
             {step === 1 && (
+              <div className="space-y-3">
+                {variations.map((item) => optionButton(
+                  item.label,
+                  data.variation === item.label,
+                  () => update("variation", item.label)
+                ))}
+              </div>
+            )}
+
+            {step === 2 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">Quantidade</span>
                 <input
@@ -146,9 +176,9 @@ const GlobalBookingWizard = () => {
               </label>
             )}
 
-            {step === 2 && dirtOptions.map((item) => optionButton(item, data.dirtLevel === item, () => update("dirtLevel", item)))}
+            {step === 3 && dirtOptions.map((item) => optionButton(item, data.dirtLevel === item, () => update("dirtLevel", item)))}
 
-            {step === 3 && (
+            {step === 4 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">Bairro / cidade</span>
                 <input
@@ -161,7 +191,7 @@ const GlobalBookingWizard = () => {
               </label>
             )}
 
-            {step === 4 && (
+            {step === 5 && (
               <div className="space-y-3">
                 <Popover>
                   <PopoverTrigger asChild>
@@ -180,14 +210,14 @@ const GlobalBookingWizard = () => {
               </div>
             )}
 
-            {step === 5 && (
+            {step === 6 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">Nome</span>
                 <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
               </label>
             )}
 
-            {step === 6 && (
+            {step === 7 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">WhatsApp</span>
                 <input value={data.phone} onChange={(event) => update("phone", formatPhone(event.target.value))} placeholder="(31) 99999-9999" inputMode="tel" maxLength={16} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
