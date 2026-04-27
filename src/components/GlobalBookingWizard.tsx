@@ -163,7 +163,7 @@ const GlobalBookingWizard = () => {
   };
 
   const syncLocalSeoPage = async (city: string, neighborhood: string) => {
-    const result = await requestLocalSeoPageFromLocation(city, neighborhood).catch(() => null);
+    const result = await requestLocalSeoPageFromLocation(city, neighborhood, data.service === "Pós-obra" ? "pos_obra_flow" : "booking_flow").catch(() => null);
     if (!result) return;
     setRegionMessage(
       result.status === "published"
