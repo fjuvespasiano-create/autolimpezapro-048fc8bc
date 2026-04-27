@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SCHEDULE_SLOTS, type ClientData } from "@/data/services";
-import { Calendar, Clock, MapPin, User, Phone, MessageSquare } from "lucide-react";
+import { Calendar, Clock, Mail, MapPin, User, Phone, MessageSquare } from "lucide-react";
+import { fetchCepAddress, formatZipCode, getSavedCustomerData, saveCustomerData } from "@/lib/autofill";
 
 interface ClientFormProps {
   data: ClientData;
@@ -11,10 +12,47 @@ interface ClientFormProps {
 
 const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [autofilled, setAutofilled] = useState<Partial<Record<keyof ClientData, boolean>>>({});
+  const [loadingCep, setLoadingCep] = useState(false);
+
+  useEffect(() => {
+    const saved = getSavedCustomerData();
+    const nextData = { ...data };
+    const filled: Partial<Record<keyof ClientData, boolean>> = {};
+    (["name", "phone", "email", "zipCode", "address", "neighborhood", "city", "state"] as const).forEach((field) => {
+      if (!nextData[field] && saved[field]) {
+        nextData[field] = saved[field] || "";
+        filled[field] = true;
+      }
+    });
+    if (Object.keys(filled).length) {
+      onUpdate(nextData);
+      setAutofilled(filled);
+    }
+  }, []);
 
   const set = (field: keyof ClientData, value: string) => {
-    onUpdate({ ...data, [field]: value });
+    const nextData = { ...data, [field]: value };
+    onUpdate(nextData);
+    if (["name", "phone", "email", "zipCode", "address", "neighborhood", "city", "state"].includes(field)) {
+      saveCustomerData(nextData);
+    }
+    setAutofilled((current) => ({ ...current, [field]: false }));
     if (errors[field]) setErrors((e) => ({ ...e, [field]: "" }));
+  };
+
+  const handleZipCode = async (value: string) => {
+    const zipCode = formatZipCode(value);
+    set("zipCode", zipCode);
+    if (zipCode.replace(/\D/g, "").length !== 8) return;
+    setLoadingCep(true);
+    const address = await fetchCepAddress(zipCode).catch(() => null);
+    setLoadingCep(false);
+    if (!address) return;
+    const nextData = { ...data, zipCode, ...address };
+    onUpdate(nextData);
+    saveCustomerData(nextData);
+    setAutofilled((current) => ({ ...current, address: true, neighborhood: true, city: true, state: true }));
   };
 
   const formatPhone = (val: string) => {
@@ -28,6 +66,7 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
     const e: Record<string, string> = {};
     if (!data.name.trim()) e.name = "Nome obrigatório";
     if (data.phone.replace(/\D/g, "").length < 10) e.phone = "Telefone inválido";
+    if (data.email && !/^\S+@\S+\.\S+$/.test(data.email)) e.email = "Email inválido";
     if (!data.address.trim()) e.address = "Endereço obrigatório";
     if (!data.city.trim()) e.city = "Cidade obrigatória";
     if (!data.date) e.date = "Selecione uma data";
@@ -47,8 +86,10 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
 
   const inputClass = (field: string) =>
     `w-full px-4 py-3 rounded-xl bg-muted border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all ${
-      errors[field] ? "border-destructive" : "border-border"
+      errors[field] ? "border-destructive" : autofilled[field as keyof ClientData] ? "border-primary bg-primary/10" : "border-border"
     }`;
+
+  const AutoBadge = ({ field }: { field: keyof ClientData }) => autofilled[field] ? <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">autopreenchido</span> : null;
 
   return (
     <section className="mx-auto min-h-screen w-full max-w-full px-4 py-6 sm:max-w-lg sm:py-8 animate-fade-in">
