@@ -158,7 +158,7 @@ const GlobalBookingWizard = () => {
     const payload = result.data;
     const variation = CALCULATOR_VARIATIONS[payload.service].find((item) => item.label === payload.variation);
     const priceText = variation?.basePrice ? `\nPreço base: R$ ${variation.basePrice.toFixed(2).replace(".", ",")}` : "\nPreço base: sob orçamento";
-    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nLocal: ${payload.location}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}`;
+    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nEndereço: ${payload.address}, ${payload.neighborhood} - ${payload.city}/${payload.state}\nCEP: ${payload.zipCode || "Não informado"}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}\nEmail: ${payload.email || "Não informado"}`;
     window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     setOpen(false);
   };
@@ -176,6 +176,8 @@ const GlobalBookingWizard = () => {
       {value}
     </button>
   );
+
+  const autoBadge = (field: keyof WizardData) => autofilled[field] ? <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">autopreenchido</span> : null;
 
   return (
     <>
