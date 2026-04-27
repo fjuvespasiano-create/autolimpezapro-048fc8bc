@@ -5,7 +5,7 @@ import logo from "@/assets/logo.jpeg";
 import { findSeoPageBySlug, SEO_LOCATION_PAGES } from "@/data/seoLocations";
 import { WHATSAPP_NUMBER } from "@/data/services";
 
-const SITE_URL = "https://carefree-appointments.lovable.app";
+const SITE_URL = "https://autolimpezapro.lovable.app";
 const PHONE_DISPLAY = "(31) 98025-2882";
 const BUSINESS_NAME = "Auto Limpeza Pro";
 const SERVICES = ["sofá", "colchão", "tapete", "cadeiras", "bancos automotivos", "impermeabilização"];
@@ -157,6 +157,12 @@ const LocalSeoPage = () => {
           <p>
             A {BUSINESS_NAME} atende com comunicação simples: você escolhe o serviço, informa o endereço, envia fotos se desejar e recebe uma estimativa pelo WhatsApp. Esse formato evita cadastro, reduz espera e facilita o agendamento. Para quem pesquisa limpeza de estofados em {page.city}, a prioridade é encontrar uma empresa próxima, pontual e transparente; por isso, mantemos dados consistentes, atendimento direto e foco nas cidades de São José da Lapa e Vespasiano.
           </p>
+          <p>
+            O atendimento em {locationName} foi pensado para buscas locais de alta intenção, como {page.neighborhood ? `higienização de sofá em ${page.neighborhood}` : `limpeza de estofados em ${page.city}`}, higienização de colchão, lavagem de sofá, limpeza de cadeiras e impermeabilização residencial. Quem chega por uma pesquisa no Google normalmente precisa resolver o problema com rapidez: sofá com cheiro forte, manchas recentes, poeira acumulada, estofado usado por pets ou necessidade de deixar o ambiente mais apresentável para visitas, clientes ou família.
+          </p>
+          <p>
+            Por isso, esta página reúne informações locais, telefone, mapa, perguntas frequentes e chamada direta para WhatsApp. A proposta é reduzir dúvidas antes do contato e permitir que o orçamento comece em poucos cliques. Ao enviar a mensagem, você pode informar o bairro, tipo de estofado, quantidade de lugares, fotos e se deseja apenas higienização ou também impermeabilização. Com esses dados, a equipe consegue orientar melhor sobre valores, disponibilidade e cuidados antes do serviço.
+          </p>
           <h2 className="text-2xl font-black text-foreground">Benefícios da higienização e impermeabilização</h2>
           <p>
             A limpeza profissional melhora a aparência do sofá, reduz odores, ajuda no controle de ácaros e remove sujeiras profundas que ficam presas nas fibras. Em casas com crianças, pets ou pessoas alérgicas, a manutenção periódica faz diferença na rotina. A impermeabilização, quando indicada, cria uma camada protetora que dificulta a absorção imediata de líquidos, oferecendo mais tempo para limpeza em caso de acidentes.
@@ -167,6 +173,9 @@ const LocalSeoPage = () => {
           <h2 className="text-2xl font-black text-foreground">Atendimento local, confiança e conversão rápida</h2>
           <p>
             Para facilitar sua decisão, mantemos botão de WhatsApp em todas as páginas, mapa incorporado e informações claras de contato. Se você está em {locationName} e precisa de higienização de sofá, limpeza de estofados ou impermeabilização, chame agora e solicite um orçamento. O atendimento local permite organizar melhor os horários de expediente, reduzir deslocamentos e oferecer uma experiência mais ágil para bairros próximos.
+          </p>
+          <p>
+            Clientes de São José da Lapa, Vespasiano e bairros próximos valorizam um atendimento direto, sem formulários longos e sem necessidade de login. A navegação mobile-first deixa os botões de ação visíveis, facilita o toque no celular e mantém o foco no agendamento. Essa estrutura ajuda tanto na experiência do visitante quanto na leitura do Google, combinando conteúdo útil, dados locais consistentes e páginas específicas para cada região atendida.
           </p>
         </article>
       </section>
