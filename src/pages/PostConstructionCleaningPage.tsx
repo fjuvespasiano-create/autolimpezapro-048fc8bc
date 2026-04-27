@@ -105,7 +105,7 @@ const PostConstructionCleaningPage = () => {
             <Link to="/" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-black text-foreground transition-colors hover:bg-secondary sm:w-auto">
               <Home className="h-4 w-4 text-primary" /> Home
             </Link>
-            <a href={buildWhatsApp(page.location)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-black text-primary-foreground sm:w-auto">
+            <a href={buildWhatsApp(page.location)} onClick={(event) => { event.preventDefault(); openBookingCalculator({ service: "Pós-obra" }); }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-black text-primary-foreground sm:w-auto">
               <MessageCircle className="h-4 w-4" /> Agende agora pelo WhatsApp
             </a>
           </nav>
@@ -120,9 +120,9 @@ const PostConstructionCleaningPage = () => {
                 Removemos sujeira pesada, poeira fina, respingos de cimento, gesso e resíduos da obra para deixar casas, apartamentos e pontos comerciais prontos para uso em {page.location}.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <button type="button" onClick={() => openBookingCalculator({ service: "Pós-obra" })} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-7 py-4 font-black text-primary-foreground glow-green sm:w-auto">
+                <a href={buildWhatsApp(page.location)} onClick={(event) => { event.preventDefault(); openBookingCalculator({ service: "Pós-obra" }); }} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-7 py-4 font-black text-primary-foreground glow-green sm:w-auto">
                   Fazer orçamento de limpeza pós-obra <ArrowRight className="h-5 w-5" />
-                </button>
+                </a>
                 <a href={`tel:+5531980252882`} className="inline-flex min-h-14 w-full items-center justify-center rounded-xl border border-border bg-card px-7 py-4 font-bold text-foreground sm:w-auto">
                   Ligar {PHONE_DISPLAY}
                 </a>
@@ -133,9 +133,9 @@ const PostConstructionCleaningPage = () => {
               <p className="mt-3 text-sm leading-7 text-muted-foreground">Informe tipo de imóvel, nível de sujeira, cidade, bairro, nome e telefone. A equipe recebe tudo organizado no WhatsApp para responder mais rápido.</p>
               <div className="mt-5 grid grid-cols-1 gap-2">
                 {["Casa pequena", "Casa média", "Casa grande", "Apartamento", "Comercial"].map((item) => (
-                  <button key={item} type="button" onClick={() => openBookingCalculator({ service: "Pós-obra", variation: item })} className="min-h-12 rounded-xl bg-secondary px-4 py-3 text-left text-sm font-black text-foreground transition-colors hover:bg-muted">
+                  <a key={item} href={buildWhatsApp(page.location)} onClick={(event) => { event.preventDefault(); openBookingCalculator({ service: "Pós-obra", variation: item }); }} className="min-h-12 rounded-xl bg-secondary px-4 py-3 text-left text-sm font-black text-foreground transition-colors hover:bg-muted">
                     {item}
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
