@@ -293,16 +293,10 @@ const GlobalBookingWizard = () => {
             )}
 
             {step === 6 && (
-              <div className="space-y-3">
-                <label className="block space-y-2">
-                  <span className="text-sm font-bold text-foreground">Nome {autoBadge("name")}</span>
-                  <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" autoComplete="name" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
-                </label>
-                <label className="block space-y-2">
-                  <span className="text-sm font-bold text-foreground">Email {autoBadge("email")}</span>
-                  <input value={data.email} onChange={(event) => update("email", event.target.value)} placeholder="seu@email.com" autoComplete="email" inputMode="email" maxLength={120} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
-                </label>
-              </div>
+              <label className="block space-y-2">
+                <span className="text-sm font-bold text-foreground">Nome {autoBadge("name")}</span>
+                <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" autoComplete="name" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+              </label>
             )}
 
             {step === 7 && (
