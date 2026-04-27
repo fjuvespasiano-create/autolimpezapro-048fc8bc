@@ -48,6 +48,12 @@ const neighborhoodPages = [
 
 const normalizeLocation = (slug?: string) => {
   if (!slug || slug === "limpeza-pos-obra") return { title: MAIN_TITLE, location: "São José da Lapa e Vespasiano", city: "São José da Lapa e Vespasiano", neighborhood: "", canonicalSlug: "limpeza-pos-obra" };
+  const dynamicMatch = slug.match(/^limpeza-pos-obra-(.+)-(sao-jose-da-lapa|vespasiano)$/);
+  if (dynamicMatch) {
+    const city = dynamicMatch[2] === "vespasiano" ? "Vespasiano" : "São José da Lapa";
+    const neighborhood = dynamicMatch[1].replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+    return { title: `Limpeza Pós-Obra em ${neighborhood}, ${city}`, location: `${neighborhood}, ${city}`, city, neighborhood, canonicalSlug: slug };
+  }
   const city = cityPages.find((page) => page.slug === slug);
   if (city) return { title: `Limpeza Pós-Obra em ${city.city}`, location: city.city, city: city.city, neighborhood: "", canonicalSlug: city.slug };
   const neighborhood = neighborhoodPages.find((page) => page.slug === slug);
