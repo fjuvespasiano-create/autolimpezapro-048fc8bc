@@ -161,6 +161,10 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
           <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
             <MapPin className="w-4 h-4 text-primary" /> CEP <AutoBadge field="zipCode" />
           </label>
+          <button type="button" onClick={useCurrentLocation} disabled={loadingLocation} className="mb-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-secondary px-4 py-3 text-sm font-black text-secondary-foreground transition-colors hover:bg-muted disabled:opacity-60">
+            <LocateFixed className="h-4 w-4 text-primary" /> {loadingLocation ? "Detectando localização..." : "Usar minha localização atual"}
+          </button>
+          {locationMessage && <p className="mb-2 rounded-xl bg-primary/10 px-3 py-2 text-xs font-bold text-primary">{locationMessage}</p>}
           <input className={inputClass("zipCode")} placeholder="00000-000" value={data.zipCode} onChange={(e) => handleZipCode(e.target.value)} autoComplete="postal-code" inputMode="numeric" maxLength={9} />
           {loadingCep && <p className="text-primary text-xs mt-1">Buscando endereço...</p>}
         </div>
