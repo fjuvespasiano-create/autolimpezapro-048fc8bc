@@ -21,7 +21,7 @@ const Confirmation = ({ services, client, onBack, onConfirm }: ConfirmationProps
       .map((s) => `• ${s.name} x${s.quantity} — R$ ${(s.price * s.quantity).toFixed(2).replace(".", ",")}`)
       .join("\n");
 
-    const msg = `🧹 *AGENDAMENTO AUTO LIMPEZA PRO*\n\n👤 *Cliente:* ${client.name}\n📞 *WhatsApp:* ${client.phone}\n✉️ *Email:* ${client.email || "Não informado"}\n📍 *Endereço:* ${client.address}, ${client.neighborhood} - ${client.city}/${client.state}\n📮 *CEP:* ${client.zipCode || "Não informado"}\n📅 *Data:* ${formatDate(client.date)}\n🕐 *Horário:* ${client.time}\n\n🛋️ *Serviços:*\n${servicesList}\n\n💰 *Total: R$ ${total.toFixed(2).replace(".", ",")}*\n\n📝 *Obs:* ${client.notes || "Nenhuma"}`;
+    const msg = `🧹 *AGENDAMENTO AUTO LIMPEZA PRO*\n\n👤 *Cliente:* ${client.name}\n📞 *WhatsApp:* ${client.phone}\n📍 *Endereço:* ${client.address}, ${client.neighborhood} - ${client.city}/${client.state}\n📮 *CEP:* ${client.zipCode || "Não informado"}\n📅 *Data:* ${formatDate(client.date)}\n🕐 *Horário:* ${client.time}\n\n🛋️ *Serviços:*\n${servicesList}\n\n💰 *Total: R$ ${total.toFixed(2).replace(".", ",")}*\n\n📝 *Obs:* ${client.notes || "Nenhuma"}`;
 
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   };
@@ -42,7 +42,6 @@ const Confirmation = ({ services, client, onBack, onConfirm }: ConfirmationProps
         <div className="space-y-1 text-sm">
           <p className="text-foreground"><span className="text-muted-foreground">Nome:</span> {client.name}</p>
           <p className="text-foreground"><span className="text-muted-foreground">WhatsApp:</span> {client.phone}</p>
-          {client.email && <p className="text-foreground"><span className="text-muted-foreground">Email:</span> {client.email}</p>}
           <p className="text-foreground"><span className="text-muted-foreground">Endereço:</span> {client.address}, {client.neighborhood} - {client.city}/{client.state}</p>
           {client.zipCode && <p className="text-foreground"><span className="text-muted-foreground">CEP:</span> {client.zipCode}</p>}
           <p className="text-foreground"><span className="text-muted-foreground">Data:</span> {formatDate(client.date)} às {client.time}</p>
