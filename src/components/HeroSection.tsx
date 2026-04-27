@@ -2,11 +2,19 @@ import heroBg from "@/assets/hero-car-sofa.jpg";
 import logo from "@/assets/logo.jpeg";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, Car, MapPin, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { openBookingCalculator, type BookingCalculatorPreset } from "@/data/bookingCalculator";
 import { CITY_SEO_PAGES, NEIGHBORHOOD_SEO_PAGES } from "@/data/seoLocations";
 
 interface HeroSectionProps {
-  onStart: () => void;
+  onStart: (preset?: BookingCalculatorPreset) => void;
 }
+
+const featuredServices: Array<{ item: string; icon: string; preset: BookingCalculatorPreset }> = [
+  { item: "Sofá", icon: "🛋️", preset: { service: "Sofá" } },
+  { item: "Colchão", icon: "🛏️", preset: { service: "Colchão" } },
+  { item: "Automóvel", icon: "🚗", preset: { service: "Banco de carro" } },
+  { item: "Impermeabilização", icon: "🛡️", preset: { service: "Impermeabilização" } },
+];
 
 const reviews = [
   { name: "Mariana S.", text: "Meu sofá ficou com cheiro de novo. Atendimento rápido em Vespasiano." },
@@ -134,10 +142,10 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
         <div className="mx-auto w-full max-w-5xl">
           <h2 className="mb-5 text-2xl font-black text-foreground">Mais agendados</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {["Sofá", "Colchão", "Automóvel", "Impermeabilização"].map((item, index) => (
-              <button key={item} onClick={onStart} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-all hover:border-primary/50 hover:bg-secondary/50">
-                <span className="text-4xl">{["🛋️", "🛏️", "🚗", "🛡️"][index]}</span>
-                <strong className="mt-4 block text-sm text-foreground">{item}</strong>
+            {featuredServices.map((service) => (
+              <button key={service.item} onClick={() => openBookingCalculator(service.preset)} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-all hover:border-primary/50 hover:bg-secondary/50">
+                <span className="text-4xl">{service.icon}</span>
+                <strong className="mt-4 block text-sm text-foreground">{service.item}</strong>
                 <span className="mt-1 block text-xs text-muted-foreground">Orçamento em 1 clique</span>
               </button>
             ))}
@@ -176,14 +184,14 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { item: "Colchão solteiro", icon: "🛏️", text: "Limpeza contra poeira, odores e ácaros." },
-              { item: "Colchão casal", icon: "🛏️", text: "Ideal para manutenção periódica do quarto." },
-              { item: "Queen ou King", icon: "🛌", text: "Atendimento para colchões maiores sob orçamento." },
-              { item: "Pillow top", icon: "✨", text: "Higienização de camada extra acolchoada." },
-              { item: "Cabeceira estofada", icon: "🧼", text: "Limpeza combinada com colchão e cama." },
-              { item: "Impermeabilização", icon: "🛡️", text: "Proteção para reduzir absorção de líquidos." },
+              { item: "Colchão solteiro", icon: "🛏️", text: "Limpeza contra poeira, odores e ácaros.", preset: { service: "Colchão" as const } },
+              { item: "Colchão casal", icon: "🛏️", text: "Ideal para manutenção periódica do quarto.", preset: { service: "Colchão" as const } },
+              { item: "Queen ou King", icon: "🛌", text: "Atendimento para colchões maiores sob orçamento.", preset: { service: "Colchão" as const } },
+              { item: "Pillow top", icon: "✨", text: "Higienização de camada extra acolchoada.", preset: { service: "Colchão" as const } },
+              { item: "Cabeceira estofada", icon: "🧼", text: "Limpeza combinada com colchão e cama.", preset: { service: "Outro" as const } },
+              { item: "Impermeabilização", icon: "🛡️", text: "Proteção para reduzir absorção de líquidos.", preset: { service: "Impermeabilização" as const } },
             ].map((service) => (
-              <button key={service.item} onClick={onStart} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-colors hover:bg-secondary">
+              <button key={service.item} onClick={() => openBookingCalculator(service.preset)} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-colors hover:bg-secondary">
                 <span className="text-4xl" aria-hidden="true">{service.icon}</span>
                 <strong className="mt-4 block text-sm text-foreground">{service.item}</strong>
                 <span className="mt-2 block text-xs leading-relaxed text-muted-foreground">{service.text}</span>
