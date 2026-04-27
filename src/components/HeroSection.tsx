@@ -242,13 +242,6 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
         </div>
       </section>
 
-      <a
-        href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20higienização."
-        className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full gradient-primary text-primary-foreground glow-green transition-transform hover:scale-105"
-        aria-label="Chamar no WhatsApp"
-      >
-        <MessageCircle className="h-7 w-7" />
-      </a>
     </main>
   );
 };
