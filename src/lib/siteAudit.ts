@@ -67,7 +67,7 @@ export const runSiteAudit = async (): Promise<AuditReport> => {
     suggestion: missingAutocomplete.length ? "Garantir que os campos estejam renderizados no fluxo final antes do envio." : undefined,
   });
 
-  const whatsappLinks = buttons.filter((button) => button instanceof HTMLAnchorElement && /wa\.me|api\.whatsapp/i.test(button.href));
+  const whatsappLinks = buttons.filter((button): button is HTMLAnchorElement => button instanceof HTMLAnchorElement && /wa\.me|api\.whatsapp/i.test(button.href));
   const invalidWhatsapp = whatsappLinks.filter((link) => !link.href.includes("text="));
   add(items, {
     area: "WhatsApp",
