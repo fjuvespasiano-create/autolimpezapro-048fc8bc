@@ -29,7 +29,15 @@ const services = [
   ['limpeza-de-cadeiras', 'Limpeza de Cadeiras', 'Limpeza profissional de cadeiras residenciais, escritórios, igrejas e empresas com atendimento local e orçamento pelo WhatsApp.'],
   ['higienizacao-automotiva', 'Higienização Automotiva', 'Higienização de bancos, carpetes e estofados automotivos com atendimento em São José da Lapa e Vespasiano.'],
   ['impermeabilizacao-de-estofados', 'Impermeabilização de Estofados', 'Proteção profissional para sofás, cadeiras, colchões e estofados contra líquidos e manchas do dia a dia.'],
+  ['limpeza-pos-obra', 'Limpeza Pós-Obra em São José da Lapa e Vespasiano', 'Limpeza pós-obra profissional em São José da Lapa e Vespasiano. Remoção de sujeira pesada, poeira e resíduos. Solicite seu orçamento agora.'],
+  ['limpeza-pos-obra-sao-jose-da-lapa', 'Limpeza Pós-Obra em São José da Lapa', 'Limpeza pós-obra em São José da Lapa com remoção de cimento, gesso, tinta, poeira fina e resíduos de reforma.'],
+  ['limpeza-pos-obra-vespasiano', 'Limpeza Pós-Obra em Vespasiano', 'Limpeza pós-obra em Vespasiano para casas, apartamentos e comércios com orçamento rápido pelo WhatsApp.'],
 ];
+const postConstructionNeighborhoods = neighborhoods.map(([slug, city, neighborhood]) => [
+  `limpeza-pos-obra-${slug.replace('higienizacao-sofa-', '')}`,
+  `Limpeza Pós-Obra em ${neighborhood}, ${city}`,
+  `Limpeza pós-obra em ${neighborhood}, ${city}, com remoção de poeira fina, cimento, gesso, tinta e resíduos de reforma.`,
+]);
 const intents = [
   ['quanto-custa-higienizacao-de-sofa', 'Quanto custa higienização de sofá?', 'Entenda o que influencia o preço da higienização de sofá e peça orçamento rápido pelo WhatsApp.'],
   ['preco-limpeza-estofados-vespasiano', 'Preço de limpeza de estofados em Vespasiano', 'Veja como solicitar orçamento para limpeza de sofá, colchão e estofados em Vespasiano.'],
@@ -49,6 +57,7 @@ const pages = [
   ...cities.map(([slug, city]) => ({ slug, title: `Higienização de Estofados em ${city}`, desc: `Limpeza de sofá, colchão, tapete e impermeabilização em ${city}. Atendimento local com orçamento rápido pelo WhatsApp.`, h1: `Higienização de Estofados em ${city}`, priority: '0.9', changefreq: 'weekly', category: 'cidade' })),
   ...neighborhoods.map(([slug, city, neighborhood]) => ({ slug, title: `Higienização de Sofá ${neighborhood} | ${city}`, desc: `Higienização de sofá em ${neighborhood}, ${city}, com limpeza profunda, impermeabilização e orçamento pelo WhatsApp.`, h1: `Higienização de Sofá em ${neighborhood}, ${city}`, priority: '0.8', changefreq: 'weekly', category: 'bairro' })),
   ...services.map(([slug, title, desc]) => ({ slug, title: `${title} | Auto Limpeza Pro`, desc, h1: title, priority: '0.7', changefreq: 'monthly', category: 'serviço' })),
+  ...postConstructionNeighborhoods.map(([slug, title, desc]) => ({ slug, title: `${title} | Orçamento Rápido`, desc, h1: title, priority: '0.8', changefreq: 'weekly', category: 'limpeza pós-obra' })),
   ...intents.map(([slug, title, desc]) => ({ slug, title: `${title} | Auto Limpeza Pro`, desc, h1: title, priority: '0.6', changefreq: 'weekly', category: 'seo' })),
   ...institutional.map(([slug, title, desc]) => ({ slug, title, desc, h1: title, priority: slug === 'mapa-do-site' ? '0.6' : '0.5', changefreq: 'monthly', category: 'institucional' })),
 ];
