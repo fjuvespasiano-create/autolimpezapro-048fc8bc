@@ -197,8 +197,8 @@ const GlobalBookingWizard = () => {
             {error && <p className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive">{error}</p>}
           </div>
 
-          <div className="grid grid-cols-[auto_1fr] gap-3">
-            <button type="button" onClick={back} disabled={step === 0} className="min-h-12 rounded-xl bg-secondary px-4 py-3 font-bold text-secondary-foreground disabled:opacity-40">
+          <div className="grid grid-cols-[3.5rem_1fr] gap-3">
+            <button type="button" onClick={back} disabled={step === 0} className="flex min-h-12 w-full items-center justify-center rounded-xl bg-secondary px-4 py-3 font-bold text-secondary-foreground disabled:opacity-40">
               <ArrowLeft className="h-5 w-5" />
             </button>
             {step < steps.length - 1 ? (
