@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound";
 import LocalSeoPage from "./pages/LocalSeoPage";
 import SiteMapPage from "./pages/SiteMapPage";
 import GlobalBookingWizard from "./components/GlobalBookingWizard";
+import SiteAuditPanel from "./components/SiteAuditPanel";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
         <GlobalBookingWizard />
+        <SiteAuditPanel />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
