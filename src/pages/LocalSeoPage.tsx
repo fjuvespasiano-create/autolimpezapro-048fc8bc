@@ -17,6 +17,7 @@ const SERVICES: Array<{ label: string; preset: BookingCalculatorPreset }> = [
   { label: "cadeiras", preset: { service: "Cadeiras" } },
   { label: "bancos automotivos", preset: { service: "Banco de carro" } },
   { label: "impermeabilização", preset: { service: "Impermeabilização" } },
+  { label: "limpeza pós-obra", preset: { service: "Pós-obra" } },
 ];
 
 const buildWhatsApp = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
