@@ -164,26 +164,33 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
         {/* Neighborhood + City */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-sm font-medium text-foreground mb-1 block">Bairro</label>
+            <label className="text-sm font-medium text-foreground mb-1 block">Bairro <AutoBadge field="neighborhood" /></label>
             <input
               className={inputClass("neighborhood")}
               placeholder="Bairro"
               value={data.neighborhood}
               onChange={(e) => set("neighborhood", e.target.value)}
+              autoComplete="address-level3"
               maxLength={100}
             />
           </div>
           <div>
-            <label className="text-sm font-medium text-foreground mb-1 block">Cidade</label>
+            <label className="text-sm font-medium text-foreground mb-1 block">Cidade <AutoBadge field="city" /></label>
             <input
               className={inputClass("city")}
               placeholder="São José da Lapa ou Vespasiano"
               value={data.city}
               onChange={(e) => set("city", e.target.value)}
+              autoComplete="address-level2"
               maxLength={100}
             />
             {errors.city && <p className="text-destructive text-xs mt-1">{errors.city}</p>}
           </div>
+        </div>
+
+        <div>
+          <label className="text-sm font-medium text-foreground mb-1 block">Estado <AutoBadge field="state" /></label>
+          <input className={inputClass("state")} placeholder="MG" value={data.state} onChange={(e) => set("state", e.target.value.toUpperCase().slice(0, 2))} autoComplete="address-level1" maxLength={2} />
         </div>
 
         {/* Date */}
