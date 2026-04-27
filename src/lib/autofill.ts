@@ -11,6 +11,10 @@ export type SavedCustomerData = {
 
 export type CepAddress = Pick<SavedCustomerData, "address" | "neighborhood" | "city" | "state">;
 
+export type DetectedLocation = CepAddress & {
+  regionSuggestion: string;
+};
+
 const STORAGE_KEY = "auto-limpeza-pro-customer";
 
 export const emptyCustomerData: SavedCustomerData = {
@@ -57,4 +61,41 @@ export const fetchCepAddress = async (zipCode: string): Promise<CepAddress | nul
 export const formatZipCode = (value: string) => {
   const digits = value.replace(/\D/g, "").slice(0, 8);
   return digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits;
+};
+
+export const getBrowserPosition = () =>
+  new Promise<GeolocationPosition>((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Geolocalização indisponível neste navegador"));
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(resolve, reject, {
+      enableHighAccuracy: false,
+      timeout: 9000,
+      maximumAge: 300000,
+    });
+  });
+
+export const reverseGeocodePosition = async (latitude: number, longitude: number): Promise<DetectedLocation | null> => {
+  const response = await fetch(
+    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&addressdetails=1&accept-language=pt-BR`,
+  );
+  if (!response.ok) return null;
+  const data = await response.json();
+  const address = data.address || {};
+  const city = address.city || address.town || address.village || address.municipality || "";
+  const neighborhood = address.suburb || address.neighbourhood || address.city_district || address.quarter || "";
+  const road = address.road || address.pedestrian || address.residential || "";
+  const houseNumber = address.house_number ? `, ${address.house_number}` : "";
+  const state = address.state_code || (address.state === "Minas Gerais" ? "MG" : address.state || "");
+  const regionSuggestion = /vespasiano/i.test(city) ? "Vespasiano" : /são josé da lapa|sao jose da lapa/i.test(city) ? "São José da Lapa" : city;
+
+  return {
+    address: `${road}${houseNumber}`.trim(),
+    neighborhood,
+    city,
+    state: String(state).slice(0, 2).toUpperCase(),
+    regionSuggestion,
+  };
 };

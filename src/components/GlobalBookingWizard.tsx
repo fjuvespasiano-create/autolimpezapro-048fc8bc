@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { z } from "zod";
-import { ArrowLeft, ArrowRight, CalendarIcon, MessageCircle, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarIcon, LocateFixed, MessageCircle, Send } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Progress } from "@/components/ui/progress";
 import { CALCULATOR_CATEGORIES, CALCULATOR_VARIATIONS, type BookingCalculatorPreset, type CalculatorCategory } from "@/data/bookingCalculator";
 import { WHATSAPP_NUMBER } from "@/data/services";
-import { fetchCepAddress, formatZipCode, getSavedCustomerData, saveCustomerData } from "@/lib/autofill";
+import { fetchCepAddress, formatZipCode, getBrowserPosition, getSavedCustomerData, reverseGeocodePosition, saveCustomerData } from "@/lib/autofill";
 import { cn } from "@/lib/utils";
 
 type WizardData = {
@@ -81,6 +81,8 @@ const GlobalBookingWizard = () => {
   const [error, setError] = useState("");
   const [autofilled, setAutofilled] = useState<Partial<Record<keyof WizardData, boolean>>>({});
   const [loadingCep, setLoadingCep] = useState(false);
+  const [loadingLocation, setLoadingLocation] = useState(false);
+  const [locationMessage, setLocationMessage] = useState("");
 
   const progress = useMemo(() => ((step + 1) / steps.length) * 100, [step]);
   const selectedCategory = data.service as CalculatorCategory;
@@ -127,6 +129,23 @@ const GlobalBookingWizard = () => {
     setAutofilled((current) => ({ ...current, address: true, neighborhood: true, city: true, state: true }));
   };
 
+  const useCurrentLocation = async () => {
+    setLocationMessage("");
+    setLoadingLocation(true);
+    try {
+      const position = await getBrowserPosition();
+      const detected = await reverseGeocodePosition(position.coords.latitude, position.coords.longitude);
+      if (!detected) throw new Error("Endereço não encontrado");
+      setData((current) => ({ ...current, address: detected.address || current.address, neighborhood: detected.neighborhood || current.neighborhood, city: detected.city || current.city, state: detected.state || current.state }));
+      setAutofilled((current) => ({ ...current, address: true, neighborhood: true, city: true, state: true }));
+      setLocationMessage(`Localização detectada automaticamente${detected.regionSuggestion ? `: ${detected.regionSuggestion}` : ""}`);
+    } catch {
+      setLocationMessage("Permissão negada ou localização indisponível. Preencha manualmente.");
+    } finally {
+      setLoadingLocation(false);
+    }
+  };
+
   const validateStep = () => {
     const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "dirtLevel", "address", "date", "name", "phone"];
     const field = fields[step];
@@ -158,7 +177,7 @@ const GlobalBookingWizard = () => {
     const payload = result.data;
     const variation = CALCULATOR_VARIATIONS[payload.service].find((item) => item.label === payload.variation);
     const priceText = variation?.basePrice ? `\nPreço base: R$ ${variation.basePrice.toFixed(2).replace(".", ",")}` : "\nPreço base: sob orçamento";
-    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nEndereço: ${payload.address}, ${payload.neighborhood} - ${payload.city}/${payload.state}\nCEP: ${payload.zipCode || "Não informado"}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}\nEmail: ${payload.email || "Não informado"}`;
+    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nVariação: ${payload.variation}${priceText}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nEndereço: ${payload.address}, ${payload.neighborhood} - ${payload.city}/${payload.state}\nCEP: ${payload.zipCode || "Não informado"}\nRegião sugerida: ${/vespasiano/i.test(payload.city) ? "Vespasiano" : /são josé da lapa|sao jose da lapa/i.test(payload.city) ? "São José da Lapa" : payload.city}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}\nEmail: ${payload.email || "Não informado"}`;
     window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     setOpen(false);
   };
@@ -230,6 +249,10 @@ const GlobalBookingWizard = () => {
               <div className="space-y-3">
                 <label className="block space-y-2">
                   <span className="text-sm font-bold text-foreground">CEP {autoBadge("zipCode")}</span>
+                  <button type="button" onClick={useCurrentLocation} disabled={loadingLocation} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-secondary px-4 py-3 text-sm font-black text-secondary-foreground transition-colors hover:bg-muted disabled:opacity-60">
+                    <LocateFixed className="h-4 w-4 text-primary" /> {loadingLocation ? "Detectando localização..." : "Usar minha localização atual"}
+                  </button>
+                  {locationMessage && <span className="rounded-xl bg-primary/10 px-3 py-2 text-xs font-bold text-primary">{locationMessage}</span>}
                   <input value={data.zipCode} onChange={(event) => handleZipCode(event.target.value)} placeholder="00000-000" autoComplete="postal-code" inputMode="numeric" maxLength={9} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
                   {loadingCep && <span className="text-xs font-bold text-primary">Buscando endereço...</span>}
                 </label>
