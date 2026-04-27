@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { SCHEDULE_SLOTS, type ClientData } from "@/data/services";
-import { Calendar, Clock, LocateFixed, Mail, MapPin, User, Phone, MessageSquare } from "lucide-react";
+import { Calendar, Clock, LocateFixed, MapPin, User, Phone, MessageSquare } from "lucide-react";
 import { fetchCepAddress, formatZipCode, getBrowserPosition, getSavedCustomerData, reverseGeocodePosition, saveCustomerData } from "@/lib/autofill";
 
 interface ClientFormProps {
@@ -21,7 +21,7 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
     const saved = getSavedCustomerData();
     const nextData = { ...data };
     const filled: Partial<Record<keyof ClientData, boolean>> = {};
-    (["name", "phone", "email", "zipCode", "address", "neighborhood", "city", "state"] as const).forEach((field) => {
+    (["name", "phone", "zipCode", "address", "neighborhood", "city", "state"] as const).forEach((field) => {
       if (!nextData[field] && saved[field]) {
         nextData[field] = saved[field] || "";
         filled[field] = true;
@@ -36,7 +36,7 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
   const set = (field: keyof ClientData, value: string) => {
     const nextData = { ...data, [field]: value };
     onUpdate(nextData);
-    if (["name", "phone", "email", "zipCode", "address", "neighborhood", "city", "state"].includes(field)) {
+    if (["name", "phone", "zipCode", "address", "neighborhood", "city", "state"].includes(field)) {
       saveCustomerData(nextData);
     }
     setAutofilled((current) => ({ ...current, [field]: false }));
@@ -86,7 +86,6 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
     const e: Record<string, string> = {};
     if (!data.name.trim()) e.name = "Nome obrigatório";
     if (data.phone.replace(/\D/g, "").length < 10) e.phone = "Telefone inválido";
-    if (data.email && !/^\S+@\S+\.\S+$/.test(data.email)) e.email = "Email inválido";
     if (!data.address.trim()) e.address = "Endereço obrigatório";
     if (!data.city.trim()) e.city = "Cidade obrigatória";
     if (!data.date) e.date = "Selecione uma data";
@@ -147,14 +146,6 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
             inputMode="tel"
           />
           {errors.phone && <p className="text-destructive text-xs mt-1">{errors.phone}</p>}
-        </div>
-
-        <div>
-          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
-            <Mail className="w-4 h-4 text-primary" /> Email <AutoBadge field="email" />
-          </label>
-          <input className={inputClass("email")} placeholder="seu@email.com" value={data.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" inputMode="email" maxLength={120} />
-          {errors.email && <p className="text-destructive text-xs mt-1">{errors.email}</p>}
         </div>
 
         <div>
