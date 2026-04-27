@@ -5,7 +5,7 @@ import { z } from "zod";
 import { ArrowLeft, ArrowRight, LocateFixed, MessageCircle, Send } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
-import { CALCULATOR_CATEGORIES, CALCULATOR_VARIATIONS, type BookingCalculatorPreset, type CalculatorCategory } from "@/data/bookingCalculator";
+import { BOOKING_CALCULATOR_EVENT, CALCULATOR_CATEGORIES, CALCULATOR_VARIATIONS, consumePendingBookingCalculator, type BookingCalculatorPreset, type CalculatorCategory } from "@/data/bookingCalculator";
 import { WHATSAPP_NUMBER } from "@/data/services";
 import { fetchCepAddress, formatZipCode, getBrowserPosition, getSavedCustomerData, reverseGeocodePosition, saveCustomerData } from "@/lib/autofill";
 import { requestLocalSeoPageFromLocation } from "@/lib/localSeoAutomation";
@@ -100,8 +100,10 @@ const GlobalBookingWizard = () => {
       openWizard(preset);
     };
 
-    window.addEventListener("booking-calculator:open", handleOpen);
-    return () => window.removeEventListener("booking-calculator:open", handleOpen);
+    window.addEventListener(BOOKING_CALCULATOR_EVENT, handleOpen);
+    const pending = consumePendingBookingCalculator();
+    if (pending) window.requestAnimationFrame(() => openWizard(pending));
+    return () => window.removeEventListener(BOOKING_CALCULATOR_EVENT, handleOpen);
   }, []);
 
   const update = (field: keyof WizardData, value: string | Date | undefined) => {

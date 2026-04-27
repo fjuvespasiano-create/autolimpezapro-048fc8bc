@@ -111,8 +111,10 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row lg:justify-start">
             <a
               href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20agendar%20uma%20higienização."
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={(event) => {
+                event.preventDefault();
+                onStart();
+              }}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-6 py-3 text-sm font-black text-primary-foreground glow-green transition-transform hover:scale-105 active:scale-95 sm:w-auto sm:text-base"
             >
               Agende agora pelo WhatsApp <ArrowRight className="h-5 w-5" />
