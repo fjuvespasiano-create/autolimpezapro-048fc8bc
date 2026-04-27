@@ -1,0 +1,220 @@
+import { useMemo, useState } from "react";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { z } from "zod";
+import { ArrowLeft, ArrowRight, CalendarIcon, MessageCircle, Send } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Progress } from "@/components/ui/progress";
+import { WHATSAPP_NUMBER } from "@/data/services";
+import { cn } from "@/lib/utils";
+
+type WizardData = {
+  service: string;
+  quantity: string;
+  dirtLevel: string;
+  location: string;
+  date?: Date;
+  name: string;
+  phone: string;
+};
+
+const steps = ["Serviço", "Quantidade", "Sujeira", "Local", "Data", "Nome", "WhatsApp"];
+const serviceOptions = ["Sofá", "Colchão", "Banco de carro", "Outro"];
+const dirtOptions = ["Leve", "Médio", "Muito sujo"];
+
+const bookingSchema = z.object({
+  service: z.enum(["Sofá", "Colchão", "Banco de carro", "Outro"], { required_error: "Escolha um serviço" }),
+  quantity: z.string().trim().min(1, "Informe a quantidade").max(60, "Quantidade muito longa"),
+  dirtLevel: z.enum(["Leve", "Médio", "Muito sujo"], { required_error: "Escolha o nível de sujeira" }),
+  location: z.string().trim().min(2, "Informe bairro/cidade").max(120, "Local muito longo"),
+  date: z.date().optional(),
+  name: z.string().trim().min(2, "Informe seu nome").max(100, "Nome muito longo"),
+  phone: z.string().trim().regex(/^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/, "Informe um WhatsApp válido"),
+});
+
+const initialData: WizardData = {
+  service: "",
+  quantity: "",
+  dirtLevel: "",
+  location: "",
+  name: "",
+  phone: "",
+};
+
+const sanitize = (value: string) => value.replace(/[<>]/g, "").slice(0, 140);
+
+const formatPhone = (value: string) => {
+  const digits = value.replace(/\D/g, "").slice(0, 11);
+  if (digits.length <= 2) return digits ? `(${digits}` : "";
+  if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+};
+
+const GlobalBookingWizard = () => {
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(0);
+  const [data, setData] = useState<WizardData>(initialData);
+  const [error, setError] = useState("");
+
+  const progress = useMemo(() => ((step + 1) / steps.length) * 100, [step]);
+
+  const update = (field: keyof WizardData, value: string | Date | undefined) => {
+    setData((current) => ({ ...current, [field]: typeof value === "string" ? sanitize(value) : value }));
+    setError("");
+  };
+
+  const validateStep = () => {
+    const fields: (keyof WizardData)[] = ["service", "quantity", "dirtLevel", "location", "date", "name", "phone"];
+    const field = fields[step];
+    if (field === "date") return true;
+    const result = bookingSchema.pick({ [field]: true } as Record<typeof field, true>).safeParse({ [field]: data[field] });
+    if (!result.success) setError(result.error.issues[0]?.message || "Preencha este campo");
+    return result.success;
+  };
+
+  const next = () => {
+    if (!validateStep()) return;
+    setStep((current) => Math.min(current + 1, steps.length - 1));
+  };
+
+  const back = () => {
+    setError("");
+    setStep((current) => Math.max(current - 1, 0));
+  };
+
+  const submit = () => {
+    const result = bookingSchema.safeParse(data);
+    if (!result.success) {
+      setError(result.error.issues[0]?.message || "Confira os dados");
+      return;
+    }
+
+    const payload = result.data;
+    const message = `Olá, gostaria de agendar um serviço:\nServiço: ${payload.service}\nQuantidade: ${payload.quantity}\nSujeira: ${payload.dirtLevel}\nLocal: ${payload.location}\nData: ${payload.date ? format(payload.date, "dd/MM/yyyy", { locale: ptBR }) : "A combinar"}\nNome: ${payload.name}\nContato: ${payload.phone}`;
+    window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    setOpen(false);
+  };
+
+  const optionButton = (value: string, active: boolean, onClick: () => void) => (
+    <button
+      key={value}
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "min-h-14 w-full rounded-xl border px-4 py-3 text-left text-base font-black transition-all",
+        active ? "border-primary gradient-primary text-primary-foreground glow-green-sm" : "border-border bg-card text-foreground hover:bg-secondary"
+      )}
+    >
+      {value}
+    </button>
+  );
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="fixed bottom-4 right-4 z-50 inline-flex min-h-14 max-w-[calc(100vw-2rem)] items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-black text-accent-foreground shadow-lg transition-transform hover:scale-105 active:scale-95"
+      >
+        <MessageCircle className="h-5 w-5" /> Fazer orçamento
+      </button>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-h-[92svh] w-[calc(100vw-1.5rem)] max-w-md overflow-y-auto rounded-2xl border-border bg-background p-4 sm:p-5">
+          <DialogHeader className="pr-8 text-left">
+            <DialogTitle className="text-xl font-black text-foreground">Agendar orçamento</DialogTitle>
+            <DialogDescription>Passo {step + 1} de {steps.length}: {steps[step]}</DialogDescription>
+          </DialogHeader>
+
+          <Progress value={progress} className="h-2" />
+
+          <div className="min-h-64 animate-fade-in space-y-3 py-2">
+            {step === 0 && serviceOptions.map((item) => optionButton(item, data.service === item, () => update("service", item)))}
+
+            {step === 1 && (
+              <label className="block space-y-2">
+                <span className="text-sm font-bold text-foreground">Quantidade</span>
+                <input
+                  value={data.quantity}
+                  onChange={(event) => update("quantity", event.target.value)}
+                  placeholder="Ex: 1 sofá de 3 lugares"
+                  maxLength={60}
+                  className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary"
+                />
+              </label>
+            )}
+
+            {step === 2 && dirtOptions.map((item) => optionButton(item, data.dirtLevel === item, () => update("dirtLevel", item)))}
+
+            {step === 3 && (
+              <label className="block space-y-2">
+                <span className="text-sm font-bold text-foreground">Bairro / cidade</span>
+                <input
+                  value={data.location}
+                  onChange={(event) => update("location", event.target.value)}
+                  placeholder="Ex: Centro, São José da Lapa"
+                  maxLength={120}
+                  className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary"
+                />
+              </label>
+            )}
+
+            {step === 4 && (
+              <div className="space-y-3">
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <button type="button" className="flex min-h-14 w-full items-center justify-between rounded-xl border border-border bg-muted px-4 py-3 text-left font-bold text-foreground">
+                      {data.date ? format(data.date, "dd/MM/yyyy", { locale: ptBR }) : "Escolher data opcional"}
+                      <CalendarIcon className="h-5 w-5 text-primary" />
+                    </button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto max-w-[calc(100vw-2rem)] p-0" align="center">
+                    <Calendar mode="single" selected={data.date} onSelect={(date) => update("date", date)} disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))} initialFocus />
+                  </PopoverContent>
+                </Popover>
+                <button type="button" onClick={() => update("date", undefined)} className="min-h-12 w-full rounded-xl bg-secondary px-4 py-3 text-sm font-bold text-secondary-foreground">
+                  Deixar para combinar no WhatsApp
+                </button>
+              </div>
+            )}
+
+            {step === 5 && (
+              <label className="block space-y-2">
+                <span className="text-sm font-bold text-foreground">Nome</span>
+                <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+              </label>
+            )}
+
+            {step === 6 && (
+              <label className="block space-y-2">
+                <span className="text-sm font-bold text-foreground">WhatsApp</span>
+                <input value={data.phone} onChange={(event) => update("phone", formatPhone(event.target.value))} placeholder="(31) 99999-9999" inputMode="tel" maxLength={16} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+              </label>
+            )}
+
+            {error && <p className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-bold text-destructive">{error}</p>}
+          </div>
+
+          <div className="grid grid-cols-[auto_1fr] gap-3">
+            <button type="button" onClick={back} disabled={step === 0} className="min-h-12 rounded-xl bg-secondary px-4 py-3 font-bold text-secondary-foreground disabled:opacity-40">
+              <ArrowLeft className="h-5 w-5" />
+            </button>
+            {step < steps.length - 1 ? (
+              <button type="button" onClick={next} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-5 py-3 font-black text-primary-foreground">
+                Continuar <ArrowRight className="h-5 w-5" />
+              </button>
+            ) : (
+              <button type="button" onClick={submit} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 font-black text-accent-foreground">
+                Enviar orçamento <Send className="h-5 w-5" />
+              </button>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+
+export default GlobalBookingWizard;

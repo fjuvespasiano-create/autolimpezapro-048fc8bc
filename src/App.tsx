@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import LocalSeoPage from "./pages/LocalSeoPage";
 import SiteMapPage from "./pages/SiteMapPage";
+import GlobalBookingWizard from "./components/GlobalBookingWizard";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <GlobalBookingWizard />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
