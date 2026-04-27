@@ -29,7 +29,7 @@ type WizardData = {
   phone: string;
 };
 
-const steps = ["Serviço", "Variação", "Quantidade", "Sujeira", "Endereço", "Data", "Dados", "WhatsApp"];
+const steps = ["Serviço", "Variação", "Quantidade", "Endereço", "Dados", "WhatsApp"];
 const dirtOptions = ["Leve", "Médio", "Muito sujo"];
 
 const bookingSchema = z.object({
@@ -150,7 +150,7 @@ const GlobalBookingWizard = () => {
   };
 
   const validateStep = () => {
-    const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "dirtLevel", "address", "date", "name", "phone"];
+    const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "address", "name", "phone"];
     const field = fields[step];
     if (field === "date") return true;
     const values = field === "address" ? { address: data.address, neighborhood: data.neighborhood, city: data.city, state: data.state } : { [field]: data[field] };
@@ -172,7 +172,7 @@ const GlobalBookingWizard = () => {
 
   const next = async () => {
     if (!validateStep()) return;
-    if (step === 4) await syncLocalSeoPage(data.city, data.neighborhood);
+    if (step === 3) await syncLocalSeoPage(data.city, data.neighborhood);
     if (step === 0 && variations.length > 0) {
       setStep(1);
       return;
@@ -264,9 +264,7 @@ const GlobalBookingWizard = () => {
               </label>
             )}
 
-            {step === 3 && dirtOptions.map((item) => optionButton(item, data.dirtLevel === item, () => update("dirtLevel", item)))}
-
-            {step === 4 && (
+            {step === 3 && (
               <div className="space-y-3">
                 <label className="block space-y-2">
                   <span className="text-sm font-bold text-foreground">CEP {autoBadge("zipCode")}</span>
@@ -287,33 +285,14 @@ const GlobalBookingWizard = () => {
               </div>
             )}
 
-            {step === 5 && (
-              <div className="space-y-3">
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <button type="button" className="flex min-h-14 w-full items-center justify-between rounded-xl border border-border bg-muted px-4 py-3 text-left font-bold text-foreground">
-                      {data.date ? format(data.date, "dd/MM/yyyy", { locale: ptBR }) : "Escolher data opcional"}
-                      <CalendarIcon className="h-5 w-5 text-primary" />
-                    </button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto max-w-[calc(100vw-2rem)] p-0" align="center">
-                    <Calendar mode="single" selected={data.date} onSelect={(date) => update("date", date)} disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))} initialFocus />
-                  </PopoverContent>
-                </Popover>
-                <button type="button" onClick={() => update("date", undefined)} className="min-h-12 w-full rounded-xl bg-secondary px-4 py-3 text-sm font-bold text-secondary-foreground">
-                  Deixar para combinar no WhatsApp
-                </button>
-              </div>
-            )}
-
-            {step === 6 && (
+            {step === 4 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">Nome {autoBadge("name")}</span>
                 <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" autoComplete="name" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
               </label>
             )}
 
-            {step === 7 && (
+            {step === 5 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">WhatsApp</span>
                 <input value={data.phone} onChange={(event) => update("phone", formatPhone(event.target.value))} placeholder="(31) 99999-9999" autoComplete="tel" inputMode="tel" maxLength={16} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
