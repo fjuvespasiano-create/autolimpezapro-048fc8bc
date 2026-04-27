@@ -150,6 +150,10 @@ const GlobalBookingWizard = () => {
   const validateStep = () => {
     const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "address", "name", "phone"];
     const field = fields[step];
+    if (step === 2 && data.service === "Pós-obra" && !data.dirtLevel) {
+      setError("Escolha o nível de sujeira");
+      return false;
+    }
     if (field === "date") return true;
     const values = field === "address" ? { address: data.address, neighborhood: data.neighborhood, city: data.city, state: data.state } : { [field]: data[field] };
     const shape = field === "address" ? { address: true, neighborhood: true, city: true, state: true } : { [field]: true };
@@ -184,6 +188,11 @@ const GlobalBookingWizard = () => {
   };
 
   const submit = () => {
+    if (data.service === "Pós-obra" && !data.dirtLevel) {
+      setError("Escolha o nível de sujeira");
+      setStep(2);
+      return;
+    }
     const result = bookingSchema.safeParse(data);
     if (!result.success) {
       setError(result.error.issues[0]?.message || "Confira os dados");
