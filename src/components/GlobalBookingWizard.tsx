@@ -79,6 +79,8 @@ const GlobalBookingWizard = () => {
   const [step, setStep] = useState(0);
   const [data, setData] = useState<WizardData>(initialData);
   const [error, setError] = useState("");
+  const [autofilled, setAutofilled] = useState<Partial<Record<keyof WizardData, boolean>>>({});
+  const [loadingCep, setLoadingCep] = useState(false);
 
   const progress = useMemo(() => ((step + 1) / steps.length) * 100, [step]);
   const selectedCategory = data.service as CalculatorCategory;
@@ -87,7 +89,9 @@ const GlobalBookingWizard = () => {
   useEffect(() => {
     const handleOpen = (event: Event) => {
       const preset = (event as CustomEvent<BookingCalculatorPreset>).detail || {};
-      setData({ ...initialData, service: preset.service || "", variation: preset.variation || "" });
+      const saved = getSavedCustomerData();
+      setData({ ...initialData, ...saved, service: preset.service || "", variation: preset.variation || "" });
+      setAutofilled({ name: Boolean(saved.name), phone: Boolean(saved.phone), email: Boolean(saved.email), zipCode: Boolean(saved.zipCode), address: Boolean(saved.address), neighborhood: Boolean(saved.neighborhood), city: Boolean(saved.city), state: Boolean(saved.state) });
       setStep(preset.service ? 1 : 0);
       setError("");
       setOpen(true);
@@ -98,15 +102,38 @@ const GlobalBookingWizard = () => {
   }, []);
 
   const update = (field: keyof WizardData, value: string | Date | undefined) => {
-    setData((current) => ({ ...current, [field]: typeof value === "string" ? sanitize(value) : value }));
+    setData((current) => {
+      const next = { ...current, [field]: typeof value === "string" ? sanitize(value) : value };
+      if (["name", "phone", "email", "zipCode", "address", "neighborhood", "city", "state"].includes(field)) saveCustomerData(next);
+      return next;
+    });
+    setAutofilled((current) => ({ ...current, [field]: false }));
     setError("");
   };
 
+  const handleZipCode = async (value: string) => {
+    const zipCode = formatZipCode(value);
+    update("zipCode", zipCode);
+    if (zipCode.replace(/\D/g, "").length !== 8) return;
+    setLoadingCep(true);
+    const address = await fetchCepAddress(zipCode).catch(() => null);
+    setLoadingCep(false);
+    if (!address) return;
+    setData((current) => {
+      const next = { ...current, zipCode, ...address };
+      saveCustomerData(next);
+      return next;
+    });
+    setAutofilled((current) => ({ ...current, address: true, neighborhood: true, city: true, state: true }));
+  };
+
   const validateStep = () => {
-    const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "dirtLevel", "location", "date", "name", "phone"];
+    const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "dirtLevel", "address", "date", "name", "phone"];
     const field = fields[step];
     if (field === "date") return true;
-    const result = bookingSchema.pick({ [field]: true } as Record<typeof field, true>).safeParse({ [field]: data[field] });
+    const values = field === "address" ? { address: data.address, neighborhood: data.neighborhood, city: data.city, state: data.state } : { [field]: data[field] };
+    const shape = field === "address" ? { address: true, neighborhood: true, city: true, state: true } : { [field]: true };
+    const result = bookingSchema.pick(shape as Record<keyof WizardData, true>).safeParse(values);
     if (!result.success) setError(result.error.issues[0]?.message || "Preencha este campo");
     return result.success;
   };
