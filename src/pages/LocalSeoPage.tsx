@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, CheckCircle2, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Home, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 import { findSeoPageBySlug, SEO_LOCATION_PAGES } from "@/data/seoLocations";
 import { WHATSAPP_NUMBER } from "@/data/services";
@@ -97,10 +97,19 @@ const LocalSeoPage = () => {
               <img src={logo} alt="Auto Limpeza Pro" className="h-12 w-12 max-w-full rounded-xl object-cover" loading="eager" />
               <span className="text-sm font-black leading-tight text-primary">Auto Limpeza<br />Pro</span>
             </Link>
-            <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-black text-primary-foreground sm:px-4">
-              <MessageCircle className="h-4 w-4" /> WhatsApp
-            </a>
+            <div className="flex shrink-0 items-center gap-2">
+              <Link to="/" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border bg-card px-3 py-3 text-sm font-black text-foreground transition-colors hover:bg-secondary sm:px-4">
+                <Home className="h-4 w-4 text-primary" /> <span className="hidden sm:inline">Home</span>
+              </Link>
+              <a href={buildWhatsApp(whatsappText)} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-3 py-3 text-sm font-black text-primary-foreground sm:px-4">
+                <MessageCircle className="h-4 w-4" /> WhatsApp
+              </a>
+            </div>
           </nav>
+
+          <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-muted-foreground transition-colors hover:text-primary">
+            <ArrowLeft className="h-4 w-4" /> Voltar para Home
+          </Link>
 
           <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-center">
             <div>
