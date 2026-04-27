@@ -216,7 +216,16 @@ const PostConstructionCleaningPage = () => {
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link to="/higienizacao-de-sofa" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-card px-5 py-3 text-sm font-black text-foreground transition-colors hover:bg-secondary">Ver serviços de estofados</Link>
-            <a href={buildWhatsApp(page.location)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-black text-primary-foreground"><Sparkles className="h-4 w-4" /> Agende agora pelo WhatsApp</a>
+            <a
+              href={buildWhatsApp(page.location)}
+              onClick={(event) => {
+                event.preventDefault();
+                openBookingCalculator({ service: "Pós-obra" });
+              }}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-black text-primary-foreground"
+            >
+              <Sparkles className="h-4 w-4" /> Agende agora pelo WhatsApp
+            </a>
           </div>
         </div>
       </section>
