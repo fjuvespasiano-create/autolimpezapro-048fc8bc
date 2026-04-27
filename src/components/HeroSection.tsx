@@ -172,7 +172,6 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           {[
             { icon: ShieldCheck, title: "Limpeza segura", text: "Produtos profissionais para estofados, colchões e veículos." },
             { icon: MessageCircle, title: "Sem cadastro", text: "Escolha os itens e envie o pedido direto para o WhatsApp." },
-            { icon: Star, title: "Alta conversão", text: "Fluxo rápido para orçamento, ideal para anúncios locais." },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="rounded-xl border border-border bg-card p-5">
               <Icon className="mb-4 h-8 w-8 text-primary" />
