@@ -246,9 +246,6 @@ const LocalSeoPage = () => {
         </div>
       </section>
 
-      <a href={buildWhatsApp(whatsappText)} className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full gradient-primary text-primary-foreground glow-green" aria-label="Chamar no WhatsApp">
-        <MessageCircle className="h-7 w-7" />
-      </a>
     </main>
   );
 };
