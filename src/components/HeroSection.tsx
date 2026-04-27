@@ -29,6 +29,11 @@ const faqs = [
 ];
 
 const HeroSection = ({ onStart }: HeroSectionProps) => {
+  const bookingFallback = (preset?: BookingCalculatorPreset) => {
+    const service = preset?.service ? ` para ${preset.service}` : "";
+    return `https://wa.me/5531980252882?text=${encodeURIComponent(`Olá, gostaria de agendar um orçamento${service}.`)}`;
+  };
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -82,9 +87,9 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               ["Agendar", Calendar],
               ["WhatsApp", MessageCircle],
             ].map(([label, Icon]) => (
-              <button key={label as string} onClick={() => onStart()} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary first:bg-primary first:text-primary-foreground">
+              <a key={label as string} href={bookingFallback()} onClick={(event) => { event.preventDefault(); onStart(); }} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary first:bg-primary first:text-primary-foreground">
                 <Icon className="h-4 w-4" /> {label as string}
-              </button>
+              </a>
             ))}
             <Link to="/mapa-do-site" className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary">
               <MapPin className="h-4 w-4" /> Mapa do site
@@ -110,7 +115,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           </p>
           <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row lg:justify-start">
             <a
-              href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20agendar%20uma%20higienização."
+              href={bookingFallback()}
               onClick={(event) => {
                 event.preventDefault();
                 onStart();
@@ -120,7 +125,11 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               Agende agora pelo WhatsApp <ArrowRight className="h-5 w-5" />
             </a>
             <a
-              href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20higienização."
+              href={bookingFallback()}
+              onClick={(event) => {
+                event.preventDefault();
+                onStart();
+              }}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card/80 px-6 py-3 text-sm font-bold text-foreground backdrop-blur transition-colors hover:bg-secondary sm:w-auto sm:text-base"
             >
               <Calendar className="h-5 w-5 text-primary" /> Agendar agora
