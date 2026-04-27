@@ -116,13 +116,13 @@ const GlobalBookingWizard = () => {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-4 right-4 z-50 inline-flex min-h-14 max-w-[calc(100vw-2rem)] items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-black text-accent-foreground shadow-lg transition-transform hover:scale-105 active:scale-95"
+        className="fixed bottom-4 right-4 z-50 inline-flex min-h-14 max-w-[calc(100vw-2rem)] items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-black text-accent-foreground shadow-lg transition-transform hover:scale-105 active:scale-95 sm:px-5"
       >
         <MessageCircle className="h-5 w-5" /> Fazer orçamento
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[92svh] w-[calc(100vw-1.5rem)] max-w-md overflow-y-auto rounded-2xl border-border bg-background p-4 sm:p-5">
+        <DialogContent className="max-h-[92svh] w-[calc(100vw-1rem)] max-w-md overflow-y-auto rounded-2xl border-border bg-background p-3 sm:w-[calc(100vw-1.5rem)] sm:p-5">
           <DialogHeader className="pr-8 text-left">
             <DialogTitle className="text-xl font-black text-foreground">Agendar orçamento</DialogTitle>
             <DialogDescription>Passo {step + 1} de {steps.length}: {steps[step]}</DialogDescription>
@@ -130,7 +130,7 @@ const GlobalBookingWizard = () => {
 
           <Progress value={progress} className="h-2" />
 
-          <div className="min-h-64 animate-fade-in space-y-3 py-2">
+          <div className="min-h-56 animate-fade-in space-y-3 py-2 sm:min-h-64">
             {step === 0 && serviceOptions.map((item) => optionButton(item, data.service === item, () => update("service", item)))}
 
             {step === 1 && (
