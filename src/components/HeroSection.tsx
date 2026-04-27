@@ -109,12 +109,16 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
             Especialistas em limpeza profunda de sofás, colchões, tapetes e estofados automotivos em São José da Lapa e Vespasiano. Solicite orçamento rápido pelo WhatsApp e fale com uma equipe local.
           </p>
           <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row lg:justify-start">
-            <button
-              onClick={() => onStart()}
+            <a
+              href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20agendar%20uma%20higienização."
+              onClick={(event) => {
+                event.preventDefault();
+                onStart();
+              }}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-6 py-3 text-sm font-black text-primary-foreground glow-green transition-transform hover:scale-105 active:scale-95 sm:w-auto sm:text-base"
             >
               Agende agora pelo WhatsApp <ArrowRight className="h-5 w-5" />
-            </button>
+            </a>
             <a
               href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20higienização."
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card/80 px-6 py-3 text-sm font-bold text-foreground backdrop-blur transition-colors hover:bg-secondary sm:w-auto sm:text-base"
