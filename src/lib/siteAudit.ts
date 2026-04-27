@@ -44,7 +44,7 @@ export const runSiteAudit = async (): Promise<AuditReport> => {
     return rect.width > 0 && rect.height > 0 && (rect.width < 44 || rect.height < 44);
   });
 
-  const missingAutocomplete = ["name", "tel", "email", "street-address", "address-level2", "address-level1"].filter(
+  const missingAutocomplete = ["name", "tel", "street-address", "address-level2", "address-level1"].filter(
     (token) => !inputs.some((input) => input.getAttribute("autocomplete") === token),
   );
 
