@@ -57,12 +57,10 @@ export const requestLocalSeoPageFromLocation = async (city: string, neighborhood
     return { slug: existingPage.slug, status: "published" as const, already_exists: true };
   }
 
-  const { data, error } = await supabase.rpc("request_local_seo_page", {
-    _city: city,
-    _neighborhood: neighborhood,
-    _source: source,
+  const { data, error } = await supabase.functions.invoke("request-local-seo-page", {
+    body: { city, neighborhood, source },
   });
 
   if (error) return null;
-  return data?.[0] || null;
+  return data || null;
 };
