@@ -151,9 +151,19 @@ const GlobalBookingWizard = () => {
           <Progress value={progress} className="h-2" />
 
           <div className="min-h-56 animate-fade-in space-y-3 py-2 sm:min-h-64">
-            {step === 0 && serviceOptions.map((item) => optionButton(item, data.service === item, () => update("service", item)))}
+            {step === 0 && CALCULATOR_CATEGORIES.map((item) => optionButton(item, data.service === item, () => setData((current) => ({ ...current, service: item, variation: "" }))))}
 
             {step === 1 && (
+              <div className="space-y-3">
+                {variations.map((item) => optionButton(
+                  item.label,
+                  data.variation === item.label,
+                  () => update("variation", item.label)
+                ))}
+              </div>
+            )}
+
+            {step === 2 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">Quantidade</span>
                 <input
@@ -166,9 +176,9 @@ const GlobalBookingWizard = () => {
               </label>
             )}
 
-            {step === 2 && dirtOptions.map((item) => optionButton(item, data.dirtLevel === item, () => update("dirtLevel", item)))}
+            {step === 3 && dirtOptions.map((item) => optionButton(item, data.dirtLevel === item, () => update("dirtLevel", item)))}
 
-            {step === 3 && (
+            {step === 4 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">Bairro / cidade</span>
                 <input
@@ -181,7 +191,7 @@ const GlobalBookingWizard = () => {
               </label>
             )}
 
-            {step === 4 && (
+            {step === 5 && (
               <div className="space-y-3">
                 <Popover>
                   <PopoverTrigger asChild>
@@ -200,14 +210,14 @@ const GlobalBookingWizard = () => {
               </div>
             )}
 
-            {step === 5 && (
+            {step === 6 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">Nome</span>
                 <input value={data.name} onChange={(event) => update("name", event.target.value)} placeholder="Seu nome" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
               </label>
             )}
 
-            {step === 6 && (
+            {step === 7 && (
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-foreground">WhatsApp</span>
                 <input value={data.phone} onChange={(event) => update("phone", formatPhone(event.target.value))} placeholder="(31) 99999-9999" inputMode="tel" maxLength={16} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
