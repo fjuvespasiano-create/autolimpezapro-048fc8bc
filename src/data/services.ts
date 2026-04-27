@@ -18,7 +18,6 @@ export interface SelectedService extends Service {
 export interface ClientData {
   name: string;
   phone: string;
-  email: string;
   zipCode: string;
   address: string;
   neighborhood: string;
