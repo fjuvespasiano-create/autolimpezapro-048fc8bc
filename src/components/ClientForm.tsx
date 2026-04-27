@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { SCHEDULE_SLOTS, type ClientData } from "@/data/services";
-import { Calendar, Clock, Mail, MapPin, User, Phone, MessageSquare } from "lucide-react";
-import { fetchCepAddress, formatZipCode, getSavedCustomerData, saveCustomerData } from "@/lib/autofill";
+import { Calendar, Clock, LocateFixed, Mail, MapPin, User, Phone, MessageSquare } from "lucide-react";
+import { fetchCepAddress, formatZipCode, getBrowserPosition, getSavedCustomerData, reverseGeocodePosition, saveCustomerData } from "@/lib/autofill";
 
 interface ClientFormProps {
   data: ClientData;
@@ -14,6 +14,8 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [autofilled, setAutofilled] = useState<Partial<Record<keyof ClientData, boolean>>>({});
   const [loadingCep, setLoadingCep] = useState(false);
+  const [loadingLocation, setLoadingLocation] = useState(false);
+  const [locationMessage, setLocationMessage] = useState("");
 
   useEffect(() => {
     const saved = getSavedCustomerData();
@@ -53,6 +55,24 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
     onUpdate(nextData);
     saveCustomerData(nextData);
     setAutofilled((current) => ({ ...current, address: true, neighborhood: true, city: true, state: true }));
+  };
+
+  const useCurrentLocation = async () => {
+    setLocationMessage("");
+    setLoadingLocation(true);
+    try {
+      const position = await getBrowserPosition();
+      const detected = await reverseGeocodePosition(position.coords.latitude, position.coords.longitude);
+      if (!detected) throw new Error("Endereço não encontrado");
+      const nextData = { ...data, address: detected.address || data.address, neighborhood: detected.neighborhood || data.neighborhood, city: detected.city || data.city, state: detected.state || data.state };
+      onUpdate(nextData);
+      setAutofilled((current) => ({ ...current, address: true, neighborhood: true, city: true, state: true }));
+      setLocationMessage(`Localização detectada automaticamente${detected.regionSuggestion ? `: ${detected.regionSuggestion}` : ""}`);
+    } catch {
+      setLocationMessage("Permissão negada ou localização indisponível. Preencha manualmente.");
+    } finally {
+      setLoadingLocation(false);
+    }
   };
 
   const formatPhone = (val: string) => {
