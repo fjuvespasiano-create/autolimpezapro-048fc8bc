@@ -47,7 +47,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <section className="relative w-full max-w-full overflow-hidden px-4 py-5 sm:py-8 md:pl-72">
+      <section className="relative w-full max-w-full overflow-hidden px-4 py-5 sm:py-8 lg:pl-64 xl:pl-72">
         <div className="absolute inset-0">
           <img
             src={heroBg}
@@ -61,7 +61,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/25" />
         </div>
 
-        <aside className="relative z-20 hidden md:fixed md:left-0 md:top-0 md:flex md:h-svh md:w-60 md:flex-col md:border-r md:border-border md:bg-card/95 md:p-5 md:backdrop-blur-xl">
+        <aside className="relative z-20 hidden lg:fixed lg:left-0 lg:top-0 lg:flex lg:h-svh lg:w-60 lg:flex-col lg:border-r lg:border-border lg:bg-card/95 lg:p-5 lg:backdrop-blur-xl">
           <div className="flex items-center gap-3">
             <Car className="h-6 w-6 text-primary" />
             <strong className="text-xl font-black leading-tight text-primary">Auto Limpeza<br />Pro</strong>
@@ -84,9 +84,9 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
           </nav>
         </aside>
 
-        <div className="relative z-10 mx-auto flex min-h-[76svh] w-full max-w-5xl flex-col justify-center text-center animate-fade-in md:items-start md:text-left">
-          <img src={logo} alt="Auto Limpeza Pro" className="mx-auto mb-4 h-auto w-28 max-w-full mix-blend-lighten sm:w-32 md:hidden" />
-          <div className="mb-3 flex flex-wrap justify-center gap-2 md:justify-start">
+        <div className="relative z-10 mx-auto flex min-h-[76svh] w-full max-w-[min(100%,64rem)] flex-col justify-center text-center animate-fade-in lg:items-start lg:text-left">
+          <img src={logo} alt="Auto Limpeza Pro" className="mx-auto mb-4 h-auto w-28 max-w-full mix-blend-lighten sm:w-32 lg:hidden" />
+          <div className="mb-3 flex flex-wrap justify-center gap-2 lg:justify-start">
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-bold text-foreground backdrop-blur">
               <MapPin className="h-4 w-4 text-primary" /> São José da Lapa - MG e Região
             </p>
@@ -94,13 +94,13 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               <Sparkles className="h-4 w-4 text-primary" /> Higienização • Impermeabilização
             </p>
           </div>
-          <h1 className="max-w-3xl text-3xl font-black leading-tight text-foreground sm:text-4xl md:text-5xl">
+          <h1 className="w-full max-w-3xl text-3xl font-black leading-tight text-foreground sm:text-4xl lg:text-5xl xl:text-6xl">
             <span className="text-primary">Higienização Profissional</span> de Sofás em São José da Lapa
           </h1>
           <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-muted-foreground sm:text-base">
             Especialistas em limpeza profunda de sofás, colchões, tapetes e estofados automotivos. Atendemos São José da Lapa, Vespasiano e região com orçamento rápido pelo WhatsApp.
           </p>
-          <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row md:justify-start">
+          <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row lg:justify-start">
             <button
               onClick={onStart}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-6 py-3 text-sm font-black text-primary-foreground glow-green transition-transform hover:scale-105 active:scale-95 sm:w-auto sm:text-base"
