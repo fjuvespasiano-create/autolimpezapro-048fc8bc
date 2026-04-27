@@ -33,7 +33,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "Auto Limpeza Pro",
-    image: "https://carefree-appointments.lovable.app/placeholder.svg",
+    image: "https://autolimpezapro.lovable.app/placeholder.svg",
     telephone: "+55 31 98025-2882",
     areaServed: ["São José da Lapa", "Vespasiano"],
     address: { "@type": "PostalAddress", addressRegion: "MG", addressCountry: "BR" },
@@ -113,7 +113,7 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
               onClick={() => onStart()}
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-6 py-3 text-sm font-black text-primary-foreground glow-green transition-transform hover:scale-105 active:scale-95 sm:w-auto sm:text-base"
             >
-              Fazer orçamento <ArrowRight className="h-5 w-5" />
+              Agende agora pelo WhatsApp <ArrowRight className="h-5 w-5" />
             </button>
             <a
               href="https://wa.me/5531980252882?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20higienização."
