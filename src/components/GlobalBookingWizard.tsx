@@ -88,15 +88,19 @@ const GlobalBookingWizard = () => {
   const selectedCategory = data.service as CalculatorCategory;
   const variations = CALCULATOR_VARIATIONS[selectedCategory] || [];
 
+  const openWizard = (preset: BookingCalculatorPreset = {}) => {
+    const saved = getSavedCustomerData();
+    setData({ ...initialData, ...saved, service: preset.service || "", variation: preset.variation || "" });
+    setAutofilled({ name: Boolean(saved.name), phone: Boolean(saved.phone), email: Boolean(saved.email), zipCode: Boolean(saved.zipCode), address: Boolean(saved.address), neighborhood: Boolean(saved.neighborhood), city: Boolean(saved.city), state: Boolean(saved.state) });
+    setStep(preset.service ? 1 : 0);
+    setError("");
+    setOpen(true);
+  };
+
   useEffect(() => {
     const handleOpen = (event: Event) => {
       const preset = (event as CustomEvent<BookingCalculatorPreset>).detail || {};
-      const saved = getSavedCustomerData();
-      setData({ ...initialData, ...saved, service: preset.service || "", variation: preset.variation || "" });
-      setAutofilled({ name: Boolean(saved.name), phone: Boolean(saved.phone), email: Boolean(saved.email), zipCode: Boolean(saved.zipCode), address: Boolean(saved.address), neighborhood: Boolean(saved.neighborhood), city: Boolean(saved.city), state: Boolean(saved.state) });
-      setStep(preset.service ? 1 : 0);
-      setError("");
-      setOpen(true);
+      openWizard(preset);
     };
 
     window.addEventListener("booking-calculator:open", handleOpen);
@@ -202,7 +206,7 @@ const GlobalBookingWizard = () => {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => openWizard()}
         className="fixed bottom-4 right-4 z-50 inline-flex min-h-14 max-w-[calc(100vw-2rem)] items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-black text-accent-foreground shadow-lg transition-transform hover:scale-105 active:scale-95 sm:px-5"
       >
         <MessageCircle className="h-5 w-5" /> Fazer orçamento
@@ -218,7 +222,10 @@ const GlobalBookingWizard = () => {
           <Progress value={progress} className="h-2" />
 
           <div className="min-h-56 animate-fade-in space-y-3 py-2 sm:min-h-64">
-            {step === 0 && CALCULATOR_CATEGORIES.map((item) => optionButton(item, data.service === item, () => setData((current) => ({ ...current, service: item, variation: "" }))))}
+            {step === 0 && CALCULATOR_CATEGORIES.map((item) => optionButton(item, data.service === item, () => {
+              setData((current) => ({ ...current, service: item, variation: "" }));
+              setStep(1);
+            }))}
 
             {step === 1 && (
               <div className="space-y-3">
