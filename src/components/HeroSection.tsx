@@ -163,6 +163,36 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
         </div>
       </section>
 
+      <section className="px-4 py-8 sm:py-10">
+        <div className="mx-auto w-full max-w-5xl">
+          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-black text-foreground">Catálogo de colchões</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Higienização profunda para colchões residenciais, pillow top e itens de cama.</p>
+            </div>
+            <button onClick={onStart} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl gradient-primary px-5 py-3 text-sm font-black text-primary-foreground sm:w-auto">
+              Fazer orçamento
+            </button>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { item: "Colchão solteiro", icon: "🛏️", text: "Limpeza contra poeira, odores e ácaros." },
+              { item: "Colchão casal", icon: "🛏️", text: "Ideal para manutenção periódica do quarto." },
+              { item: "Queen ou King", icon: "🛌", text: "Atendimento para colchões maiores sob orçamento." },
+              { item: "Pillow top", icon: "✨", text: "Higienização de camada extra acolchoada." },
+              { item: "Cabeceira estofada", icon: "🧼", text: "Limpeza combinada com colchão e cama." },
+              { item: "Impermeabilização", icon: "🛡️", text: "Proteção para reduzir absorção de líquidos." },
+            ].map((service) => (
+              <button key={service.item} onClick={onStart} className="min-h-12 w-full rounded-xl border border-border bg-card p-5 text-left transition-colors hover:bg-secondary">
+                <span className="text-4xl" aria-hidden="true">{service.icon}</span>
+                <strong className="mt-4 block text-sm text-foreground">{service.item}</strong>
+                <span className="mt-2 block text-xs leading-relaxed text-muted-foreground">{service.text}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       <section className="px-4 py-8 sm:py-10">
         <div className="mx-auto w-full max-w-5xl">
