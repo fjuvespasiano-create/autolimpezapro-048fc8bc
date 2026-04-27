@@ -12,6 +12,9 @@ export type BookingCalculatorPreset = {
   variation?: string;
 };
 
+const BOOKING_CALCULATOR_EVENT = "booking-calculator:open";
+const PENDING_BOOKING_KEY = "auto-limpeza-pro-pending-booking";
+
 export const CALCULATOR_VARIATIONS: Record<CalculatorCategory, CalculatorVariation[]> = {
   Sofá: [
     { label: "2 lugares", basePrice: 180 },
@@ -60,5 +63,15 @@ export const CALCULATOR_VARIATIONS: Record<CalculatorCategory, CalculatorVariati
 };
 
 export const openBookingCalculator = (preset: BookingCalculatorPreset = {}) => {
-  window.dispatchEvent(new CustomEvent<BookingCalculatorPreset>("booking-calculator:open", { detail: preset }));
+  sessionStorage.setItem(PENDING_BOOKING_KEY, JSON.stringify(preset));
+  window.dispatchEvent(new CustomEvent<BookingCalculatorPreset>(BOOKING_CALCULATOR_EVENT, { detail: preset }));
 };
+
+export const consumePendingBookingCalculator = () => {
+  const pending = sessionStorage.getItem(PENDING_BOOKING_KEY);
+  if (!pending) return null;
+  sessionStorage.removeItem(PENDING_BOOKING_KEY);
+  return JSON.parse(pending) as BookingCalculatorPreset;
+};
+
+export { BOOKING_CALCULATOR_EVENT };
