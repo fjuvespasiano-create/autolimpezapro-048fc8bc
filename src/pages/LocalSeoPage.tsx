@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2, Home, MapPin, MessageCircle, ShieldCheck, Sparkles, Star } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 import { openBookingCalculator, type BookingCalculatorPreset } from "@/data/bookingCalculator";
 import { findSeoPageBySlug, SEO_LOCATION_PAGES } from "@/data/seoLocations";
 import { WHATSAPP_NUMBER } from "@/data/services";
+import { getPublishedLocalSeoPage, type DynamicSeoLocationPage } from "@/lib/localSeoAutomation";
 
 const SITE_URL = "https://autolimpezapro.lovable.app";
 const PHONE_DISPLAY = "(31) 98025-2882";
@@ -27,8 +28,32 @@ const setMetaTag = (selector: string, attr: "content" | "href", value: string) =
 
 const LocalSeoPage = () => {
   const { slug } = useParams();
-  const page = findSeoPageBySlug(slug);
+  const staticPage = findSeoPageBySlug(slug);
+  const [dynamicPage, setDynamicPage] = useState<DynamicSeoLocationPage | null>(null);
+  const [checkingDynamicPage, setCheckingDynamicPage] = useState(!staticPage);
+  const page = staticPage || dynamicPage;
   const canonical = page ? `${SITE_URL}/${page.slug}` : SITE_URL;
+
+  useEffect(() => {
+    let active = true;
+    if (staticPage) {
+      setCheckingDynamicPage(false);
+      return () => {
+        active = false;
+      };
+    }
+
+    setCheckingDynamicPage(true);
+    getPublishedLocalSeoPage(slug).then((result) => {
+      if (!active) return;
+      setDynamicPage(result);
+      setCheckingDynamicPage(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [slug, staticPage]);
 
   useEffect(() => {
     if (!page) return;
@@ -40,6 +65,10 @@ const LocalSeoPage = () => {
     setMetaTag('meta[name="twitter:title"]', "content", page.metaTitle);
     setMetaTag('meta[name="twitter:description"]', "content", page.metaDescription);
   }, [canonical, page]);
+
+  if (checkingDynamicPage) {
+    return <main className="min-h-screen bg-background px-4 py-12 text-center text-foreground"><h1 className="text-2xl font-black">Carregando página local...</h1></main>;
+  }
 
   if (!page) {
     return (
@@ -185,6 +214,7 @@ const LocalSeoPage = () => {
           <p>
             Clientes de São José da Lapa, Vespasiano e bairros próximos valorizam um atendimento direto, sem formulários longos e sem necessidade de login. A navegação mobile-first deixa os botões de ação visíveis, facilita o toque no celular e mantém o foco no agendamento. Essa estrutura ajuda tanto na experiência do visitante quanto na leitura do Google, combinando conteúdo útil, dados locais consistentes e páginas específicas para cada região atendida.
           </p>
+          {page.content && <p>{page.content}</p>}
         </article>
       </section>
 
