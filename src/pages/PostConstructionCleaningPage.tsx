@@ -170,7 +170,7 @@ const PostConstructionCleaningPage = () => {
             <div className="mt-5 grid grid-cols-1 gap-3">
               {benefits.map((item) => <div key={item} className="flex gap-3 rounded-xl bg-secondary p-4 text-sm font-bold text-foreground"><ShieldCheck className="h-5 w-5 shrink-0 text-primary" />{item}</div>)}
             </div>
-            <button type="button" onClick={() => openBookingCalculator({ service: "Pós-obra" })} className="mt-5 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-5 py-3 font-black text-primary-foreground">Agende agora pelo WhatsApp <ArrowRight className="h-5 w-5" /></button>
+            <a href={buildWhatsApp(page.location)} onClick={(event) => { event.preventDefault(); openBookingCalculator({ service: "Pós-obra" }); }} className="mt-5 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl gradient-primary px-5 py-3 font-black text-primary-foreground">Agende agora pelo WhatsApp <ArrowRight className="h-5 w-5" /></a>
           </div>
         </div>
       </section>
