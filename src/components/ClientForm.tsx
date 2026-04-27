@@ -100,13 +100,14 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
         {/* Name */}
         <div>
           <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
-            <User className="w-4 h-4 text-primary" /> Nome Completo
+            <User className="w-4 h-4 text-primary" /> Nome Completo <AutoBadge field="name" />
           </label>
           <input
             className={inputClass("name")}
             placeholder="Seu nome"
             value={data.name}
             onChange={(e) => set("name", e.target.value)}
+            autoComplete="name"
             maxLength={100}
           />
           {errors.name && <p className="text-destructive text-xs mt-1">{errors.name}</p>}
@@ -122,20 +123,39 @@ const ClientForm = ({ data, onUpdate, onNext, onBack }: ClientFormProps) => {
             placeholder="(00) 00000-0000"
             value={data.phone}
             onChange={(e) => set("phone", formatPhone(e.target.value))}
+            autoComplete="tel"
+            inputMode="tel"
           />
           {errors.phone && <p className="text-destructive text-xs mt-1">{errors.phone}</p>}
+        </div>
+
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <Mail className="w-4 h-4 text-primary" /> Email <AutoBadge field="email" />
+          </label>
+          <input className={inputClass("email")} placeholder="seu@email.com" value={data.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" inputMode="email" maxLength={120} />
+          {errors.email && <p className="text-destructive text-xs mt-1">{errors.email}</p>}
+        </div>
+
+        <div>
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
+            <MapPin className="w-4 h-4 text-primary" /> CEP <AutoBadge field="zipCode" />
+          </label>
+          <input className={inputClass("zipCode")} placeholder="00000-000" value={data.zipCode} onChange={(e) => handleZipCode(e.target.value)} autoComplete="postal-code" inputMode="numeric" maxLength={9} />
+          {loadingCep && <p className="text-primary text-xs mt-1">Buscando endereço...</p>}
         </div>
 
         {/* Address */}
         <div>
           <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-1">
-            <MapPin className="w-4 h-4 text-primary" /> Endereço
+            <MapPin className="w-4 h-4 text-primary" /> Endereço <AutoBadge field="address" />
           </label>
           <input
             className={inputClass("address")}
             placeholder="Rua, número"
             value={data.address}
             onChange={(e) => set("address", e.target.value)}
+            autoComplete="street-address"
             maxLength={200}
           />
           {errors.address && <p className="text-destructive text-xs mt-1">{errors.address}</p>}
