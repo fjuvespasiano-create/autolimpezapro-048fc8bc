@@ -28,6 +28,7 @@ type WizardData = {
 };
 
 const steps = ["Serviço", "Variação", "Quantidade", "Endereço", "Dados", "WhatsApp"];
+const dirtLevels = ["Leve", "Média", "Pesada"];
 
 const bookingSchema = z.object({
   service: z.enum(CALCULATOR_CATEGORIES, { required_error: "Escolha um serviço" }),
@@ -149,6 +150,10 @@ const GlobalBookingWizard = () => {
   const validateStep = () => {
     const fields: (keyof WizardData)[] = ["service", "variation", "quantity", "address", "name", "phone"];
     const field = fields[step];
+    if (step === 2 && data.service === "Pós-obra" && !data.dirtLevel) {
+      setError("Escolha o nível de sujeira");
+      return false;
+    }
     if (field === "date") return true;
     const values = field === "address" ? { address: data.address, neighborhood: data.neighborhood, city: data.city, state: data.state } : { [field]: data[field] };
     const shape = field === "address" ? { address: true, neighborhood: true, city: true, state: true } : { [field]: true };
@@ -158,7 +163,7 @@ const GlobalBookingWizard = () => {
   };
 
   const syncLocalSeoPage = async (city: string, neighborhood: string) => {
-    const result = await requestLocalSeoPageFromLocation(city, neighborhood).catch(() => null);
+    const result = await requestLocalSeoPageFromLocation(city, neighborhood, data.service === "Pós-obra" ? "pos_obra_flow" : "booking_flow").catch(() => null);
     if (!result) return;
     setRegionMessage(
       result.status === "published"
@@ -183,6 +188,11 @@ const GlobalBookingWizard = () => {
   };
 
   const submit = () => {
+    if (data.service === "Pós-obra" && !data.dirtLevel) {
+      setError("Escolha o nível de sujeira");
+      setStep(2);
+      return;
+    }
     const result = bookingSchema.safeParse(data);
     if (!result.success) {
       setError(result.error.issues[0]?.message || "Confira os dados");
@@ -249,16 +259,26 @@ const GlobalBookingWizard = () => {
             )}
 
             {step === 2 && (
-              <label className="block space-y-2">
-                <span className="text-sm font-bold text-foreground">Quantidade</span>
-                <input
-                  value={data.quantity}
-                  onChange={(event) => update("quantity", event.target.value)}
-                  placeholder="Ex: 1 sofá de 3 lugares"
-                  maxLength={60}
-                  className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary"
-                />
-              </label>
+              <div className="space-y-3">
+                <label className="block space-y-2">
+                  <span className="text-sm font-bold text-foreground">{data.service === "Pós-obra" ? "Área aproximada" : "Quantidade"}</span>
+                  <input
+                    value={data.quantity}
+                    onChange={(event) => update("quantity", event.target.value)}
+                    placeholder={data.service === "Pós-obra" ? "Ex: 80 m², 3 quartos, 2 banheiros" : "Ex: 1 sofá de 3 lugares"}
+                    maxLength={60}
+                    className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary"
+                  />
+                </label>
+                {data.service === "Pós-obra" && (
+                  <div className="space-y-2">
+                    <span className="text-sm font-bold text-foreground">Nível de sujeira</span>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      {dirtLevels.map((level) => optionButton(level, data.dirtLevel === level, () => update("dirtLevel", level)))}
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
 
             {step === 3 && (

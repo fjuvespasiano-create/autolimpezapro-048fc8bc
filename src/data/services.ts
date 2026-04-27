@@ -36,6 +36,7 @@ export const SERVICES: Service[] = [
   { id: "colchao", name: "Colchão", category: "mais-agendados", price: 160, icon: "🛏️", popular: true, description: "Remove ácaros, odores e sujeiras", related: relatedHome },
   { id: "automovel", name: "Automóvel", category: "mais-agendados", price: 250, icon: "🚗", popular: true, description: "Bancos, carpetes e teto interno", related: relatedAuto },
   { id: "cadeira", name: "Cadeira", category: "mais-agendados", price: 40, icon: "🪑", popular: true, description: "Unidade ou conjunto com desconto", related: ["impermeabilizacao", "remocao-manchas"] },
+  { id: "limpeza-pos-obra", name: "Limpeza pós-obra", category: "mais-agendados", price: 0, icon: "🏗️", popular: true, description: "Remoção de poeira fina, cimento, gesso e resíduos da obra", related: ["desodorizacao", "remocao-manchas"] },
   { id: "tapete", name: "Tapete", category: "casa", price: 90, icon: "▦", popular: true, description: "Lavagem e higienização por tamanho", related: ["desodorizacao", "remocao-manchas"] },
   { id: "poltrona", name: "Poltrona", category: "casa", price: 140, icon: "💺", description: "Comum ou reclinável", related: relatedHome },
   { id: "puff", name: "Puff", category: "casa", price: 100, icon: "🟦", description: "Puff, banco ou apoio estofado", related: relatedHome },

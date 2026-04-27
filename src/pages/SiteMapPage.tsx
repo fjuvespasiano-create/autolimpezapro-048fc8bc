@@ -4,6 +4,12 @@ import { ArrowLeft, Home, MapPinned, MessageCircle } from "lucide-react";
 import { CITY_SEO_PAGES, NEIGHBORHOOD_SEO_PAGES } from "@/data/seoLocations";
 import { WHATSAPP_NUMBER } from "@/data/services";
 
+const POST_CONSTRUCTION_PAGES = [
+  { slug: "limpeza-pos-obra", title: "Limpeza Pós-Obra em São José da Lapa e Vespasiano" },
+  { slug: "limpeza-pos-obra-sao-jose-da-lapa", title: "Limpeza Pós-Obra em São José da Lapa" },
+  { slug: "limpeza-pos-obra-vespasiano", title: "Limpeza Pós-Obra em Vespasiano" },
+];
+
 const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá, gostaria de agendar um orçamento de higienização.")}`;
 
 const SiteMapPage = () => {
@@ -44,6 +50,11 @@ const SiteMapPage = () => {
             <Link to="/" className="mt-4 block rounded-xl bg-secondary p-4 text-sm font-bold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
               Home / Agendamento
             </Link>
+            {POST_CONSTRUCTION_PAGES.map((page) => (
+              <Link key={page.slug} to={`/${page.slug}`} className="mt-3 block rounded-xl bg-secondary p-4 text-sm font-bold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+                {page.title}
+              </Link>
+            ))}
           </article>
 
           <article className="rounded-xl border border-border bg-card p-5 lg:col-span-2">

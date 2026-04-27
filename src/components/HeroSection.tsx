@@ -13,7 +13,7 @@ const featuredServices: Array<{ item: string; icon: string; preset: BookingCalcu
   { item: "Sofá", icon: "🛋️", preset: { service: "Sofá" } },
   { item: "Colchão", icon: "🛏️", preset: { service: "Colchão" } },
   { item: "Automóvel", icon: "🚗", preset: { service: "Banco de carro" } },
-  { item: "Impermeabilização", icon: "🛡️", preset: { service: "Impermeabilização" } },
+  { item: "Pós-obra", icon: "🏗️", preset: { service: "Pós-obra" } },
 ];
 
 const reviews = [
@@ -138,6 +138,19 @@ const HeroSection = ({ onStart }: HeroSectionProps) => {
                 <p className="text-[11px] font-semibold text-muted-foreground sm:text-xs">{stat.label}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-8 sm:py-10">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 rounded-xl border border-border bg-card p-5 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <h2 className="text-2xl font-black text-foreground">Limpeza pós-obra em São José da Lapa e Vespasiano</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Remoção de poeira fina, cimento, gesso, tinta e resíduos para entregar o imóvel pronto para uso.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:flex">
+            <Link to="/limpeza-pos-obra" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-secondary px-5 py-3 text-sm font-black text-foreground transition-colors hover:bg-muted">Ver serviço</Link>
+            <button onClick={() => openBookingCalculator({ service: "Pós-obra" })} className="inline-flex min-h-12 items-center justify-center rounded-xl gradient-primary px-5 py-3 text-sm font-black text-primary-foreground">Fazer orçamento</button>
           </div>
         </div>
       </section>

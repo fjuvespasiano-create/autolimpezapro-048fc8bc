@@ -1,4 +1,4 @@
-export const CALCULATOR_CATEGORIES = ["Sofá", "Colchão", "Banco de carro", "Cadeiras", "Impermeabilização", "Outro"] as const;
+export const CALCULATOR_CATEGORIES = ["Sofá", "Colchão", "Banco de carro", "Cadeiras", "Impermeabilização", "Pós-obra", "Outro"] as const;
 
 export type CalculatorCategory = (typeof CALCULATOR_CATEGORIES)[number];
 
@@ -43,6 +43,13 @@ export const CALCULATOR_VARIATIONS: Record<CalculatorCategory, CalculatorVariati
     { label: "Colchão", basePrice: 150 },
     { label: "Cadeiras", basePrice: 120 },
     { label: "Automotivo", basePrice: 180 },
+  ],
+  "Pós-obra": [
+    { label: "Casa pequena", basePrice: 0 },
+    { label: "Casa média", basePrice: 0 },
+    { label: "Casa grande", basePrice: 0 },
+    { label: "Apartamento", basePrice: 0 },
+    { label: "Comercial", basePrice: 0 },
   ],
   Outro: [
     { label: "Tapete", basePrice: 90 },
