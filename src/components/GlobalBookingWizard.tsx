@@ -9,6 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Progress } from "@/components/ui/progress";
 import { CALCULATOR_CATEGORIES, CALCULATOR_VARIATIONS, type BookingCalculatorPreset, type CalculatorCategory } from "@/data/bookingCalculator";
 import { WHATSAPP_NUMBER } from "@/data/services";
+import { fetchCepAddress, formatZipCode, getSavedCustomerData, saveCustomerData } from "@/lib/autofill";
 import { cn } from "@/lib/utils";
 
 type WizardData = {
@@ -17,12 +18,18 @@ type WizardData = {
   quantity: string;
   dirtLevel: string;
   location: string;
+  zipCode: string;
+  address: string;
+  neighborhood: string;
+  city: string;
+  state: string;
   date?: Date;
   name: string;
   phone: string;
+  email: string;
 };
 
-const steps = ["Serviço", "Variação", "Quantidade", "Sujeira", "Local", "Data", "Nome", "WhatsApp"];
+const steps = ["Serviço", "Variação", "Quantidade", "Sujeira", "Endereço", "Data", "Dados", "WhatsApp"];
 const dirtOptions = ["Leve", "Médio", "Muito sujo"];
 
 const bookingSchema = z.object({
@@ -30,10 +37,16 @@ const bookingSchema = z.object({
   variation: z.string().trim().min(1, "Escolha uma variação").max(80, "Variação muito longa"),
   quantity: z.string().trim().min(1, "Informe a quantidade").max(60, "Quantidade muito longa"),
   dirtLevel: z.enum(["Leve", "Médio", "Muito sujo"], { required_error: "Escolha o nível de sujeira" }),
-  location: z.string().trim().min(2, "Informe bairro/cidade").max(120, "Local muito longo"),
+  location: z.string().trim().max(160, "Local muito longo").optional(),
+  zipCode: z.string().trim().max(9).optional(),
+  address: z.string().trim().min(2, "Informe o endereço").max(160, "Endereço muito longo"),
+  neighborhood: z.string().trim().min(2, "Informe o bairro").max(100, "Bairro muito longo"),
+  city: z.string().trim().min(2, "Informe a cidade").max(100, "Cidade muito longa"),
+  state: z.string().trim().min(2, "Informe o estado").max(2, "Use a sigla do estado"),
   date: z.date().optional(),
   name: z.string().trim().min(2, "Informe seu nome").max(100, "Nome muito longo"),
   phone: z.string().trim().regex(/^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/, "Informe um WhatsApp válido"),
+  email: z.string().trim().email("Informe um email válido").optional().or(z.literal("")),
 });
 
 const initialData: WizardData = {
@@ -42,8 +55,14 @@ const initialData: WizardData = {
   quantity: "",
   dirtLevel: "",
   location: "",
+  zipCode: "",
+  address: "",
+  neighborhood: "",
+  city: "",
+  state: "MG",
   name: "",
   phone: "",
+  email: "",
 };
 
 const sanitize = (value: string) => value.replace(/[<>]/g, "").slice(0, 140);
