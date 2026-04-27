@@ -10,6 +10,7 @@ import { Progress } from "@/components/ui/progress";
 import { CALCULATOR_CATEGORIES, CALCULATOR_VARIATIONS, type BookingCalculatorPreset, type CalculatorCategory } from "@/data/bookingCalculator";
 import { WHATSAPP_NUMBER } from "@/data/services";
 import { fetchCepAddress, formatZipCode, getBrowserPosition, getSavedCustomerData, reverseGeocodePosition, saveCustomerData } from "@/lib/autofill";
+import { requestLocalSeoPageFromLocation } from "@/lib/localSeoAutomation";
 import { cn } from "@/lib/utils";
 
 type WizardData = {
@@ -80,6 +81,7 @@ const GlobalBookingWizard = () => {
   const [loadingCep, setLoadingCep] = useState(false);
   const [loadingLocation, setLoadingLocation] = useState(false);
   const [locationMessage, setLocationMessage] = useState("");
+  const [regionMessage, setRegionMessage] = useState("");
 
   const progress = useMemo(() => ((step + 1) / steps.length) * 100, [step]);
   const selectedCategory = data.service as CalculatorCategory;
@@ -158,8 +160,19 @@ const GlobalBookingWizard = () => {
     return result.success;
   };
 
-  const next = () => {
+  const syncLocalSeoPage = async (city: string, neighborhood: string) => {
+    const result = await requestLocalSeoPageFromLocation(city, neighborhood).catch(() => null);
+    if (!result) return;
+    setRegionMessage(
+      result.status === "published"
+        ? `Atendemos sua região: ${neighborhood}.`
+        : `Atendemos ${neighborhood}. Esta região entrou para validação SEO antes de virar página pública.`,
+    );
+  };
+
+  const next = async () => {
     if (!validateStep()) return;
+    if (step === 4) await syncLocalSeoPage(data.city, data.neighborhood);
     if (step === 0 && variations.length > 0) {
       setStep(1);
       return;
@@ -270,6 +283,7 @@ const GlobalBookingWizard = () => {
                   <input value={data.state} onChange={(event) => update("state", event.target.value.toUpperCase().slice(0, 2))} placeholder="UF" autoComplete="address-level1" maxLength={2} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
                 </div>
                 <input value={data.city} onChange={(event) => update("city", event.target.value)} placeholder="Cidade" autoComplete="address-level2" maxLength={100} className="min-h-14 w-full rounded-xl border border-border bg-muted px-4 py-3 text-base font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary" />
+                {regionMessage && <p className="rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-bold text-primary">{regionMessage}</p>}
               </div>
             )}
 
